@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ─── FONTE (referência drukarov.com: Poppins 400/500/700) ─── */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2') format('woff2');
+}
+
+/* ─── DESIGN TOKENS (paleta capturada da referência) ─── */
+@theme {
+  --color-bg: #0d0d0d;          /* token-297f8758 */
+  --color-ink: #ffffff;         /* token-ec51d9f9 */
+  --color-black-pure: #000000;  /* token-131526d8 */
+  --color-steel: #35383b;       /* token-249feaaf */
+  --color-grey: #757a82;        /* token-86aa3608 */
+  --color-grey-light: #999da4;  /* token-e972b80d */
+  --color-accent: #ba7729;      /* token-3dbdae4c (laranja de hover) */
+  --color-ice: #e9f3f7;         /* token-9bf29189 */
+  --font-display: 'Poppins', 'Poppins Placeholder', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* referência esconde a scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+html,
+body {
+  scrollbar-width: none;
+}
+
+::selection {
+  background: #ba7729;
+  color: #0d0d0d;
+}
+
+body {
+  background: #0d0d0d;
+  color: #fff;
+  font-family: 'Poppins', 'Poppins Placeholder', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── PRESETS TIPOGRÁFICOS (extraídos do CSS capturado) ─── */
+@layer utilities {
+  /* p 14px/700 uppercase — labels de seção ("About me", "Work"…) */
+  .type-label {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.58px;
+    line-height: 180%;
+    text-transform: uppercase;
+  }
+
+  /* p 12px/700 uppercase — micro labels (cursor, chips) */
+  .type-label-xs {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 180%;
+    text-transform: uppercase;
+  }
+
+  /* h2 112px/700 -4px — títulos dos projetos */
+  .type-display {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 9vw, 112px);
+    font-weight: 700;
+    letter-spacing: clamp(-4px, -0.035em, -1.5px);
+    line-height: 100%;
+  }
+
+  /* h5 32px/700 -1px 140% — statements e links grandes */
+  .type-h5 {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 140%;
+  }
+
+  /* h6 18px/700 — botões e labels de contato */
+  .type-h6 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.09px;
+    line-height: 140%;
+  }
+
+  /* p 18px/400 180% — corpo de texto */
+  .type-body {
+    font-family: var(--font-display);
+    font-size: clamp(16px, 1.4vw, 18px);
+    font-weight: 400;
+    letter-spacing: 0.09px;
+    line-height: 180%;
+  }
+
+  /* textura de ruído (referência usa PNG repetido 80px com opacity .2) */
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    background-repeat: repeat;
+  }
+
+  /* linha divisória hairline branca 10% (rows do Work e Contact) */
+  .hairline {
+    background-color: rgba(255, 255, 255, 0.1);
+    height: 1px;
+    width: 100%;
+  }
+}

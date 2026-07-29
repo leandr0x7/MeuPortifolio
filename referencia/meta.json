@@ -1,0 +1,18 @@
+{
+  "url": "https://www.drukarov.com/#contact",
+  "title": "Anton Drukarov • Product Designer",
+  "capturedAt": "2026-07-15T21:53:30.425Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+  "charset": "UTF-8",
+  "options": {
+    "html": true,
+    "css": true,
+    "inline": true,
+    "tailwind": true,
+    "meta": true
+  },
+  "styleTagCount": 9,
+  "linkedStylesheetCount": 0,
+  "inlineStyleCount": 217,
+  "tailwindClassCount": 3
+}
