@@ -1,8 +1,11 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
+import OrcamentoPage from './pages/OrcamentoPage'
 import SiteChrome from './components/folio/SiteChrome'
 import { projects } from './data/projects'
 
@@ -14,6 +17,12 @@ import { projects } from './data/projects'
  */
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+
+  /* rolagem suave com inércia na roda do mouse */
+  useEffect(() => {
+    const lenis = new Lenis({ autoRaf: true })
+    return () => lenis.destroy()
+  }, [])
 
   useEffect(() => {
     if (hash) {
@@ -39,6 +48,7 @@ export default function App() {
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
+          <Route path="/orcamento" element={<OrcamentoPage />} />
           {projects.map((project) => (
             <Route
               key={project.slug}

@@ -1,15 +1,13 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import Reveal from './Reveal'
 import { projects } from '../../data/projects'
 
 /*
  * Seção Work da referência: imagem de fundo com parallax + blur progressivo
  * no scroll, título central e lista de projetos em linhas de 240px separadas
- * por hairlines. No hover, o banner do projeto revela atrás do título e um
- * cursor circular branco com seta acompanha o mouse.
+ * por hairlines. No hover, o banner do projeto revela atrás do título.
  */
 
 /* Fundo: workspace (Unsplash — banco gratuito, análogo à foto da referência) */
@@ -29,7 +27,7 @@ function WorkRow({ project, index, isLast }) {
         {/* banner do projeto revelado no hover */}
         <div className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100">
           <img
-            src={project.image}
+            src={project.cover || project.image}
             alt={project.title}
             loading="lazy"
             className="h-full w-full scale-110 object-cover transition-transform duration-700 ease-out group-hover:scale-100"
@@ -53,7 +51,6 @@ function WorkRow({ project, index, isLast }) {
 
 export default function WorkSection() {
   const sectionRef = useRef(null)
-  const [cursorActive, setCursorActive] = useState(false)
 
   /* parallax + blur do fundo, dirigidos pelo scroll (como na referência) */
   const { scrollYProgress } = useScroll({
@@ -63,18 +60,6 @@ export default function WorkSection() {
   const bgY = useTransform(scrollYProgress, [0, 1], [-120, 120])
   const bgBlur = useTransform(scrollYProgress, [0.25, 0.7], ['blur(0px)', 'blur(10px)'])
 
-  /* cursor circular custom sobre a lista (centralizado via offset de -48px) */
-  const cx = useMotionValue(-200)
-  const cy = useMotionValue(-200)
-  const sx = useSpring(cx, { stiffness: 260, damping: 26 })
-  const sy = useSpring(cy, { stiffness: 260, damping: 26 })
-  const cursorX = useTransform(sx, (v) => v - 48)
-  const cursorY = useTransform(sy, (v) => v - 48)
-
-  const onMove = (e) => {
-    cx.set(e.clientX)
-    cy.set(e.clientY)
-  }
 
   return (
     <section
@@ -102,12 +87,7 @@ export default function WorkSection() {
           <p className="type-label text-center text-ink">Projetos</p>
         </Reveal>
 
-        <div
-          className="md:cursor-none"
-          onMouseMove={onMove}
-          onMouseEnter={() => setCursorActive(true)}
-          onMouseLeave={() => setCursorActive(false)}
-        >
+        <div>
           {projects.map((project, i) => (
             <WorkRow
               key={project.slug}
@@ -119,19 +99,6 @@ export default function WorkSection() {
         </div>
       </div>
 
-      {/* cursor circular branco com seta (overlay da referência) */}
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden md:block"
-        style={{ x: cursorX, y: cursorY }}
-      >
-        <motion.div
-          animate={{ scale: cursorActive ? 1 : 0, opacity: cursorActive ? 1 : 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="flex h-24 w-24 items-center justify-center rounded-full bg-ink"
-        >
-          <ArrowUpRight size={30} className="text-bg" />
-        </motion.div>
-      </motion.div>
     </section>
   )
 }

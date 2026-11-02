@@ -1,0 +1,18 @@
+// Checagem rápida do cálculo de orçamento: node src/data/servicos.check.mjs
+import assert from 'node:assert/strict'
+import { computeQuote, parseMoney } from './servicos.js'
+
+// site institucional + 3 extras pagos (combo 5%) + Pix (5%)
+const q = computeQuote({ base: 'institucional', add: { seo: 1, dominio: 1, pagina: 2 }, pix: true })
+// extras: 997 + 297 + 594 = 1888 → combo 94,40 → subtotal 2497 + 1793,60 = 4290,60 → Pix 214,53 → 4076,07
+assert.equal(Math.round(q.total * 100), 407607)
+// extra incluso no pacote não cobra nem conta para o combo
+const loja = computeQuote({ base: 'lojamedida', add: { gateway: 1, frete: 1 }, pix: false })
+assert.equal(loja.total, 14997)
+// extra exclusivo da loja pronta é ignorado em outro pacote
+assert.equal(computeQuote({ base: 'landing', add: { produtos: 3 }, pix: false }).total, 997)
+// página de vendas soma o adicional do tipo
+assert.equal(computeQuote({ base: 'landing', variant: { landing: 'vendas' }, pix: false }).total, 1494)
+assert.equal(parseMoney('2.000,50'), 2000.5)
+assert.ok(Number.isNaN(parseMoney('')))
+console.log('servicos ok')

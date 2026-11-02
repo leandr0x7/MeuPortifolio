@@ -32,14 +32,14 @@ export default function HeroSection() {
           <a href="#projetos" className="btn-pill-light !px-6 !py-3 !text-sm">
             Ver projetos
           </a>
-          <a href="mailto:hello@cartesian.dev" className="btn-pill-dark !px-6 !py-3 !text-sm">
+          <a href="mailto:leandro.dev.web1@gmail.com" className="btn-pill-dark !px-6 !py-3 !text-sm">
             Fale comigo
           </a>
         </FadeUp>
 
         <FadeUp delay={0.85} className="mt-12">
           <p className="font-mono-tech text-xs text-white/35">
-            por Leandro — Engenheiro de Software · São Paulo, BR
+            por Leandro 2x7 — Engenheiro de Software & Web Developer · Pernambuco, BR
           </p>
         </FadeUp>
       </div>

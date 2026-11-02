@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 const EASE = [0.22, 1, 0.36, 1]
 const AUTOPLAY_MS = 4500
 
-export default function Carousel({ images, title }) {
+export default function Carousel({ images, title, fit = 'object-cover' }) {
   const viewportRef = useRef(null)
   const [index, setIndex] = useState(0)
   const [step, setStep] = useState(0)
@@ -86,7 +86,7 @@ export default function Carousel({ images, title }) {
                 alt={`${title} — tela ${i + 1}`}
                 loading="lazy"
                 draggable={false}
-                className="pointer-events-none h-[300px] w-full object-cover md:h-[520px]"
+                className={`pointer-events-none aspect-video w-full ${fit}`}
               />
             </div>
           ))}

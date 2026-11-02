@@ -11,7 +11,7 @@ import ContactSection from '../components/folio/ContactSection'
  * hero simples (texto à esquerda, retrato à direita) → retrato fixo →
  * sobre (texto sobre a foto desfocada) → projetos (fundo parallax + linhas
  * com hover) → contato (esfera de partículas + horário local).
- * O chrome fixo (logo, menu, LinkedIn) vive no App.
+ * O chrome fixo (logo, menu, WhatsApp) vive no App.
  */
 export default function Home() {
   const startRef = useRef(null)

@@ -17,8 +17,8 @@ export default function CtaSection() {
         />
 
         <FadeUp delay={0.35} className="mt-10 flex items-center justify-center gap-3">
-          <a href="mailto:hello@cartesian.dev" className="btn-pill-light !px-6 !py-3 !text-sm">
-            hello@cartesian.dev
+          <a href="mailto:leandro.dev.web1@gmail.com" className="btn-pill-light !px-6 !py-3 !text-sm">
+            leandro.dev.web1@gmail.com
           </a>
           <a href="#projetos" className="btn-pill-dark !px-6 !py-3 !text-sm">
             Ver projetos

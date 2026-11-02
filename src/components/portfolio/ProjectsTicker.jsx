@@ -91,7 +91,7 @@ export default function ProjectsTicker() {
       </FadeUp>
 
       <FadeUp delay={0.2} className="mt-14 flex justify-center">
-        <a href="mailto:hello@cartesian.dev" className="btn-pill-dark">
+        <a href="mailto:leandro.dev.web1@gmail.com" className="btn-pill-dark">
           Quer ver mais? Fale comigo
         </a>
       </FadeUp>

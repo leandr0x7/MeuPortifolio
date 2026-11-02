@@ -1,11 +1,12 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import Reveal from '../components/folio/Reveal'
 import Carousel from '../components/folio/Carousel'
 import FeatureTicker from '../components/folio/FeatureTicker'
 import LaptopMockup from '../components/portfolio/LaptopMockup'
+import PhoneMockup from '../components/portfolio/PhoneMockup'
 import { getNextProject } from '../data/projects'
 import { getCaseStudy } from '../data/caseStudies'
 
@@ -56,7 +57,7 @@ function FullBleed({ src, alt }) {
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
 
   return (
-    <div ref={ref} className="relative h-[50vh] overflow-hidden md:h-[80vh]">
+    <div ref={ref} className="relative aspect-video overflow-hidden md:aspect-auto md:h-[80vh]">
       <motion.img
         src={src}
         alt={alt}
@@ -71,6 +72,8 @@ function FullBleed({ src, alt }) {
 export default function ProjectPage({ project }) {
   const next = getNextProject(project.slug)
   const cs = getCaseStudy(project.slug)
+  /* montagens de telas de app não podem ser cortadas: contain sobre o fundo do app */
+  const fit = project.device === 'mobile' ? 'object-contain bg-[#13132b]' : 'object-cover'
 
   return (
     <motion.main
@@ -102,12 +105,30 @@ export default function ProjectPage({ project }) {
         <Reveal delay={0.15}>
           <p className="type-body mt-8 max-w-[720px] text-grey-light">{project.intro}</p>
         </Reveal>
+        {project.liveUrl && (
+          <Reveal delay={0.2}>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="type-label mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-bg transition-opacity duration-300 hover:opacity-80"
+            >
+              Ver site online <ArrowUpRight size={16} />
+            </a>
+          </Reveal>
+        )}
       </header>
 
-      {/* screenshot real do projeto em destaque (mockup de notebook) */}
-      <Reveal className="mx-auto w-[92%] max-w-[1100px] md:w-[80%]">
-        <LaptopMockup src={project.image} alt={`Screenshot do projeto ${project.title}`} />
-      </Reveal>
+      {/* screenshot em destaque — phone para mobile, notebook para web */}
+      {project.device === 'mobile' ? (
+        <Reveal className="mx-auto flex w-[92%] justify-center md:w-[80%]">
+          <PhoneMockup src={project.image} alt={`Screenshot do projeto ${project.title}`} />
+        </Reveal>
+      ) : (
+        <Reveal className="mx-auto w-[92%] max-w-[1100px] md:w-[80%]">
+          <LaptopMockup src={project.image} alt={`Screenshot do projeto ${project.title}`} />
+        </Reveal>
+      )}
 
       {/* ── overview + meta (papel · timeline · plataforma) ── */}
       {cs?.overview && (
@@ -135,6 +156,23 @@ export default function ProjectPage({ project }) {
         </Container>
       )}
 
+      {/* ── tour em vídeo: só baixa quando o visitante dá play ── */}
+      {cs?.tour && (
+        <Container className="pt-32">
+          <SectionHeading label="Tour" title={cs.tour.title} text={cs.tour.text} />
+          <Reveal className="mt-14 overflow-hidden rounded-lg bg-black">
+            <video
+              src={cs.tour.video}
+              poster={cs.tour.poster}
+              controls
+              preload="none"
+              playsInline
+              className="block h-auto w-full"
+            />
+          </Reveal>
+        </Container>
+      )}
+
       {/* ── estrutura (texto + imagem larga) ── */}
       {cs?.structure && (
         <Container className="pt-32">
@@ -148,7 +186,7 @@ export default function ProjectPage({ project }) {
               src={cs.structure.image}
               alt={`Estrutura do projeto ${project.title}`}
               loading="lazy"
-              className="h-[320px] w-full object-cover md:h-[560px]"
+              className={`aspect-video w-full ${fit}`}
             />
           </Reveal>
         </Container>
@@ -197,22 +235,26 @@ export default function ProjectPage({ project }) {
             ))}
           </div>
 
-          {/* paleta de apoio */}
-          <Reveal className="mt-14">
-            <p className="type-label-xs text-grey">{cs.design.palette.supportLabel}</p>
-          </Reveal>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {cs.design.palette.support.map((color, i) => (
-              <Reveal key={color.hex} delay={i * 0.06}>
-                <div
-                  className="h-20 rounded-lg border border-white/10 md:h-28"
-                  style={{ backgroundColor: color.hex }}
-                />
-                <p className="type-h6 mt-3 text-ink">{color.name}</p>
-                <p className="type-label-xs text-grey">{color.hex}</p>
+          {/* paleta de apoio (opcional) */}
+          {cs.design.palette.support && (
+            <>
+              <Reveal className="mt-14">
+                <p className="type-label-xs text-grey">{cs.design.palette.supportLabel}</p>
               </Reveal>
-            ))}
-          </div>
+              <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+                {cs.design.palette.support.map((color, i) => (
+                  <Reveal key={color.hex} delay={i * 0.06}>
+                    <div
+                      className="h-20 rounded-lg border border-white/10 md:h-28"
+                      style={{ backgroundColor: color.hex }}
+                    />
+                    <p className="type-h6 mt-3 text-ink">{color.name}</p>
+                    <p className="type-label-xs text-grey">{color.hex}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
         </Container>
       )}
 
@@ -227,7 +269,7 @@ export default function ProjectPage({ project }) {
                   src={src}
                   alt={`Tela do projeto ${project.title}`}
                   loading="lazy"
-                  className="h-[300px] w-full object-cover md:h-[440px]"
+                  className={`aspect-video w-full ${fit}`}
                   whileHover={{ scale: 1.04 }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 />
@@ -263,20 +305,51 @@ export default function ProjectPage({ project }) {
           {cs.features.map((feature, i) => (
             <div
               key={feature.title}
-              className={`grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16 ${
+              className={`grid grid-cols-1 items-center gap-10 md:gap-16 ${
+                feature.image || feature.images ? 'md:grid-cols-2' : ''
+              } ${
                 i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
               }`}
             >
-              <Reveal className="overflow-hidden rounded-lg">
-                <motion.img
-                  src={feature.image}
-                  alt={feature.title}
-                  loading="lazy"
-                  className="h-[300px] w-full object-cover md:h-[460px]"
-                  whileHover={{ scale: 1.04 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </Reveal>
+              {feature.images ? (
+                /* várias telas do app lado a lado, em molduras de celular */
+                <Reveal className="flex flex-wrap justify-center gap-3 md:gap-4">
+                  {feature.images.map((src) => (
+                    <PhoneMockup
+                      key={src}
+                      src={src}
+                      alt={feature.title}
+                      className={feature.images.length > 3 ? 'basis-[45%]' : 'flex-1'}
+                    />
+                  ))}
+                </Reveal>
+              ) : feature.image ? (
+                <Reveal className="overflow-hidden rounded-lg">
+                  {/\.(mp4|webm)$/i.test(feature.image) ? (
+                    /* gravação de tela: inteira, sem corte; clique abre em tela cheia */
+                    <video
+                      src={feature.image}
+                      aria-label={feature.title}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      onClick={(e) => e.currentTarget.requestFullscreen?.()}
+                      className="aspect-video w-full cursor-zoom-in object-cover"
+                    />
+                  ) : (
+                  <motion.img
+                    src={feature.image}
+                    alt={feature.title}
+                    loading="lazy"
+                    className="aspect-video w-full object-cover"
+                    whileHover={{ scale: 1.04 }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  )}
+                </Reveal>
+              ) : null}
               <div>
                 <Reveal>
                   <p className="type-label-xs text-grey">
@@ -311,7 +384,7 @@ export default function ProjectPage({ project }) {
             text={cs.carousel.text}
           />
           <Reveal className="mt-14">
-            <Carousel images={cs.carousel.images} title={project.title} />
+            <Carousel images={cs.carousel.images} title={project.title} fit={fit} />
           </Reveal>
         </Container>
       )}
@@ -319,16 +392,30 @@ export default function ProjectPage({ project }) {
       {/* ── mobile (texto + grid de telas verticais) ── */}
       {cs?.mobile && (
         <Container className="pt-32">
-          <SectionHeading label="Responsivo" title={cs.mobile.title} text={cs.mobile.text} />
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <SectionHeading
+            label={cs.mobile.label || (project.device === 'mobile' ? 'App' : 'Responsivo')}
+            title={cs.mobile.title}
+            text={cs.mobile.text}
+          />
+          <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
             {cs.mobile.images.map((src, i) => (
-              <Reveal key={src} delay={i * 0.08} className="overflow-hidden rounded-lg">
-                <img
-                  src={src}
-                  alt={`Tela mobile do projeto ${project.title}`}
-                  loading="lazy"
-                  className="aspect-[9/16] w-full object-cover"
-                />
+              <Reveal key={src} delay={i * 0.08}>
+                {project.device === 'mobile' ? (
+                  <PhoneMockup
+                    src={src}
+                    alt={`Tela do app ${project.title}`}
+                    className="max-w-[240px] md:max-w-none"
+                  />
+                ) : (
+                  <div className="overflow-hidden rounded-lg">
+                    <img
+                      src={src}
+                      alt={`Tela mobile do projeto ${project.title}`}
+                      loading="lazy"
+                      className="aspect-[9/19.5] w-full object-cover"
+                    />
+                  </div>
+                )}
               </Reveal>
             ))}
           </div>

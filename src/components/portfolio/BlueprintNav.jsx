@@ -24,7 +24,7 @@ export default function BlueprintNav({ items }) {
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 bg-[#FF4D00] pulse-dot shrink-0" />
           <span className="font-mono-tech text-[10px] md:text-[11px] text-white/40 tracking-widest">
-            CARTESIAN_PROTOCOL_v2.0
+            LEANDRO_2X7
           </span>
           <span className="hidden md:inline font-mono-tech text-[10px] text-white/20 tracking-widest">
             BUILD:2026.07.07

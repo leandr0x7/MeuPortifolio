@@ -7,11 +7,11 @@ import { motion } from 'framer-motion'
  */
 const LINES = [
   [{ t: 'Olá! Eu sou', grey: true }],
-  [{ t: 'um engenheiro' }],
-  [{ t: 'de software ' }, { t: 'com', grey: true }],
-  [{ t: 'UI impecável', grey: true }],
-  [{ t: 'e visão sólida', grey: true }],
-  [{ t: 'de produto.', grey: true }],
+  [{ t: 'Leandro,' }],
+  [{ t: 'desenvolvedor web' }],
+  [{ t: 'especializado em', grey: true }],
+  [{ t: 'sites e sistemas', grey: true }],
+  [{ t: 'sob medida.', grey: true }],
 ]
 
 export default function HeroSimple() {

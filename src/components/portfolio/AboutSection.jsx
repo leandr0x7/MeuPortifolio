@@ -25,7 +25,7 @@ export default function AboutSection() {
           <FadeUp delay={0.3}>
             <p className="font-mono-tech mb-3 text-xs text-white/35">SOBRE — LEANDRO</p>
             <p className="max-w-[420px] text-base leading-relaxed text-white/55">
-              Engenheiro de software em São Paulo. Cuido do projeto inteiro: da
+              Engenheiro de software e web developer em Pernambuco. Cuido do projeto inteiro: da
               direção visual à arquitetura do código, do primeiro wireframe ao
               deploy. Cada interface responde ao usuário — nada aqui é estático.
             </p>

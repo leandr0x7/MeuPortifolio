@@ -11,17 +11,17 @@ const COLUMNS = [
   {
     heading: 'Conexões',
     links: [
-      { label: 'Email', href: 'mailto:hello@cartesian.dev' },
-      { label: 'GitHub', href: 'https://github.com', external: true },
-      { label: 'LinkedIn', href: 'https://linkedin.com', external: true },
+      { label: 'Email', href: 'mailto:leandro.dev.web1@gmail.com' },
+      { label: 'Instagram', href: 'https://www.instagram.com/leandro.2x7', external: true },
+      { label: 'WhatsApp', href: 'https://wa.me/5581991436201', external: true },
     ],
   },
   {
     heading: 'Info',
     links: [
-      { label: 'São Paulo — BR', href: null },
+      { label: 'Pernambuco — BR', href: null },
       { label: 'Disponível para projetos', href: null },
-      { label: 'CARTESIAN_PROTOCOL', href: null },
+      { label: 'LEANDRO 2X7', href: null },
     ],
   },
 ]
@@ -44,7 +44,7 @@ export default function SiteFooter() {
             <span className="text-sm font-medium tracking-tight">leandro.dev</span>
           </a>
           <p className="mt-4 text-sm text-white/40">
-            © 2026 Leandro — Design &amp; Engineering
+            © 2026 Leandro 2x7 — Software &amp; Web
           </p>
         </div>
 

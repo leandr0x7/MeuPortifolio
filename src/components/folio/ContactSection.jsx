@@ -7,7 +7,7 @@ import ParticleSphere from './ParticleSphere'
 
 /*
  * Seção Contato da referência: 100vh sobre #0d0d0d, esfera de partículas
- * com mix-blend lighten na direita, lista Email/GitHub/LinkedIn separada
+ * com mix-blend lighten na direita, lista Email/Instagram/WhatsApp separada
  * por hairlines (com botão "copiar endereço" no e-mail) e o relógio
  * "Horário local" fixado no canto inferior direito da seção.
  */
@@ -64,7 +64,7 @@ function LocalTime() {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
-    timeZone: 'America/Sao_Paulo',
+    timeZone: 'America/Recife',
   }).formatToParts(now)
   const get = (type) => parts.find((p) => p.type === type)?.value ?? ''
   const time = `${get('hour')}:${get('minute')}`
@@ -72,7 +72,7 @@ function LocalTime() {
 
   return (
     <div className="absolute bottom-[50px] right-[70px] z-10 hidden flex-col md:flex">
-      <p className="type-label-xs pl-1 text-ink opacity-40">Horário local · São Paulo</p>
+      <p className="type-label-xs pl-1 text-ink opacity-40">Horário local · Pernambuco</p>
       <div className="flex items-start gap-2">
         <span className="font-display text-[54px] font-bold leading-none tracking-[-2px] text-ink">
           {time}
@@ -104,10 +104,10 @@ export default function ContactSection() {
             <div className="flex flex-col gap-3">
               <h6 className="type-h6 text-grey-light">Email</h6>
               <div className="flex items-center gap-4">
-                <UnderlineLink href="mailto:hello@cartesian.dev" size="h5">
-                  hello@cartesian.dev
+                <UnderlineLink href="mailto:leandro.dev.web1@gmail.com" size="h5">
+                  leandro.dev.web1@gmail.com
                 </UnderlineLink>
-                <CopyEmailButton email="hello@cartesian.dev" />
+                <CopyEmailButton email="leandro.dev.web1@gmail.com" />
               </div>
             </div>
           </Reveal>
@@ -116,9 +116,9 @@ export default function ContactSection() {
 
           <Reveal delay={0.1}>
             <div className="flex flex-col gap-3">
-              <h6 className="type-h6 text-grey-light">GitHub</h6>
-              <UnderlineLink href="https://github.com/leandro" size="h5" external>
-                Perfil no GitHub
+              <h6 className="type-h6 text-grey-light">Instagram</h6>
+              <UnderlineLink href="https://www.instagram.com/leandro.2x7" size="h5" external>
+                @leandro.2x7
               </UnderlineLink>
             </div>
           </Reveal>
@@ -127,13 +127,14 @@ export default function ContactSection() {
 
           <Reveal delay={0.15}>
             <div className="flex flex-col gap-3">
-              <h6 className="type-h6 text-grey-light">LinkedIn</h6>
-              <UnderlineLink href="https://www.linkedin.com/in/leandro" size="h5" external>
-                Perfil no LinkedIn
+              <h6 className="type-h6 text-grey-light">WhatsApp</h6>
+              <UnderlineLink href="https://wa.me/5581991436201" size="h5" external>
+                +55 81 9143-6201
               </UnderlineLink>
             </div>
           </Reveal>
-        </div>
+
+          </div>
       </div>
 
       <LocalTime />

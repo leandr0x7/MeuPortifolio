@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
-function LinkedinIcon({ size = 26 }) {
+function WhatsappIcon({ size = 26 }) {
   return (
     <svg
       width={size}
@@ -11,7 +11,7 @@ function LinkedinIcon({ size = 26 }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z" />
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5c0-5.19 4.23-9.41 9.42-9.41a9.4 9.4 0 0 1 9.41 9.42c0 5.19-4.23 9.4-9.42 9.4zm8.02-17.42A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.52 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.77 1.47h.01c6.24 0 11.32-5.08 11.32-11.33 0-3.03-1.18-5.87-3.31-8.01z" />
     </svg>
   )
 }
@@ -20,7 +20,7 @@ function LinkedinIcon({ size = 26 }) {
  * Chrome fixo da referência (drukarov.com):
  * — logo no canto superior esquerdo (link para #start)
  * — menu no canto superior direito com sublinhado branco + hover laranja
- * — ícone do LinkedIn fixo no canto inferior esquerdo
+ * — ícone do WhatsApp fixo no canto inferior esquerdo
  */
 const MENU = [
   { id: 'about', label: 'Sobre' },
@@ -72,7 +72,7 @@ export default function SiteChrome() {
           className="block h-[44px] w-[130px] overflow-hidden opacity-60 transition-opacity duration-300 hover:opacity-100"
         >
           <p className="whitespace-pre font-display text-[18px] font-bold leading-[22px] tracking-tight text-ink">
-            {'Leandro\nCartesian®'}
+            {'Leandro\n2x7'}
           </p>
         </Link>
       </motion.div>
@@ -80,8 +80,8 @@ export default function SiteChrome() {
       {/* menu */}
       <nav className="fixed right-5 top-5 z-30 flex h-[30px] flex-row items-start gap-6 md:right-[70px] md:top-[50px] md:gap-[7vh]">
         {MENU.map((item, i) => (
-          <motion.div key={item.id} {...appear(0.15 + i * 0.08)}>
-            <Link to={`/#${item.id}`} className="group relative block">
+          <motion.div key={item.id} {...appear(0.15 + i * 0.08)} className={item.className}>
+            <Link to={item.to || `/#${item.id}`} className="group relative block">
               <p
                 className={`type-h6 transition-colors duration-300 ${
                   active === item.id ? 'text-ink' : 'text-grey-light group-hover:text-ink'
@@ -98,17 +98,17 @@ export default function SiteChrome() {
         ))}
       </nav>
 
-      {/* LinkedIn fixo */}
+      {/* WhatsApp fixo */}
       <motion.a
         {...appear(0.4)}
-        href="https://www.linkedin.com/in/leandro"
+        href="https://wa.me/5581991436201"
         target="_blank"
         rel="noreferrer"
-        aria-label="LinkedIn"
+        aria-label="WhatsApp"
         className="fixed bottom-5 left-5 z-30 opacity-60 transition-opacity duration-300 hover:opacity-100 md:bottom-[50px] md:left-[70px]"
       >
         <span className="text-ink">
-          <LinkedinIcon size={26} />
+          <WhatsappIcon size={26} />
         </span>
       </motion.a>
     </>

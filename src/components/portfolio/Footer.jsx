@@ -35,9 +35,9 @@ export default function Footer() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-8">
           <div className="md:col-span-2">
             <div className="font-mono-tech text-[10px] text-white/20 mb-4">DIRECT_LINE</div>
-            <a href="mailto:hello@cartesian.dev" className="flex items-center gap-2 group w-fit">
+            <a href="mailto:leandro.dev.web1@gmail.com" className="flex items-center gap-2 group w-fit">
               <span className="font-display font-medium text-xl md:text-2xl text-white group-hover:text-[#FF4D00] transition-colors">
-                hello@cartesian.dev
+                leandro.dev.web1@gmail.com
               </span>
               <ArrowUpRight
                 size={20}
@@ -54,9 +54,9 @@ export default function Footer() {
             <div className="font-mono-tech text-[10px] text-white/20 mb-4">CHANNELS</div>
             <div className="flex flex-col gap-2">
               {[
-                { label: 'EMAIL', href: 'mailto:hello@cartesian.dev' },
-                { label: 'GITHUB', href: '#' },
-                { label: 'LINKEDIN', href: '#' },
+                { label: 'EMAIL', href: 'mailto:leandro.dev.web1@gmail.com' },
+                { label: 'INSTAGRAM', href: 'https://www.instagram.com/leandro.2x7' },
+                { label: 'WHATSAPP', href: 'https://wa.me/5581991436201' },
               ].map((channel) => (
                 <a
                   key={channel.label}
@@ -73,7 +73,7 @@ export default function Footer() {
 
         <div className="flex justify-end mt-10">
           <motion.a
-            href="mailto:hello@cartesian.dev"
+            href="mailto:leandro.dev.web1@gmail.com"
             className="flex items-center gap-2 font-mono-tech text-[11px] px-6 py-4 font-medium bg-[#FF4D00] text-[#050505] hover:bg-white transition-colors duration-200"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -85,7 +85,7 @@ export default function Footer() {
 
         <div className="mt-16 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between gap-2">
           <span className="font-mono-tech text-[9px] text-white/20">
-            © 2026 CARTESIAN_PROTOCOL — ALL RIGHTS RESERVED
+            © 2026 LEANDRO 2X7 — ALL RIGHTS RESERVED
           </span>
           <span className="font-mono-tech text-[9px] text-white/20">BUILT WITH PRECISION ● SP / BR</span>
         </div>

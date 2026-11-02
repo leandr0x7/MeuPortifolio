@@ -41,7 +41,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <a href="mailto:hello@cartesian.dev" className="btn-pill-light !py-2 !px-4">
+        <a href="mailto:leandro.dev.web1@gmail.com" className="btn-pill-light !py-2 !px-4">
           Fale comigo
         </a>
       </nav>
