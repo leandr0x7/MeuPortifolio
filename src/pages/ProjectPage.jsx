@@ -173,6 +173,33 @@ export default function ProjectPage({ project }) {
         </Container>
       )}
 
+      {/* ── o site inteiro em vídeo, com link para ver online ── */}
+      {cs?.siteVideo && (
+        <Container className="pt-32">
+          <SectionHeading label="Site completo" title={cs.siteVideo.title} text={cs.siteVideo.text} />
+          <Reveal className="mt-14 overflow-hidden rounded-lg bg-black">
+            <video
+              src={cs.siteVideo.video}
+              poster={cs.siteVideo.poster}
+              controls
+              preload="none"
+              playsInline
+              className="block h-auto w-full"
+            />
+          </Reveal>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="type-label mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-bg transition-opacity duration-300 hover:opacity-80"
+            >
+              Ver site online <ArrowUpRight size={16} />
+            </a>
+          )}
+        </Container>
+      )}
+
       {/* ── estrutura (texto + imagem larga) ── */}
       {cs?.structure && (
         <Container className="pt-32">
@@ -397,6 +424,18 @@ export default function ProjectPage({ project }) {
             title={cs.mobile.title}
             text={cs.mobile.text}
           />
+          {cs.mobile.video && (
+            <Reveal className="mx-auto mt-14 w-full max-w-[320px] overflow-hidden rounded-[28px] border border-white/15 bg-black">
+              <video
+                src={cs.mobile.video}
+                poster={cs.mobile.poster}
+                controls
+                preload="none"
+                playsInline
+                className="block aspect-[4/9] w-full"
+              />
+            </Reveal>
+          )}
           <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
             {cs.mobile.images.map((src, i) => (
               <Reveal key={src} delay={i * 0.08}>

@@ -14,7 +14,7 @@ export const projects = [
     stack: ['Next.js', 'React', 'Tailwind CSS', 'GSAP', 'Supabase', 'Vercel'],
     device: 'web',
     image: '/projects/gloria-eliza/hero.webp',
-    liveUrl: 'https://galeria-gloria-eliza.vercel.app',
+    liveUrl: 'https://gloriaelizaphoto.online',
     intro:
       'Um site com a cara da fotógrafa Glória Eliza e um processo completo de venda: a marca ganha valor e presença na internet, e cada ensaio vira uma venda organizada, da escolha das fotos à entrega, sem troca de mensagens com números de arquivo.',
     challenge:
@@ -48,7 +48,6 @@ export const projects = [
     device: 'web',
     image: '/projects/bell-modas/hero.webp',
     cover: '/projects/bell-modas/capa.webp',
-    liveUrl: 'https://bell-modas.vercel.app',
     intro:
       'A Bell Modas é a primeira loja 100% masculina de Palmares-PE e vendia só pelo Instagram e pela loja física. O projeto deu à marca uma vitrine própria, aberta o dia todo, que transmite o padrão da loja e termina no WhatsApp com o pedido pronto.',
     challenge:
@@ -100,7 +99,6 @@ export const projects = [
     device: 'web',
     image: '/projects/moveis-planejados/ed-3d-aberto.webp',
     cover: '/projects/moveis-planejados/ed-3d.webp',
-    liveUrl: 'https://moveis-planejados-ashen.vercel.app',
     intro:
       'Um sistema para o marceneiro autônomo montar o móvel com as medidas reais, mostrar ao cliente em 3D, saber exatamente quanto vai gastar de material e entregar uma proposta com cara de empresa grande — tudo no navegador, sem instalar nada e sem pagar caro por software de fábrica.',
     challenge:

@@ -550,6 +550,8 @@ export const caseStudies = {
     mobile: {
       title: 'Primeiro no celular',
       text: 'A maioria dos clientes chega pelo celular, vindo do Instagram. Por isso cada tela foi pensada primeiro para o telefone: menu grande, categorias que deslizam com o dedo, a peça abrindo em tela cheia e o WhatsApp sempre a um toque. Quem prefere menos movimento na tela vê o site sem animações.',
+      video: '/projects/a-pequena-de-ouro/celular.mp4',
+      poster: '/projects/a-pequena-de-ouro/celular.webp',
       images: [
         '/projects/a-pequena-de-ouro/mobile-inicio.webp',
         '/projects/a-pequena-de-ouro/mobile-loja.webp',
@@ -585,6 +587,12 @@ export const caseStudies = {
       text: 'O nome da fotógrafa aparece, a cortina se abre e o visitante passa a ver o mundo pelo visor da câmera dela. Cada troca de foto imita o clique do obturador: antes de ler qualquer palavra, a pessoa já entendeu que está diante de um trabalho autoral.',
       video: '/projects/gloria-eliza/abertura.mp4',
       poster: '/projects/gloria-eliza/hero.webp',
+    },
+    siteVideo: {
+      title: 'Menos de 2 minutos de site',
+      text: 'Veja o site do jeito que o visitante usa: a abertura, o mergulho na câmera, os ensaios em destaque, os serviços e o álbum.',
+      video: '/projects/gloria-eliza/site-completo.mp4',
+      poster: '/projects/gloria-eliza/site-completo.webp',
     },
     structure: {
       title: 'Quatro problemas, uma resposta',
@@ -711,6 +719,8 @@ export const caseStudies = {
     mobile: {
       title: 'A mesma experiência no celular',
       text: 'Quem vem do Instagram ou recebe o link pelo WhatsApp já está com o celular na mão. A abertura, o álbum e os filtros foram pensados para funcionar com o polegar, sem perder o cuidado com cada imagem.',
+      video: '/projects/gloria-eliza/celular.mp4',
+      poster: '/projects/gloria-eliza/celular.webp',
       images: [
         '/projects/gloria-eliza/m-hero.webp',
         '/projects/gloria-eliza/m-album.webp',
@@ -746,6 +756,12 @@ export const caseStudies = {
       text: 'O slogan da marca é "Sua imagem chega primeiro". O espelho de LED do provador virou a entrada do site e se abre em cinco espelhos com vídeos reais da loja. Antes de ler qualquer coisa, o visitante já vê o padrão da marca.',
       video: '/projects/bell-modas/hero.mp4',
       poster: '/projects/bell-modas/hero.webp',
+    },
+    siteVideo: {
+      title: '2 minutos de site',
+      text: 'Veja o caminho de quem compra: a entrada pelo espelho, as categorias, os looks, o catálogo com filtros e a página do produto.',
+      video: '/projects/bell-modas/site-completo.mp4',
+      poster: '/projects/bell-modas/site-completo.webp',
     },
     structure: {
       title: 'Cinco objetivos, uma vitrine',
@@ -836,6 +852,8 @@ export const caseStudies = {
     mobile: {
       title: 'A mesma loja, no celular',
       text: 'Da primeira tela ao pedido, tudo pensado para o polegar: o catálogo com filtros, a página do produto e o formulário que termina no WhatsApp.',
+      video: '/projects/bell-modas/celular.mp4',
+      poster: '/projects/bell-modas/celular.webp',
       images: [
         '/projects/bell-modas/m-hero.webp',
         '/projects/bell-modas/m-catalogo.webp',
@@ -874,6 +892,12 @@ export const caseStudies = {
       text: 'O site abre com o logo cursivo da loja, um contador até 100 e o topo amarelo surgindo — a primeira impressão de uma rede regional sólida, não de mais um perfil de Instagram.',
       video: '/projects/lins-perfumaria/abertura.mp4',
       poster: '/projects/lins-perfumaria/hero.webp',
+    },
+    siteVideo: {
+      title: '2 minutos de site',
+      text: 'Veja o caminho de quem compra: o topo amarelo, os destaques, as lojas, o catálogo completo e a sacola.',
+      video: '/projects/lins-perfumaria/site-completo.mp4',
+      poster: '/projects/lins-perfumaria/site-completo.webp',
     },
     structure: {
       title: 'Cinco dores, um site',
@@ -967,6 +991,16 @@ export const caseStudies = {
         '/projects/lins-perfumaria/catalogo.webp',
         '/projects/lins-perfumaria/busca.webp',
         '/projects/lins-perfumaria/final.webp',
+      ],
+    },
+    mobile: {
+      title: 'A mesma vitrine, no celular',
+      text: 'O cliente vem do Instagram e do WhatsApp com o celular na mão. Veja como ele navega pela vitrine e encontra o produto usando só o polegar.',
+      video: '/projects/lins-perfumaria/celular.mp4',
+      poster: '/projects/lins-perfumaria/celular.webp',
+      images: [
+        '/projects/lins-perfumaria/m-home.webp',
+        '/projects/lins-perfumaria/m-pick.webp',
       ],
     },
     fullBleed: {

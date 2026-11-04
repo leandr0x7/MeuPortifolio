@@ -1,0 +1,138 @@
+import { useEffect, useState } from 'react'
+import { PropostaView, Noindex } from './PropostaPage'
+import { encodeProposta } from '../data/proposta'
+
+/*
+ * Página escondida (sem link no site) para montar um orçamento avulso.
+ * O rascunho fica neste navegador; o link gerado leva o orçamento dentro dele.
+ */
+const KEY = 'rascunho-orcamento'
+const VAZIO = {
+  cliente: '', projeto: '', resumo: '', prazo: '', pagamento: '', validade: '', obs: '',
+  itens: [{ nome: '', desc: '', qtd: 1, valor: '' }],
+  descontos: [],
+}
+
+const load = () => {
+  try {
+    return JSON.parse(localStorage.getItem(KEY)) || VAZIO
+  } catch {
+    return VAZIO
+  }
+}
+
+const input = 'w-full min-w-0 rounded-md border border-white/15 bg-white/[0.03] px-3 py-2.5 text-[15px] text-ink outline-none transition-colors placeholder:text-grey focus:border-ink'
+const btn = 'type-label rounded-full border border-white/20 px-4 py-2 text-ink transition-colors hover:border-ink'
+const linha = 'grid grid-cols-[1fr_64px_96px_auto] gap-2'
+
+function Campo({ label, className = '', children }) {
+  return (
+    <label className={`flex flex-col gap-1.5 ${className}`}>
+      <span className="type-label-xs text-grey-light">{label}</span>
+      {children}
+    </label>
+  )
+}
+
+export default function CriarOrcamentoPage() {
+  const [d, setD] = useState(load)
+  const [link, setLink] = useState('')
+  const [copiado, setCopiado] = useState(false)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(d))
+    } catch {
+      /* sem rascunho, a página continua funcionando */
+    }
+    setCopiado(false)
+    let vivo = true
+    encodeProposta(d).then((c) => vivo && setLink(`${location.origin}/proposta#${c}`))
+    return () => {
+      vivo = false
+    }
+  }, [d])
+
+  const set = (k) => (e) => setD({ ...d, [k]: e.target.value })
+  const setLinha = (lista, i, k) => (e) =>
+    setD({ ...d, [lista]: d[lista].map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)) })
+  const add = (lista, novo) => () => setD({ ...d, [lista]: [...d[lista], novo] })
+  const del = (lista, i) => () => setD({ ...d, [lista]: d[lista].filter((_, j) => j !== i) })
+
+  const copiar = async () => {
+    await navigator.clipboard.writeText(link)
+    setCopiado(true)
+  }
+  const zap = 'https://wa.me/?text=' + encodeURIComponent(`Olá${d.cliente ? `, ${d.cliente}` : ''}! Segue a sua proposta: ${link}`)
+  const pronto = d.cliente.trim() && d.itens.some((i) => i.nome.trim())
+  const off = pronto ? '' : 'pointer-events-none opacity-40'
+
+  return (
+    <main className="mx-auto w-full max-w-[1320px] px-5 pb-32 pt-32 md:px-10 md:pt-40">
+      <Noindex />
+      <h1 className="font-display text-[clamp(32px,5vw,56px)] font-bold tracking-tight text-ink">Criar orçamento</h1>
+
+      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-10">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Campo label="Cliente"><input className={input} value={d.cliente} onChange={set('cliente')} /></Campo>
+            <Campo label="Projeto"><input className={input} value={d.projeto} onChange={set('projeto')} placeholder="Site da empresa" /></Campo>
+            <Campo label="Apresentação" className="sm:col-span-2"><textarea rows={3} className={input} value={d.resumo} onChange={set('resumo')} /></Campo>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h2 className="type-h6 text-ink">O que tem no projeto</h2>
+            {d.itens.map((it, i) => (
+              <div key={i} className={`${linha} rounded-lg border border-white/10 p-3`}>
+                <input aria-label="Item" className={input} placeholder="Item" value={it.nome} onChange={setLinha('itens', i, 'nome')} />
+                <input aria-label="Quantidade" type="number" min="1" className={input} value={it.qtd} onChange={setLinha('itens', i, 'qtd')} />
+                <input aria-label="Valor unitário" type="number" min="0" step="0.01" className={input} placeholder="R$" value={it.valor} onChange={setLinha('itens', i, 'valor')} />
+                <button type="button" aria-label="Remover item" onClick={del('itens', i)} className="px-2 text-grey hover:text-ink">×</button>
+                <textarea aria-label="Descrição" rows={2} className={`${input} col-span-4`} placeholder="Descrição (opcional)" value={it.desc} onChange={setLinha('itens', i, 'desc')} />
+              </div>
+            ))}
+            <button type="button" className={`${btn} self-start`} onClick={add('itens', { nome: '', desc: '', qtd: 1, valor: '' })}>+ Item</button>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h2 className="type-h6 text-ink">Descontos</h2>
+            {d.descontos.map((x, i) => (
+              <div key={i} className={linha}>
+                <input aria-label="Nome do desconto" className={input} placeholder="Ex.: Pix à vista" value={x.nome} onChange={setLinha('descontos', i, 'nome')} />
+                <select aria-label="Tipo de desconto" className={input} value={x.tipo} onChange={setLinha('descontos', i, 'tipo')}>
+                  <option className="text-black" value="%">%</option>
+                  <option className="text-black" value="R$">R$</option>
+                </select>
+                <input aria-label="Valor do desconto" type="number" min="0" step="0.01" className={input} value={x.valor} onChange={setLinha('descontos', i, 'valor')} />
+                <button type="button" aria-label="Remover desconto" onClick={del('descontos', i)} className="px-2 text-grey hover:text-ink">×</button>
+              </div>
+            ))}
+            <button type="button" className={`${btn} self-start`} onClick={add('descontos', { nome: '', tipo: '%', valor: '' })}>+ Desconto</button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Campo label="Prazo"><input className={input} value={d.prazo} onChange={set('prazo')} placeholder="30 dias úteis" /></Campo>
+            <Campo label="Pagamento"><input className={input} value={d.pagamento} onChange={set('pagamento')} placeholder="50% + 50% na entrega" /></Campo>
+            <Campo label="Válida até"><input type="date" className={input} value={d.validade} onChange={set('validade')} /></Campo>
+            <Campo label="Observações" className="sm:col-span-3"><textarea rows={4} className={input} value={d.obs} onChange={set('obs')} /></Campo>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" disabled={!pronto} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">
+              {copiado ? 'Link copiado' : 'Copiar link'}
+            </button>
+            <a href={zap} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Enviar no WhatsApp</a>
+            <a href={link} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Abrir</a>
+            <button type="button" className="type-label ml-auto text-grey hover:text-ink" onClick={() => window.confirm('Limpar este orçamento?') && setD(VAZIO)}>Limpar</button>
+          </div>
+          {!pronto && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item para gerar o link.</p>}
+        </div>
+
+        <aside className="min-w-0 self-start rounded-lg border border-white/10 p-6 md:p-8 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto" data-lenis-prevent>
+          <p className="type-label-xs mb-6 text-grey">Como o cliente vai ver</p>
+          <PropostaView data={d} comAprovar={false} />
+        </aside>
+      </div>
+    </main>
+  )
+}

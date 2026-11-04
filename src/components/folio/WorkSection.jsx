@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Reveal from './Reveal'
@@ -15,9 +15,22 @@ const WORK_BG =
   'https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=2400&auto=format&fit=crop'
 
 function WorkRow({ project, index, isLast }) {
+  /* no celular não há hover: a linha que passa pelo meio da tela revela o banner */
+  const rowRef = useRef(null)
+  const [inCenter, setInCenter] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([e]) => setInCenter(e.isIntersecting), {
+      rootMargin: '-50% 0px -50% 0px',
+    })
+    observer.observe(rowRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <Reveal delay={index * 0.05}>
       <Link
+        ref={rowRef}
         to={`/${project.slug}`}
         className="group relative block h-[180px] overflow-hidden md:h-[240px]"
       >
@@ -25,12 +38,12 @@ function WorkRow({ project, index, isLast }) {
         {isLast && <span className="hairline absolute bottom-0 left-0" />}
 
         {/* banner do projeto revelado no hover */}
-        <div className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100">
+        <div className={`absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 ${inCenter ? 'max-md:opacity-100' : ''}`}>
           <img
             src={project.cover || project.image}
             alt={project.title}
             loading="lazy"
-            className="h-full w-full scale-110 object-cover transition-transform duration-700 ease-out group-hover:scale-100"
+            className={`h-full w-full scale-110 object-cover transition-transform duration-700 ease-out group-hover:scale-100 ${inCenter ? 'max-md:scale-100' : ''}`}
           />
           <div className="absolute inset-0 bg-bg/55" />
         </div>

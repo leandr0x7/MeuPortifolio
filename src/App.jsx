@@ -6,6 +6,8 @@ import 'lenis/dist/lenis.css'
 import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
 import OrcamentoPage from './pages/OrcamentoPage'
+import CriarOrcamentoPage from './pages/CriarOrcamentoPage'
+import PropostaPage from './pages/PropostaPage'
 import SiteChrome from './components/folio/SiteChrome'
 import { projects } from './data/projects'
 
@@ -49,6 +51,8 @@ export default function App() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/orcamento" element={<OrcamentoPage />} />
+          <Route path="/criar-orcamento" element={<CriarOrcamentoPage />} />
+          <Route path="/proposta" element={<PropostaPage />} />
           {projects.map((project) => (
             <Route
               key={project.slug}
