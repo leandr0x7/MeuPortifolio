@@ -30,6 +30,20 @@ export const BASES = [
     note: 'Escolher o tipo não muda o preço base, exceto a página de vendas, que inclui a redação persuasiva e mais seções.',
   },
   {
+    id: 'vitrine', group: 'Sites e páginas', name: 'Vitrine para loja', price: 1647, days: 7, plan: 'basico',
+    desc: 'A vitrine da sua loja na internet, com pedido pelo WhatsApp.',
+    plain: 'É uma página que funciona como a vitrine da sua loja na internet. O cliente vê as peças organizadas por categoria, escolhe a que gostou e te chama no WhatsApp com a mensagem pronta. É ideal pra colocar no link da bio do Instagram.',
+    items: ['Até 100 produtos organizados por categoria', 'Botão de WhatsApp em cada peça, com o nome do produto na mensagem', 'Funciona no celular e no computador, com publicação online'],
+    who: 'Lojas que vendem pelo Instagram e pelo WhatsApp e querem mostrar todas as peças num lugar só, sem precisar responder "quanto custa?" uma por uma no direct.',
+    variants: [
+      { id: 'roupas', name: 'Loja de roupas e acessórios', d: 'Peças por categoria (vestidos, conjuntos, calçados…), com tamanhos e preço ou "sob consulta".' },
+      { id: 'cosmeticos', name: 'Cosméticos e perfumaria', d: 'Produtos por marca ou linha, com descrição curta e foto.' },
+      { id: 'atelie', name: 'Ateliê e produtos artesanais', d: 'Peças sob encomenda, com o cliente pedindo o orçamento pelo WhatsApp.' },
+      { id: 'doceria', name: 'Lanchonete e doceria', d: 'Cardápio com fotos, com o pedido saindo direto pelo WhatsApp.' },
+    ],
+    note: 'Não inclui pagamento online, carrinho nem painel de edição. Pra trocar peças e preços, use um plano mensal ou peça edições avulsas. Se a loja crescer, o valor pago pode ser abatido no upgrade pra loja virtual pronta.',
+  },
+  {
     id: 'institucional', group: 'Sites e páginas', name: 'Site institucional', price: 2497, days: 10, plan: 'basico',
     desc: 'O endereço da sua empresa na internet.',
     plain: 'É o site que mostra quem você é, o que faz, onde fica e como falar com você. É o que o cliente procura no Google antes de comprar ou contratar.',
