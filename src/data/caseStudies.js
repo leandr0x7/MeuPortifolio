@@ -677,19 +677,54 @@ export const caseStudies = {
         text: 'O álbum tem página própria: 42 fotos em 9 categorias, com filtro por tipo de trabalho e ampliação em tela cheia. Quem quer um ensaio de casal vê só casais, sem rolar o feed inteiro do Instagram.',
         image: '/projects/gloria-eliza/album.mp4',
       },
-      {
-        title: 'Escolher fotos sem cadastro e sem confusão',
-        text: 'O cliente recebe um link único pelo WhatsApp e vê as fotos com marca d\'água. Cada foto tem um número e um círculo de seleção, e um contador mostra na hora quantas estão incluídas no pacote e quanto custam as extras. Ele envia a escolha, combina o pagamento e baixa as fotos em alta qualidade na mesma página, quando a Glória liberar.',
-      },
-      {
-        title: 'Um painel que só mostra o próximo passo',
-        text: 'Não parece um sistema: o que depende da Glória aparece primeiro, em frases como "Escolheu 20. Hora de editar e entregar". Ela cria a sessão, envia as fotos de uma vez, manda o link, recebe a seleção organizada, marca o pagamento e libera a entrega. E troca as fotos do próprio site sem depender de ninguém.',
-      },
-      {
-        title: 'As fotos protegidas até o pagamento',
-        text: 'O maior medo de quem vende foto é ver o trabalho copiado antes de receber. O original fica guardado e só sai quando a Glória libera; o cliente vê uma prévia menor, com a marca d\'água gravada na própria imagem. Cada galeria tem um link difícil de adivinhar, que não aparece no Google, e o acesso aos arquivos expira.',
-      },
     ],
+    process: {
+      label: 'Venda das fotos',
+      title: 'Do ensaio à entrega, sem troca de mensagens com número de arquivo',
+      text: 'Além do site, a Glória ganhou um painel para vender cada ensaio. Ela envia as fotos, o cliente escolhe pelo link, as fotos a mais são cobradas à parte e a entrega só acontece quando ela libera. Este é o caminho completo de uma sessão real.',
+      steps: [
+        {
+          title: 'Ela cria a sessão com o pacote e o valor da foto extra',
+          text: 'Para cada cliente, a Glória informa quantas fotos o pacote inclui e quanto custa cada foto a mais. A lista de clientes mostra em que ponto cada sessão está: aguardando a escolha, fotos para editar ou fotos entregues.',
+          image: '/projects/gloria-eliza/painel-lista.webp',
+        },
+        {
+          title: 'Envia todas as fotos do ensaio, já com marca d\'água',
+          text: 'Ela arrasta as fotos de uma vez e o painel numera cada uma. A prévia que o cliente vê sai sozinha em tamanho reduzido e com a marca d\'água gravada na própria imagem. O original continua guardado e nunca vai para o link do cliente.',
+          image: '/projects/gloria-eliza/painel-sessao-aguardando.webp',
+        },
+        {
+          title: 'Manda o link pelo WhatsApp',
+          text: 'Um botão abre o WhatsApp com a mensagem pronta e o link privado da galeria. Só quem tem o link vê as fotos, e ele não aparece no Google. O cliente não precisa criar conta nem baixar aplicativo.',
+          image: '/projects/gloria-eliza/painel-cliente-aguardando-d.webp',
+        },
+        {
+          title: 'O cliente escolhe, e as fotos a mais já entram com o valor',
+          text: 'Cada foto tem número e um círculo de seleção. O contador mostra na hora quantas estão no pacote e quanto custam as extras: escolheu 10 num pacote de 8, a tela já mostra "+ 2 fotos extras × R$ 15,00 = R$ 30,00". Ninguém precisa fazer conta nem mandar lista de números pelo WhatsApp.',
+          image: '/projects/gloria-eliza/painel-escolha.mp4',
+        },
+        {
+          title: 'Dá para ver cada foto em tela cheia antes de decidir',
+          text: 'O cliente amplia a foto, passa para a próxima e marca ali mesmo. Escolher fica tão simples quanto folhear um álbum, no celular ou no computador.',
+          image: '/projects/gloria-eliza/painel-lightbox-d.webp',
+        },
+        {
+          title: 'Travas que dificultam a cópia antes do pagamento',
+          text: 'Na galeria, o clique direito, arrastar a foto e os atalhos de salvar e de print são bloqueados, e a tela fica borrada quando o cliente aperta Print Screen ou abre a ferramenta de recorte. Nenhum site consegue impedir 100% uma foto da tela tirada com outro celular. Por isso a proteção que garante é a marca d\'água gravada na imagem e a resolução reduzida: a foto boa, sem marca, só sai quando a Glória libera.',
+          image: '/projects/gloria-eliza/painel-protecao.mp4',
+        },
+        {
+          title: 'Ela recebe as escolhidas, edita e anexa as versões finais',
+          text: 'Quando o cliente envia, a sessão mostra as fotos escolhidas sem marca d\'água, com a opção de baixar todas em ZIP para editar. Depois ela anexa as fotos editadas, que encontram a original sozinhas pelo nome do arquivo, e marca o pagamento das extras.',
+          image: '/projects/gloria-eliza/painel-sessao-entregue.webp',
+        },
+        {
+          title: 'O cliente baixa as fotos editadas pelo mesmo link',
+          text: 'Quando a Glória libera a entrega, o mesmo link do cliente vira a página de download: todas de uma vez em ZIP ou uma a uma, em alta qualidade. Só ela decide quando o cliente recebe os arquivos finais.',
+          image: '/projects/gloria-eliza/painel-cliente-entregue-d.webp',
+        },
+      ],
+    },
     ticker: [
       'Eternizo emoções',
       'Você vive',

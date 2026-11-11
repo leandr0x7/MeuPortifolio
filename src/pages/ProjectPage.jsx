@@ -69,6 +69,77 @@ function FullBleed({ src, alt }) {
   )
 }
 
+/* Blocos alternados de texto + mídia (features e processo usam o mesmo formato). */
+function FeatureBlocks({ items }) {
+  return (
+    <>
+    {items.map((feature, i) => (
+      <div
+        key={feature.title}
+        className={`grid grid-cols-1 items-center gap-10 md:gap-16 ${
+          feature.image || feature.images ? 'md:grid-cols-2' : ''
+        } ${
+          i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
+        }`}
+      >
+        {feature.images ? (
+          /* várias telas do app lado a lado, em molduras de celular */
+          <Reveal className="flex flex-wrap justify-center gap-3 md:gap-4">
+            {feature.images.map((src) => (
+              <PhoneMockup
+                key={src}
+                src={src}
+                alt={feature.title}
+                className={feature.images.length > 3 ? 'basis-[45%]' : 'flex-1'}
+              />
+            ))}
+          </Reveal>
+        ) : feature.image ? (
+          <Reveal className="overflow-hidden rounded-lg">
+            {/\.(mp4|webm)$/i.test(feature.image) ? (
+              /* gravação de tela: inteira, sem corte; clique abre em tela cheia */
+              <video
+                src={feature.image}
+                aria-label={feature.title}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onClick={(e) => e.currentTarget.requestFullscreen?.()}
+                className="aspect-video w-full cursor-zoom-in object-cover"
+              />
+            ) : (
+            <motion.img
+              src={feature.image}
+              alt={feature.title}
+              loading="lazy"
+              className="aspect-video w-full object-cover"
+              whileHover={{ scale: 1.04 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            />
+            )}
+          </Reveal>
+        ) : null}
+        <div>
+          <Reveal>
+            <p className="type-label-xs text-grey">
+              {String(i + 1).padStart(2, '0')}
+            </p>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h3 className="type-h5 mt-4 text-ink">{feature.title}</h3>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="type-body mt-6 text-grey-light">{feature.text}</p>
+          </Reveal>
+        </div>
+      </div>
+    ))}
+    </>
+  )
+}
+
 export default function ProjectPage({ project }) {
   const next = getNextProject(project.slug)
   const cs = getCaseStudy(project.slug)
@@ -329,69 +400,17 @@ export default function ProjectPage({ project }) {
       {/* ── features (blocos alternados de texto + imagem) ── */}
       {cs?.features && (
         <Container className="flex flex-col gap-24 pt-32">
-          {cs.features.map((feature, i) => (
-            <div
-              key={feature.title}
-              className={`grid grid-cols-1 items-center gap-10 md:gap-16 ${
-                feature.image || feature.images ? 'md:grid-cols-2' : ''
-              } ${
-                i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
-              }`}
-            >
-              {feature.images ? (
-                /* várias telas do app lado a lado, em molduras de celular */
-                <Reveal className="flex flex-wrap justify-center gap-3 md:gap-4">
-                  {feature.images.map((src) => (
-                    <PhoneMockup
-                      key={src}
-                      src={src}
-                      alt={feature.title}
-                      className={feature.images.length > 3 ? 'basis-[45%]' : 'flex-1'}
-                    />
-                  ))}
-                </Reveal>
-              ) : feature.image ? (
-                <Reveal className="overflow-hidden rounded-lg">
-                  {/\.(mp4|webm)$/i.test(feature.image) ? (
-                    /* gravação de tela: inteira, sem corte; clique abre em tela cheia */
-                    <video
-                      src={feature.image}
-                      aria-label={feature.title}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      onClick={(e) => e.currentTarget.requestFullscreen?.()}
-                      className="aspect-video w-full cursor-zoom-in object-cover"
-                    />
-                  ) : (
-                  <motion.img
-                    src={feature.image}
-                    alt={feature.title}
-                    loading="lazy"
-                    className="aspect-video w-full object-cover"
-                    whileHover={{ scale: 1.04 }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                  )}
-                </Reveal>
-              ) : null}
-              <div>
-                <Reveal>
-                  <p className="type-label-xs text-grey">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                </Reveal>
-                <Reveal delay={0.06}>
-                  <h3 className="type-h5 mt-4 text-ink">{feature.title}</h3>
-                </Reveal>
-                <Reveal delay={0.12}>
-                  <p className="type-body mt-6 text-grey-light">{feature.text}</p>
-                </Reveal>
-              </div>
-            </div>
-          ))}
+          <FeatureBlocks items={cs.features} />
+        </Container>
+      )}
+
+      {/* ── processo em destaque: passo a passo de como o sistema funciona ── */}
+      {cs?.process && (
+        <Container className="pt-40">
+          <SectionHeading label={cs.process.label || 'Como funciona'} title={cs.process.title} text={cs.process.text} />
+          <div className="mt-20 flex flex-col gap-24">
+            <FeatureBlocks items={cs.process.steps} />
+          </div>
         </Container>
       )}
 
