@@ -16,3 +16,13 @@ assert.equal(computeQuote({ base: 'landing', variant: { landing: 'vendas' }, pix
 assert.equal(parseMoney('2.000,50'), 2000.5)
 assert.ok(Number.isNaN(parseMoney('')))
 console.log('servicos ok')
+
+// parcelas: até 3x sem juros; 12x repassa a taxa (12,40%) e eu recebo o total cheio
+import { installments } from './servicos.js'
+const p = installments(1647)
+assert.equal(p[2].each, 549) // 3x de 549,00 sem juros
+assert.equal(p[2].juros, false)
+assert.equal(p[11].each, 156.68) // 1647 / 0,876 / 12, arredondado para cima
+assert.ok(p[11].total * (1 - 0.124) >= 1647)
+assert.deepEqual(installments(0), [])
+console.log('parcelas ok')

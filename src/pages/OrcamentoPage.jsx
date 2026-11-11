@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Reveal from '../components/folio/Reveal'
+import Parcelas, { resumoParcelas } from '../components/folio/Parcelas'
 import { ADDONS, BASES, CONFIG, PLANS, PRESETS, computeQuote, isAvailable, parseMoney } from '../data/servicos'
 
 /*
@@ -43,6 +44,8 @@ export default function OrcamentoPage() {
   const resumoRef = useRef(null)
 
   const q = useMemo(() => computeQuote({ base, variant, add, plan, pix }), [base, variant, add, plan, pix])
+  // cartão parte do valor cheio, sem o desconto do Pix
+  const cardTotal = useMemo(() => computeQuote({ base, variant, add, plan, pix: false }).total, [base, variant, add, plan])
 
   // barra de total no celular só depois do topo
   useEffect(() => {
@@ -93,6 +96,7 @@ export default function OrcamentoPage() {
     out.push(
       ...block('💰', 'RESUMO', [
         `Total do projeto: *${brl(q.total)}*${pix ? ' (Pix à vista)' : ''}`,
+        ...(cardTotal > 0 ? [`No cartão: ${resumoParcelas(cardTotal)}`] : []),
         `Mensalidade: ${q.plan ? `${q.plan.name} — ${brl(q.plan.price)}/mês` : 'sem mensalidade'}`,
         `Prazo estimado: ${q.days} dias úteis`,
       ]),
@@ -355,6 +359,7 @@ export default function OrcamentoPage() {
               Pagar à vista no Pix e ganhar <b className="text-ink">5% de desconto</b>
             </span>
           </label>
+          <Parcelas total={cardTotal} cols={1} />
 
           <div className="flex flex-col gap-2 rounded-md border border-white/10 p-4">
             <label htmlFor="offer" className="type-label-xs text-ink">Contraproposta</label>

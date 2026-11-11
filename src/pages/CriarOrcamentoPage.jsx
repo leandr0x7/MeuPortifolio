@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { PropostaView, Noindex } from './PropostaPage'
 import { encodeProposta } from '../data/proposta'
+import { ADDONS, BASES } from '../data/servicos'
+
+// sugestões do catálogo da página /orcamento: entram como item comum, que dá para editar ou remover
+const CATALOGO = Object.fromEntries([
+  ...BASES.map((b) => [b.id, { nome: b.name, desc: b.items.join(' · '), qtd: 1, valor: b.price }]),
+  ...ADDONS.map((a) => [a.id, { nome: a.name, desc: a.desc, qtd: 1, valor: a.price }]),
+])
 
 /*
  * Página escondida (sem link no site) para montar um orçamento avulso.
@@ -91,7 +98,32 @@ export default function CriarOrcamentoPage() {
                 <textarea aria-label="Descrição" rows={2} className={`${input} col-span-4`} placeholder="Descrição (opcional)" value={it.desc} onChange={setLinha('itens', i, 'desc')} />
               </div>
             ))}
-            <button type="button" className={`${btn} self-start`} onClick={add('itens', { nome: '', desc: '', qtd: 1, valor: '' })}>+ Item</button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="button" className={btn} onClick={add('itens', { nome: '', desc: '', qtd: 1, valor: '' })}>+ Item</button>
+              <select
+                aria-label="Adicionar do catálogo"
+                className={`${input} w-auto`}
+                value=""
+                onChange={(e) => {
+                  const novo = CATALOGO[e.target.value]
+                  // o primeiro item vazio é substituído em vez de ficar sobrando
+                  const itens = d.itens.filter((i) => i.nome.trim() || String(i.valor).trim())
+                  setD({ ...d, itens: [...itens, novo] })
+                }}
+              >
+                <option className="text-black" value="">+ Do catálogo…</option>
+                <optgroup className="text-black" label="Pacotes">
+                  {BASES.map((b) => (
+                    <option key={b.id} value={b.id}>{b.name}</option>
+                  ))}
+                </optgroup>
+                <optgroup className="text-black" label="Extras">
+                  {ADDONS.map((a) => (
+                    <option key={a.id} value={a.id}>{a.name}</option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -116,6 +148,10 @@ export default function CriarOrcamentoPage() {
             <Campo label="Válida até"><input type="date" className={input} value={d.validade} onChange={set('validade')} /></Campo>
             <Campo label="Observações" className="sm:col-span-3"><textarea rows={4} className={input} value={d.obs} onChange={set('obs')} /></Campo>
           </div>
+          <label className="type-body flex cursor-pointer items-center gap-3 text-grey-light">
+            <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={d.cartao !== false} onChange={(e) => setD({ ...d, cartao: e.target.checked })} />
+            Mostrar parcelamento no cartão (até 3x sem juros, até 12x com juros)
+          </label>
 
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" disabled={!pronto} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">

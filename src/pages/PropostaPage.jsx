@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { CONFIG } from '../data/servicos'
 import { computeProposta, decodeProposta } from '../data/proposta'
+import Parcelas from '../components/folio/Parcelas'
 
 const brl = (n) => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const fmtData = (d) => (d ? new Date(d + 'T12:00').toLocaleDateString('pt-BR') : '')
+// desconto com "pix" no nome vale só à vista: o cartão parte do valor sem ele
+const cardTotal = (q) => q.total + q.abatimentos.filter((d) => /pix/i.test(d.nome || '')).reduce((s, d) => s + d.total, 0)
 
 export function Noindex() {
   useEffect(() => {
@@ -52,6 +55,7 @@ export function PropostaView({ data, comAprovar = true }) {
         <p className="type-label-xs text-grey">Investimento total</p>
         <p className="mt-2 font-display text-[clamp(36px,7vw,60px)] font-bold leading-none text-ink">{brl(q.total)}</p>
         {q.desconto > 0 && <p className="type-body mt-3 text-accent">Você economiza {brl(q.desconto)}</p>}
+        {data.cartao !== false && <Parcelas total={cardTotal(q)} className="mt-4" />}
         {info.length > 0 && (
           <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {info.map(([k, v]) => (

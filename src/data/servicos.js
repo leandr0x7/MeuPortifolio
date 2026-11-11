@@ -11,6 +11,23 @@ export const CONFIG = {
   comboMin: 3,
   comboDiscount: 0.05,
   minOfferRatio: 0.6,
+  cardFreeUpTo: 3, // até 3x a taxa da maquininha fica comigo; de 4x em diante o cliente paga os juros
+}
+
+/* Taxa da InfinitePay por parcela (Visa/Mastercard, maquininha, recebimento em 1 dia útil).
+ * Elo/Amex cobram cerca de 1 ponto a mais. Atualize se o plano ou a maquininha mudar. */
+export const CARD_FEES = [3.15, 5.39, 6.12, 6.85, 7.57, 8.28, 8.99, 9.69, 10.38, 11.06, 11.74, 12.4]
+
+/* Parcelas no cartão: sem juros até cardFreeUpTo; depois o valor sobe para eu receber o mesmo
+ * total líquido (total ÷ (1 − taxa)). Parcela arredondada para cima, nunca recebo a menos. */
+export function installments(total) {
+  if (!(total > 0)) return []
+  return CARD_FEES.map((fee, i) => {
+    const n = i + 1
+    const juros = n > CONFIG.cardFreeUpTo
+    const each = Math.ceil(((juros ? total / (1 - fee / 100) : total) / n) * 100) / 100
+    return { n, each, total: Math.round(each * n * 100) / 100, juros }
+  })
 }
 
 export const BASES = [
@@ -76,7 +93,7 @@ export const BASES = [
     id: 'loja', group: 'Lojas e sistemas', name: 'Loja virtual pronta', price: 5497, days: 15, plan: 'intermediario',
     desc: 'Venda online rápido, em uma plataforma consolidada.',
     plain: 'É uma loja online montada sobre uma plataforma já testada (Nuvemshop, WooCommerce ou Shopify). Você cadastra os produtos, recebe os pedidos e o cliente paga por Pix ou cartão.',
-    items: ['Até 50 produtos cadastrados', 'Pix e cartão configurados', 'Visual adaptado à sua marca'],
+    items: ['Até 100 produtos cadastrados', 'Pix e cartão configurados', 'Visual adaptado à sua marca'],
     who: 'Quem quer começar a vender logo, com pouco investimento e sem mexer em programação.',
     extra: 'Produtos extras: + R$ 297 a cada 100 produtos',
     variants: [
@@ -85,7 +102,7 @@ export const BASES = [
       { id: 'zapcat', name: 'Catálogo com pedido no WhatsApp', d: 'O cliente monta o carrinho e finaliza a compra conversando com você.' },
       { id: 'servicospagos', name: 'Venda de serviços e agendamentos', d: 'O cliente escolhe o serviço, o horário e paga na hora.' },
     ],
-    note: 'Até 50 produtos inclusos. A cada 100 produtos a mais, some R$ 297 pelo extra do passo 2. A mensalidade da plataforma (Nuvemshop, Shopify) é paga por você diretamente a ela.',
+    note: 'Até 100 produtos inclusos. A cada 100 produtos a mais, some R$ 297 pelo extra do passo 2. A mensalidade da plataforma (Nuvemshop, Shopify) é paga por você diretamente a ela.',
   },
   {
     id: 'lojamedida', group: 'Lojas e sistemas', name: 'Loja sob medida', price: 14997, days: 40, plan: 'sistemas', from: true,
@@ -164,7 +181,7 @@ export const BASES = [
 export const ADDONS = [
   { id: 'gateway', name: 'Pagamento online', price: 997, days: 3, unit: 'un', multi: false, inc: ['loja', 'lojamedida'], desc: 'Pix e cartão direto no seu site.' },
   { id: 'frete', name: 'Cálculo de frete', price: 597, days: 2, unit: 'un', multi: false, inc: ['lojamedida'], desc: 'Correios e transportadoras calculados na hora da compra.' },
-  { id: 'produtos', name: 'Mais 100 produtos cadastrados', price: 297, days: 1, unit: '100 produtos', multi: true, inc: [], only: ['loja'], desc: 'A loja virtual pronta inclui 50 produtos. A cada 100 a mais, o acréscimo é este.', why: 'Disponível só com a loja virtual pronta.' },
+  { id: 'produtos', name: 'Mais 100 produtos cadastrados', price: 297, days: 1, unit: '100 produtos', multi: true, inc: [], only: ['loja'], desc: 'A loja virtual pronta inclui 100 produtos. A cada 100 a mais, o acréscimo é este.', why: 'Disponível só com a loja virtual pronta.' },
   { id: 'zap', name: 'WhatsApp e e-mail automáticos', price: 1497, days: 4, unit: 'un', multi: false, inc: [], desc: 'Respostas automáticas, avisos de pedido e acompanhamento de contatos.' },
   { id: 'seo', name: 'Aparecer melhor no Google', price: 997, days: 3, unit: 'un', multi: false, inc: [], desc: 'Site mais rápido e preparado para subir nas buscas.' },
   { id: 'dominio', name: 'Endereço e e-mail profissional', price: 297, days: 1, unit: 'un', multi: false, inc: ['lojamedida', 'sistema'], desc: 'Configuro tudo para você usar contato@suaempresa.com.br.' },
