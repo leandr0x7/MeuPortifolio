@@ -6,7 +6,7 @@ import { ADDONS, BASES, PROMO, promoPrice } from '../data/servicos'
 // sugestões do catálogo da página /orcamento: entram como item comum, que dá para editar ou remover
 const CATALOGO = Object.fromEntries([
   ...BASES.map((b) => [b.id, { nome: b.name, desc: b.items.join(' · '), qtd: 1, valor: b.price, base: b }]),
-  ...ADDONS.map((a) => [a.id, { nome: a.name, desc: a.desc, qtd: 1, valor: a.price }]),
+  ...ADDONS.map((a) => [a.id, { nome: a.name, desc: a.desc, qtd: 1, valor: a.price, extra: a.id }]),
 ])
 
 /*
@@ -88,7 +88,7 @@ export default function CriarOrcamentoPage() {
     if (base) novo.pacote = base.id
     const promo = base && promoPrice(base)
     // pacote em campanha já entra com o desconto, em reais, para o cliente ver quanto economiza
-    const bf = promo < base?.price ? [{ nome: `${PROMO.name} (${Math.round((1 - promo / base.price) * 100)}% off) · ${base.name}`, tipo: 'R$', valor: base.price - promo }] : []
+    const bf = promo < base?.price ? [{ nome: `${PROMO.name} (${Math.round((1 - promo / base.price) * 100)}% off) · ${base.name}`, tipo: 'R$', valor: base.price - promo, promo: base.id }] : []
     // um segundo pacote não soma com o primeiro: vira outra opção, com valor e descontos próprios
     if (base && o.itens.some((i) => i.pacote)) {
       novaOpcao({ nome: base.name, prazo: `${base.days} dias úteis`, itens: [novo], descontos: bf })

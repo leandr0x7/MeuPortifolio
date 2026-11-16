@@ -24,3 +24,22 @@ assert.equal(antigo[0].prazo, '7 dias')
 const duas = { opcoes: [{ nome: 'Vitrine', itens: [{ qtd: 1, valor: 1647 }], descontos: [{ tipo: 'R$', valor: 250 }] }, { nome: 'Loja', itens: [{ qtd: 1, valor: 5497 }], descontos: [] }] }
 assert.deepEqual(opcoesDe(await decodeProposta(await encodeProposta(duas))).map((o) => computeProposta(o).total), [1397, 5497])
 console.log('opcoes ok')
+
+// item do catálogo viaja só com o id; ao abrir, nome e descrição voltam iguais
+const doCat = { cliente: 'X', opcoes: [{ nome: 'Loja', itens: [{ nome: 'Loja virtual pronta', desc: (await import('./servicos.js')).BASES.find((b) => b.id === 'loja').items.join(' · '), qtd: 1, valor: 5497, pacote: 'loja' }], descontos: [] }] }
+const curto = await encodeProposta(doCat)
+assert.ok(curto.length < 120, 'link com item do catálogo deve ser curto: ' + curto.length)
+assert.deepEqual((await decodeProposta(curto)).opcoes[0].itens[0], doCat.opcoes[0].itens[0])
+console.log('link curto ok')
+
+// nome da opção, prazo e nome do desconto da Black que o criador gera sozinhos também não viajam
+const { BASES: B } = await import('./servicos.js')
+const pac = (id) => { const b = B.find((x) => x.id === id); return { nome: b.name, desc: b.items.join(' · '), qtd: 1, valor: b.price, pacote: id } }
+const ops = [
+  { nome: 'Vitrine para loja', prazo: '7 dias úteis', itens: [pac('vitrine')], descontos: [{ nome: 'Black Friday (15% off) · Vitrine para loja', tipo: 'R$', valor: 250, promo: 'vitrine' }] },
+  { nome: 'Minha loja', prazo: '20 dias', itens: [pac('loja')], descontos: [] },
+]
+const c2 = await encodeProposta({ cliente: 'Espaço Fashion', opcoes: ops })
+assert.ok(c2.length < 200, 'duas opções do catálogo: ' + c2.length)
+assert.deepEqual((await decodeProposta(c2)).opcoes, ops)
+console.log('link mais curto ok')

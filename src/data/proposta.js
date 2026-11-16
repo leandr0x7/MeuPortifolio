@@ -4,11 +4,71 @@
  * ponytail: quem tiver o link poderia editar os dados; se precisar de garantia
  * contra alteração ou de saber quando o cliente abriu, guardar num banco.
  */
+import { ADDONS, BASES } from './servicos.js'
+
 const pipe = async (bytes, stream) =>
   new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())
 
+/* Item puxado do catálogo viaja só com o id: nome e descrição iguais aos do catálogo
+ * saem do link e voltam ao abrir. Texto editado à mão continua indo inteiro. */
+const CATALOGO = Object.fromEntries([
+  ...BASES.map((b) => [b.id, { nome: b.name, desc: b.items.join(' · ') }]),
+  ...ADDONS.map((a) => [a.id, { nome: a.name, desc: a.desc }]),
+])
+const refDe = (i) => i.pacote || i.extra
+// textos que o criador gera sozinho a partir do pacote; se não foram editados, nem viajam
+const PROMO_NOME = 'Black Friday'
+const nomePromo = (d) => {
+  const b = BASES.find((x) => x.id === d.promo)
+  return b && `${PROMO_NOME} (${Math.round((Number(d.valor) / b.price) * 100)}% off) · ${b.name}`
+}
+const padraoOpcao = (o) => {
+  const b = BASES.find((x) => x.id === o.itens?.[0]?.pacote)
+  return b ? { nome: b.name, prazo: `${b.days} dias úteis` } : { nome: '', prazo: '' }
+}
+
+function compactar(data) {
+  const limpo = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null))
+  const item = (i) => {
+    const cat = CATALOGO[refDe(i)]
+    const x = { ...i }
+    if (cat && x.nome === cat.nome) delete x.nome
+    if (cat && x.desc === cat.desc) delete x.desc
+    if (Number(x.qtd) === 1) delete x.qtd
+    return limpo(x)
+  }
+  const desconto = (d) => {
+    const x = { ...d }
+    if (x.promo && x.nome === nomePromo(x)) delete x.nome
+    if (x.tipo === 'R$') delete x.tipo
+    return limpo(x)
+  }
+  const opcao = (o) => {
+    const p = padraoOpcao(o)
+    const x = { ...o, itens: o.itens.map(item), descontos: o.descontos.map(desconto) }
+    if (x.nome === p.nome) delete x.nome
+    if (x.prazo === p.prazo) delete x.prazo
+    if (!x.descontos.length) delete x.descontos
+    return limpo(x)
+  }
+  const out = limpo({ ...data })
+  if (data.opcoes) out.opcoes = data.opcoes.map(opcao)
+  return out
+}
+
+function expandir(data) {
+  const item = (i) => ({ qtd: 1, ...CATALOGO[refDe(i)], ...i })
+  const desconto = (d) => ({ tipo: 'R$', ...(d.promo ? { nome: nomePromo(d) } : {}), ...d })
+  if (data.opcoes)
+    data.opcoes = data.opcoes.map((o) => {
+      const itens = (o.itens || []).map(item)
+      return { ...padraoOpcao({ itens }), ...o, itens, descontos: (o.descontos || []).map(desconto) }
+    })
+  return data
+}
+
 export async function encodeProposta(data) {
-  const bytes = await pipe(new TextEncoder().encode(JSON.stringify(data)), new CompressionStream('deflate-raw'))
+  const bytes = await pipe(new TextEncoder().encode(JSON.stringify(compactar(data))), new CompressionStream('deflate-raw'))
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 
@@ -17,7 +77,7 @@ export async function decodeProposta(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'))
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0))
-    return JSON.parse(new TextDecoder().decode(await pipe(bytes, new DecompressionStream('deflate-raw'))))
+    return expandir(JSON.parse(new TextDecoder().decode(await pipe(bytes, new DecompressionStream('deflate-raw')))))
   } catch {
     return null
   }
