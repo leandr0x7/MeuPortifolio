@@ -93,7 +93,16 @@ export const BASES = [
     id: 'loja', group: 'Lojas e sistemas', name: 'Loja virtual pronta', price: 5497, days: 15, plan: 'intermediario',
     desc: 'Venda online rápido, em uma plataforma consolidada.',
     plain: 'É uma loja online montada sobre uma plataforma já testada (Nuvemshop, WooCommerce ou Shopify). Você cadastra os produtos, recebe os pedidos e o cliente paga por Pix ou cartão.',
-    items: ['Até 100 produtos cadastrados', 'Pix e cartão configurados', 'Visual adaptado à sua marca'],
+    items: [
+      'Até 100 produtos cadastrados, com fotos, variações (tamanho, cor) e estoque',
+      'Painel de controle para gerenciar produtos, preços, estoque e promoções',
+      'Gestão de pedidos e clientes: cada venda chega no painel com status e dados de entrega',
+      'Pagamento online por Pix e cartão configurado',
+      'Carrinho, checkout e cupons de desconto',
+      'Avisos automáticos de pedido por e-mail para o cliente',
+      'Visual adaptado à sua marca, funcionando no celular e no computador',
+      'Treinamento rápido para você operar a loja sozinho',
+    ],
     who: 'Quem quer começar a vender logo, com pouco investimento e sem mexer em programação.',
     extra: 'Produtos extras: + R$ 297 a cada 100 produtos',
     variants: [
