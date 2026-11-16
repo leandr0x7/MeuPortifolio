@@ -88,7 +88,7 @@ export default function CriarOrcamentoPage() {
     if (base) novo.pacote = base.id
     const promo = base && promoPrice(base)
     // pacote em campanha já entra com o desconto, em reais, para o cliente ver quanto economiza
-    const bf = promo < base?.price ? [{ nome: `${PROMO.name} · ${base.name}`, tipo: 'R$', valor: base.price - promo }] : []
+    const bf = promo < base?.price ? [{ nome: `${PROMO.name} (${Math.round((1 - promo / base.price) * 100)}% off) · ${base.name}`, tipo: 'R$', valor: base.price - promo }] : []
     // um segundo pacote não soma com o primeiro: vira outra opção, com valor e descontos próprios
     if (base && o.itens.some((i) => i.pacote)) {
       novaOpcao({ nome: base.name, prazo: `${base.days} dias úteis`, itens: [novo], descontos: bf })
