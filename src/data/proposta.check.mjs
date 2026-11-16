@@ -15,3 +15,12 @@ assert.equal(Math.round(q.desconto * 100), 25940)
 assert.equal(Math.round(q.total * 100), 133460)
 assert.equal(computeProposta({ itens: [{ qtd: 1, valor: 10 }], descontos: [{ tipo: 'R$', valor: 50 }] }).total, 0)
 console.log('proposta ok')
+
+// várias opções na mesma proposta; link antigo (itens soltos) vira uma opção só
+import { opcoesDe } from './proposta.js'
+const antigo = opcoesDe({ prazo: '7 dias', itens: [{ nome: 'Site', qtd: 1, valor: 10 }], descontos: [] })
+assert.equal(antigo.length, 1)
+assert.equal(antigo[0].prazo, '7 dias')
+const duas = { opcoes: [{ nome: 'Vitrine', itens: [{ qtd: 1, valor: 1647 }], descontos: [{ tipo: 'R$', valor: 250 }] }, { nome: 'Loja', itens: [{ qtd: 1, valor: 5497 }], descontos: [] }] }
+assert.deepEqual(opcoesDe(await decodeProposta(await encodeProposta(duas))).map((o) => computeProposta(o).total), [1397, 5497])
+console.log('opcoes ok')

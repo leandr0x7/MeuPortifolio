@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { CONFIG } from '../data/servicos'
-import { computeProposta, decodeProposta } from '../data/proposta'
+import { computeProposta, decodeProposta, opcoesDe } from '../data/proposta'
 import Parcelas from '../components/folio/Parcelas'
 
 const brl = (n) => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -29,19 +29,76 @@ function Bloco({ titulo, children }) {
   )
 }
 
+function Info({ pares }) {
+  const itens = pares.filter(([, v]) => v)
+  if (!itens.length) return null
+  return (
+    <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {itens.map(([k, v]) => (
+        <div key={k}>
+          <dt className="type-label-xs text-grey">{k}</dt>
+          <dd className="type-body mt-1 text-ink">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Itens({ q }) {
+  return (
+    <>
+      <ul className="flex flex-col gap-6">
+        {q.linhas.map((l, i) => (
+          <li key={i} className="flex items-start justify-between gap-6">
+            <div>
+              <p className="type-h6 text-ink">
+                {Number(l.qtd) > 1 && `${l.qtd}× `}
+                {l.nome}
+              </p>
+              {l.desc && <p className="type-body mt-1 whitespace-pre-line text-grey-light">{l.desc}</p>}
+            </div>
+            <p className="type-h6 shrink-0 text-ink">{brl(l.total)}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6">
+        {q.abatimentos.length > 0 && (
+          <p className="type-body flex justify-between text-grey-light">
+            <span>Subtotal</span> <span>{brl(q.subtotal)}</span>
+          </p>
+        )}
+        {q.abatimentos.map((d, i) => (
+          <p key={i} className="type-body flex justify-between gap-6 text-accent">
+            <span>
+              {d.nome || 'Desconto'}
+              {d.tipo === '%' && ` (${d.valor}%)`}
+            </span>
+            <span className="shrink-0">−{brl(d.total)}</span>
+          </p>
+        ))}
+        <p className="type-h6 flex justify-between text-ink">
+          <span>Total</span> <span>{brl(q.total)}</span>
+        </p>
+      </div>
+    </>
+  )
+}
+
+function zapPara(data, opcao, total) {
+  const qual = opcao.nome ? ` a opção "${opcao.nome}"` : ` a proposta${data.projeto ? ` "${data.projeto}"` : ''}`
+  return (
+    `https://wa.me/${CONFIG.whatsapp}?text=` +
+    encodeURIComponent(`Olá, ${CONFIG.owner}! Sou ${data.cliente || 'o cliente'} e escolhi${qual}, de ${brl(total)}. Quero seguir com o projeto.`)
+  )
+}
+
+const aprovar = 'type-label inline-flex justify-center rounded-full bg-ink px-8 py-4 text-bg transition-opacity duration-300 hover:opacity-80'
+
 /* A proposta como o cliente vê; o criador usa a mesma visão na prévia. */
 export function PropostaView({ data, comAprovar = true }) {
-  const q = computeProposta(data)
-  const zap =
-    `https://wa.me/${CONFIG.whatsapp}?text=` +
-    encodeURIComponent(
-      `Olá, ${CONFIG.owner}! Sou ${data.cliente || 'o cliente'} e vi a proposta${data.projeto ? ` "${data.projeto}"` : ''} de ${brl(q.total)}. Quero seguir com o projeto.`,
-    )
-  const info = [
-    ['Prazo', data.prazo],
-    ['Pagamento', data.pagamento],
-    ['Válida até', fmtData(data.validade)],
-  ].filter(([, v]) => v)
+  const opcoes = opcoesDe(data)
+  const varias = opcoes.length > 1
+  const totais = opcoes.map((o) => computeProposta(o))
 
   return (
     <div>
@@ -51,74 +108,61 @@ export function PropostaView({ data, comAprovar = true }) {
       </h1>
       {data.resumo && <p className="type-body mt-6 max-w-[680px] whitespace-pre-line text-grey-light">{data.resumo}</p>}
 
-      <div className="mt-10 rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8">
-        <p className="type-label-xs text-grey">Investimento total</p>
-        <p className="mt-2 font-display text-[clamp(36px,7vw,60px)] font-bold leading-none text-ink">{brl(q.total)}</p>
-        {q.desconto > 0 && <p className="type-body mt-3 text-accent">Você economiza {brl(q.desconto)}</p>}
-        {data.cartao !== false && <Parcelas total={cardTotal(q)} className="mt-4" />}
-        {info.length > 0 && (
-          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {info.map(([k, v]) => (
-              <div key={k}>
-                <dt className="type-label-xs text-grey">{k}</dt>
-                <dd className="type-body mt-1 text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </div>
-
-      <div className="mt-12">
-        <Bloco titulo="O que está incluído">
-          <ul className="flex flex-col gap-6">
-            {q.linhas.map((l, i) => (
-              <li key={i} className="flex items-start justify-between gap-6">
-                <div>
-                  <p className="type-h6 text-ink">
-                    {Number(l.qtd) > 1 && `${l.qtd}× `}
-                    {l.nome}
-                  </p>
-                  {l.desc && <p className="type-body mt-1 whitespace-pre-line text-grey-light">{l.desc}</p>}
-                </div>
-                <p className="type-h6 shrink-0 text-ink">{brl(l.total)}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6">
-            {q.abatimentos.length > 0 && (
-              <p className="type-body flex justify-between text-grey-light">
-                <span>Subtotal</span> <span>{brl(q.subtotal)}</span>
-              </p>
-            )}
-            {q.abatimentos.map((d, i) => (
-              <p key={i} className="type-body flex justify-between gap-6 text-accent">
-                <span>
-                  {d.nome || 'Desconto'}
-                  {d.tipo === '%' && ` (${d.valor}%)`}
-                </span>
-                <span className="shrink-0">−{brl(d.total)}</span>
-              </p>
-            ))}
-            <p className="type-h6 flex justify-between text-ink">
-              <span>Total</span> <span>{brl(q.total)}</span>
-            </p>
+      {varias ? (
+        <>
+          <p className="type-h6 mt-12 text-ink">Escolha a opção que faz mais sentido para você</p>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {opcoes.map((o, i) => {
+              const q = totais[i]
+              return (
+                <article key={i} className="flex flex-col rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8">
+                  <p className="type-label-xs text-accent">Opção {i + 1}</p>
+                  <h2 className="type-h5 mt-2 text-ink">{o.nome || `Opção ${i + 1}`}</h2>
+                  <p className="mt-6 font-display text-[clamp(32px,5vw,48px)] font-bold leading-none text-ink">{brl(q.total)}</p>
+                  {q.desconto > 0 && <p className="type-body mt-3 text-accent">Você economiza {brl(q.desconto)}</p>}
+                  {data.cartao !== false && <Parcelas total={cardTotal(q)} className="mt-4" />}
+                  {o.prazo && <p className="type-body mt-4 text-grey-light">Prazo: <span className="text-ink">{o.prazo}</span></p>}
+                  <div className="mt-8 flex-1 border-t border-white/10 pt-8">
+                    <Itens q={q} />
+                  </div>
+                  {comAprovar && (
+                    <a href={zapPara(data, o, q.total)} target="_blank" rel="noreferrer" className={`${aprovar} mt-8`}>
+                      Quero esta opção
+                    </a>
+                  )}
+                </article>
+              )
+            })}
           </div>
-        </Bloco>
+          <Info pares={[['Pagamento', data.pagamento], ['Válida até', fmtData(data.validade)]]} />
+        </>
+      ) : (
+        <>
+          <div className="mt-10 rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8">
+            <p className="type-label-xs text-grey">Investimento total</p>
+            <p className="mt-2 font-display text-[clamp(36px,7vw,60px)] font-bold leading-none text-ink">{brl(totais[0].total)}</p>
+            {totais[0].desconto > 0 && <p className="type-body mt-3 text-accent">Você economiza {brl(totais[0].desconto)}</p>}
+            {data.cartao !== false && <Parcelas total={cardTotal(totais[0])} className="mt-4" />}
+            <Info pares={[['Prazo', opcoes[0].prazo], ['Pagamento', data.pagamento], ['Válida até', fmtData(data.validade)]]} />
+          </div>
+          <div className="mt-12">
+            <Bloco titulo="O que está incluído">
+              <Itens q={totais[0]} />
+            </Bloco>
+          </div>
+        </>
+      )}
 
-        {data.obs && (
+      {data.obs && (
+        <div className={varias ? 'mt-10' : ''}>
           <Bloco titulo="Observações">
             <p className="type-body whitespace-pre-line text-grey-light">{data.obs}</p>
           </Bloco>
-        )}
-      </div>
+        </div>
+      )}
 
-      {comAprovar && (
-        <a
-          href={zap}
-          target="_blank"
-          rel="noreferrer"
-          className="type-label mt-4 inline-flex rounded-full bg-ink px-8 py-4 text-bg transition-opacity duration-300 hover:opacity-80"
-        >
+      {comAprovar && !varias && (
+        <a href={zapPara(data, opcoes[0], totais[0].total)} target="_blank" rel="noreferrer" className={`${aprovar} mt-4`}>
           Quero seguir com o projeto
         </a>
       )}
@@ -134,8 +178,9 @@ export default function PropostaPage() {
     decodeProposta(hash.slice(1)).then(setData)
   }, [hash])
 
+  const largo = data && opcoesDe(data).length > 1
   return (
-    <main className="mx-auto min-h-screen w-full max-w-[860px] px-5 pb-32 pt-32 md:pt-40">
+    <main className={`mx-auto min-h-screen w-full px-5 pb-32 pt-32 md:pt-40 ${largo ? 'max-w-[1180px]' : 'max-w-[860px]'}`}>
       <Noindex />
       {data === null && <p className="type-h5 text-ink">Este link de proposta não é válido. Peça um novo ao Leandro.</p>}
       {data && <PropostaView data={data} />}

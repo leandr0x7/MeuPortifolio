@@ -25,6 +25,13 @@ export async function decodeProposta(code) {
 
 const num = (v) => Number(v) || 0
 
+/* Uma proposta tem uma ou mais opções (ex.: vitrine e loja completa lado a lado).
+ * Links e rascunhos antigos, com itens direto na proposta, viram uma opção só. */
+export function opcoesDe(data) {
+  if (data.opcoes?.length) return data.opcoes
+  return [{ nome: '', prazo: data.prazo || '', itens: data.itens || [], descontos: data.descontos || [] }]
+}
+
 export function computeProposta({ itens = [], descontos = [] }) {
   const linhas = itens.map((i) => ({ ...i, total: num(i.qtd) * num(i.valor) }))
   const subtotal = linhas.reduce((s, l) => s + l.total, 0)
