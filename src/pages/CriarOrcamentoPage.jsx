@@ -206,6 +206,10 @@ export default function CriarOrcamentoPage() {
             <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={d.cartao !== false} onChange={(e) => setD({ ...d, cartao: e.target.checked })} />
             Mostrar parcelamento no cartão (até 3x sem juros, até 12x com juros)
           </label>
+          <label className="type-body -mt-6 flex cursor-pointer items-center gap-3 text-grey-light">
+            <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={d.extras !== false} onChange={(e) => setD({ ...d, extras: e.target.checked })} />
+            Mostrar os extras do catálogo, caso o cliente queira algo a mais
+          </label>
 
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" disabled={!pronto} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">

@@ -1,10 +1,48 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { CONFIG } from '../data/servicos'
+import { ADDONS, BASES, CONFIG } from '../data/servicos'
 import { computeProposta, decodeProposta, opcoesDe } from '../data/proposta'
 import Parcelas from '../components/folio/Parcelas'
 
 const brl = (n) => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+const UNIDADE = { pág: ' por página', h: ' por hora', '100 produtos': ' a cada 100 produtos' }
+
+/* Extras do catálogo que o cliente pode pedir além do orçado (os que já estão na proposta ficam de fora). */
+function Extras({ data, opcoes }) {
+  const itens = opcoes.flatMap((o) => o.itens)
+  const nomes = new Set(itens.map((i) => (i.nome || '').trim().toLowerCase()))
+  // id do pacote: o do catálogo ou, em propostas antigas, pelo nome
+  const pacotes = new Set(itens.map((i) => i.pacote || BASES.find((b) => b.name === i.nome)?.id).filter(Boolean))
+  const lista = ADDONS.filter((a) => !nomes.has(a.name.toLowerCase()) && (!a.only || a.only.some((id) => pacotes.has(id))))
+  const pedir = (a) =>
+    `https://wa.me/${CONFIG.whatsapp}?text=` +
+    encodeURIComponent(`Olá, ${CONFIG.owner}! Sou ${data.cliente || 'o cliente'} e vi a proposta${data.projeto ? ` "${data.projeto}"` : ''}. Quero incluir: ${a.name}.`)
+  return (
+    <Bloco titulo="Quer algo a mais no projeto?">
+      <p className="type-body -mt-2 mb-6 text-grey-light">Estes extras não estão somados nos valores acima. Se quiser algum, é só pedir que eu incluo.</p>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {lista.map((a) => (
+          <li key={a.id} className="flex flex-col gap-2 rounded-lg border border-white/10 p-5">
+            <p className="type-h6 text-ink">{a.name}</p>
+            <p className="text-[15px] leading-relaxed text-grey-light">{a.desc}</p>
+            {a.inc.filter((id) => pacotes.has(id)).map((id) => (
+              <p key={id} className="text-[13px] text-accent">Já incluso na {BASES.find((b) => b.id === id).name}</p>
+            ))}
+            <p className="mt-auto flex items-center justify-between gap-3 pt-2">
+              <span className="text-ink">
+                {brl(a.price)}
+                <span className="text-[13px] text-grey">{UNIDADE[a.unit] || ''}</span>
+              </span>
+              <a href={pedir(a)} target="_blank" rel="noreferrer" className="type-label-xs text-accent underline underline-offset-4">
+                Quero incluir
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Bloco>
+  )
+}
 const fmtData = (d) => (d ? new Date(d + 'T12:00').toLocaleDateString('pt-BR') : '')
 // desconto com "pix" no nome vale só à vista: o cartão parte do valor sem ele
 const cardTotal = (q) => q.total + q.abatimentos.filter((d) => /pix/i.test(d.nome || '')).reduce((s, d) => s + d.total, 0)
@@ -217,6 +255,11 @@ export function PropostaView({ data, comAprovar = true, compacta = false }) {
         <a href={zapPara(data, opcoes[0], totais[0].total)} target="_blank" rel="noreferrer" className={`${aprovar} mt-4`}>
           Quero seguir com o projeto
         </a>
+      )}
+      {data.extras !== false && (
+        <div className="mt-12">
+          <Extras data={data} opcoes={opcoes} />
+        </div>
       )}
     </div>
   )
