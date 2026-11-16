@@ -85,12 +85,18 @@ export default function CriarOrcamentoPage() {
 
   const doCatalogo = (id) => {
     const { base, ...novo } = CATALOGO[id]
-    // o primeiro item vazio é substituído em vez de ficar sobrando
-    const itens = [...o.itens.filter((i) => i.nome.trim() || String(i.valor).trim()), novo]
+    if (base) novo.pacote = base.id
     const promo = base && promoPrice(base)
     // pacote em campanha já entra com o desconto, em reais, para o cliente ver quanto economiza
-    const descontos = promo < base?.price ? [...o.descontos, { nome: `${PROMO.name} · ${base.name}`, tipo: 'R$', valor: base.price - promo }] : o.descontos
-    setO({ itens, descontos, nome: o.nome || (base ? base.name : ''), prazo: o.prazo || (base ? `${base.days} dias úteis` : '') })
+    const bf = promo < base?.price ? [{ nome: `${PROMO.name} · ${base.name}`, tipo: 'R$', valor: base.price - promo }] : []
+    // um segundo pacote não soma com o primeiro: vira outra opção, com valor e descontos próprios
+    if (base && o.itens.some((i) => i.pacote)) {
+      novaOpcao({ nome: base.name, prazo: `${base.days} dias úteis`, itens: [novo], descontos: bf })
+      return
+    }
+    // o primeiro item vazio é substituído em vez de ficar sobrando
+    const itens = [...o.itens.filter((i) => i.nome.trim() || String(i.valor).trim()), novo]
+    setO({ itens, descontos: [...o.descontos, ...bf], nome: o.nome || (base ? base.name : ''), prazo: o.prazo || (base ? `${base.days} dias úteis` : '') })
   }
 
   const copiar = async () => {
@@ -135,7 +141,7 @@ export default function CriarOrcamentoPage() {
               )}
             </div>
             <p className="type-body text-grey-light">
-              {varias ? 'O cliente vê as opções lado a lado e escolhe uma.' : 'Quer oferecer duas versões, como vitrine e loja completa? Use “+ Opção”.'}
+              {varias ? 'O cliente vê as opções lado a lado e escolhe uma.' : 'Quer oferecer duas versões, como vitrine e loja completa? Puxe o segundo pacote do catálogo ou use “+ Opção”: cada uma fica com o próprio valor.'}
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Campo label="Nome da opção"><input className={input} value={o.nome} onChange={setCampoO('nome')} placeholder="Ex.: Vitrine online" /></Campo>
@@ -220,7 +226,7 @@ export default function CriarOrcamentoPage() {
 
         <aside className="min-w-0 self-start rounded-lg border border-white/10 p-6 md:p-8 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto" data-lenis-prevent>
           <p className="type-label-xs mb-6 text-grey">Como o cliente vai ver</p>
-          <PropostaView data={d} comAprovar={false} />
+          <PropostaView data={d} comAprovar={false} compacta />
         </aside>
       </div>
     </main>

@@ -44,6 +44,45 @@ function Info({ pares }) {
   )
 }
 
+function Lista({ q }) {
+  return (
+    <ul className="flex flex-col gap-6">
+      {q.linhas.map((l, i) => (
+        <li key={i}>
+          <p className="type-h6 text-ink">
+            {Number(l.qtd) > 1 && `${l.qtd}× `}
+            {l.nome}
+          </p>
+          {l.desc && <p className="type-body mt-1 whitespace-pre-line text-grey-light">{l.desc}</p>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/* Coluna de valores de uma opção: cada item, os descontos dela e o total dela. */
+function Valores({ q }) {
+  return (
+    <div className="flex flex-col gap-2 text-[15px]">
+      {q.linhas.map((l, i) => (
+        <p key={i} className="flex justify-between gap-4 text-grey-light">
+          <span>{l.nome || 'Item'}</span>
+          <span className="shrink-0 text-ink">{brl(l.total)}</span>
+        </p>
+      ))}
+      {q.abatimentos.map((d, i) => (
+        <p key={i} className="flex justify-between gap-4 text-accent">
+          <span>
+            {d.nome || 'Desconto'}
+            {d.tipo === '%' && ` (${d.valor}%)`}
+          </span>
+          <span className="shrink-0">−{brl(d.total)}</span>
+        </p>
+      ))}
+    </div>
+  )
+}
+
 function Itens({ q }) {
   return (
     <>
@@ -95,7 +134,7 @@ function zapPara(data, opcao, total) {
 const aprovar = 'type-label inline-flex justify-center rounded-full bg-ink px-8 py-4 text-bg transition-opacity duration-300 hover:opacity-80'
 
 /* A proposta como o cliente vê; o criador usa a mesma visão na prévia. */
-export function PropostaView({ data, comAprovar = true }) {
+export function PropostaView({ data, comAprovar = true, compacta = false }) {
   const opcoes = opcoesDe(data)
   const varias = opcoes.length > 1
   const totais = opcoes.map((o) => computeProposta(o))
@@ -111,25 +150,38 @@ export function PropostaView({ data, comAprovar = true }) {
       {varias ? (
         <>
           <p className="type-h6 mt-12 text-ink">Escolha a opção que faz mais sentido para você</p>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <p className="type-body mt-2 text-grey-light">Cada opção tem o próprio valor; os valores não se somam.</p>
+          {/* uma opção embaixo da outra: o que vem à esquerda, o valor dela à direita */}
+          <div className="mt-6 flex flex-col gap-6">
             {opcoes.map((o, i) => {
               const q = totais[i]
               return (
-                <article key={i} className="flex flex-col rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8">
-                  <p className="type-label-xs text-accent">Opção {i + 1}</p>
-                  <h2 className="type-h5 mt-2 text-ink">{o.nome || `Opção ${i + 1}`}</h2>
-                  <p className="mt-6 font-display text-[clamp(32px,5vw,48px)] font-bold leading-none text-ink">{brl(q.total)}</p>
-                  {q.desconto > 0 && <p className="type-body mt-3 text-accent">Você economiza {brl(q.desconto)}</p>}
-                  {data.cartao !== false && <Parcelas total={cardTotal(q)} className="mt-4" />}
-                  {o.prazo && <p className="type-body mt-4 text-grey-light">Prazo: <span className="text-ink">{o.prazo}</span></p>}
-                  <div className="mt-8 flex-1 border-t border-white/10 pt-8">
-                    <Itens q={q} />
+                <article
+                  key={i}
+                  className={`grid grid-cols-1 gap-8 rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8 ${compacta ? '' : 'md:grid-cols-[minmax(0,1fr)_340px] md:gap-10'}`}
+                >
+                  <div className="min-w-0">
+                    <p className="type-label-xs text-accent">Opção {i + 1}</p>
+                    <h2 className="type-h5 mt-2 text-ink">{o.nome || `Opção ${i + 1}`}</h2>
+                    {o.prazo && <p className="type-body mt-2 text-grey-light">Prazo: <span className="text-ink">{o.prazo}</span></p>}
+                    <div className="mt-6 border-t border-white/10 pt-6">
+                      <Lista q={q} />
+                    </div>
                   </div>
-                  {comAprovar && (
-                    <a href={zapPara(data, o, q.total)} target="_blank" rel="noreferrer" className={`${aprovar} mt-8`}>
-                      Quero esta opção
-                    </a>
-                  )}
+                  <div className={`flex flex-col gap-5 ${compacta ? 'border-t border-white/10 pt-6' : 'md:border-l md:border-white/10 md:pl-10'}`}>
+                    <Valores q={q} />
+                    <div className="border-t border-white/10 pt-4">
+                      <p className="type-label-xs text-grey">Total desta opção</p>
+                      <p className="mt-2 font-display text-[clamp(30px,4vw,42px)] font-bold leading-none text-ink">{brl(q.total)}</p>
+                      {q.desconto > 0 && <p className="type-body mt-2 text-accent">Você economiza {brl(q.desconto)}</p>}
+                    </div>
+                    {data.cartao !== false && <Parcelas total={cardTotal(q)} cols={1} />}
+                    {comAprovar && (
+                      <a href={zapPara(data, o, q.total)} target="_blank" rel="noreferrer" className={aprovar}>
+                        Quero esta opção
+                      </a>
+                    )}
+                  </div>
                 </article>
               )
             })}
@@ -180,7 +232,7 @@ export default function PropostaPage() {
 
   const largo = data && opcoesDe(data).length > 1
   return (
-    <main className={`mx-auto min-h-screen w-full px-5 pb-32 pt-32 md:pt-40 ${largo ? 'max-w-[1180px]' : 'max-w-[860px]'}`}>
+    <main className={`mx-auto min-h-screen w-full px-5 pb-32 pt-32 md:pt-40 ${largo ? 'max-w-[1040px]' : 'max-w-[860px]'}`}>
       <Noindex />
       {data === null && <p className="type-h5 text-ink">Este link de proposta não é válido. Peça um novo ao Leandro.</p>}
       {data && <PropostaView data={data} />}
