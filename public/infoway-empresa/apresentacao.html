@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Infoway Pro Empresa — Portfólio de Serviços</title>
+<meta name="description" content="Portfólio de serviços Infoway Pro Empresa: formação, contratação, palestras, tecnologia e parcerias para empresas de Palmares e da Mata Sul de Pernambuco." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#041832; --navy-2:#0a2547; --navy-3:#123563;
+  --blue:#1f7ae0; --sky:#5cb8ff; --sky-soft:#cfe8ff;
+  --paper:#f3f6fb; --ink:#0b1a30; --muted:#5b6b82; --line:rgba(255,255,255,.14);
+  --u:min(1vw, 1.7778vh);
+  --t-hero:calc(5.6*var(--u)); --t-h2:calc(3.4*var(--u)); --t-h3:calc(1.55*var(--u));
+  --t-body:calc(1.12*var(--u)); --t-small:calc(.85*var(--u)); --t-eyebrow:calc(.72*var(--u));
+  --pad:calc(5.5*var(--u)); --gap:calc(1.6*var(--u)); --r:calc(1.1*var(--u));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--navy)}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;background:var(--navy);-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+.accent{color:var(--sky)}
+
+/* ---------- slide base ---------- */
+.slide{position:relative;height:100vh;min-height:100vh;width:100%;overflow:hidden;scroll-snap-align:start;display:flex;isolation:isolate}
+.slide.light{background:var(--paper);color:var(--ink)}
+.bg{position:absolute;inset:0;z-index:-2}
+.bg img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;z-index:-1}
+.inner{position:relative;width:100%;padding:var(--pad);display:flex;flex-direction:column}
+.eyebrow{font-family:Michroma,sans-serif;font-size:var(--t-eyebrow);letter-spacing:.22em;text-transform:uppercase;color:var(--sky);display:inline-flex;align-items:center;gap:calc(.8*var(--u))}
+.eyebrow::before{content:"";width:calc(2.4*var(--u));height:2px;background:currentColor}
+.light .eyebrow{color:var(--blue)}
+h2{font-size:var(--t-h2);margin-top:calc(1*var(--u))}
+.lead{font-size:calc(1.3*var(--u));line-height:1.55;color:rgba(255,255,255,.78);max-width:48ch;margin-top:calc(1.2*var(--u))}
+.light .lead{color:var(--muted)}
+.slide-num{position:absolute;right:var(--pad);top:calc(var(--pad)*.7);font-family:Michroma,sans-serif;font-size:var(--t-eyebrow);letter-spacing:.2em;opacity:.55}
+.brandmark{position:absolute;left:var(--pad);top:calc(var(--pad)*.62);height:calc(2.1*var(--u));width:auto;opacity:.9}
+
+/* ---------- 01 capa ---------- */
+.cover .shade{background:linear-gradient(100deg,rgba(4,24,50,.97) 0%,rgba(4,24,50,.88) 42%,rgba(4,24,50,.35) 75%,rgba(4,24,50,.55) 100%)}
+.cover .bg img{object-position:50% 38%}
+.cover .inner{justify-content:center}
+.cover .logo{width:calc(26*var(--u));height:auto;margin-bottom:calc(3.6*var(--u))}
+.cover h1{font-size:var(--t-hero);max-width:13ch}
+.cover .lead{font-size:calc(1.45*var(--u))}
+.cover .meta{display:flex;gap:calc(3*var(--u));margin-top:calc(3.6*var(--u))}
+.cover .meta div{border-left:2px solid var(--sky);padding-left:calc(1*var(--u))}
+.cover .meta b{display:block;font-family:"Plus Jakarta Sans";font-size:calc(2.2*var(--u));font-weight:800}
+.cover .meta span{font-size:var(--t-small);color:rgba(255,255,255,.7)}
+.cover .badge{position:absolute;right:var(--pad);bottom:var(--pad);font-family:Michroma;font-size:var(--t-eyebrow);letter-spacing:.2em;text-transform:uppercase;padding:calc(.8*var(--u)) calc(1.4*var(--u));border:1px solid rgba(255,255,255,.4);border-radius:99px;backdrop-filter:blur(6px);background:rgba(4,24,50,.35)}
+
+/* ---------- 02 por que ---------- */
+.why{display:grid;grid-template-columns:1.15fr .85fr}
+.why .inner{justify-content:center}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:calc(3*var(--u))}
+.pillar{background:#fff;border:1px solid #e1e8f2;border-radius:var(--r);padding:calc(1.8*var(--u))}
+.pillar h3{font-size:var(--t-h3);margin:calc(1.2*var(--u)) 0 calc(.7*var(--u))}
+.pillar p{font-size:var(--t-small);line-height:1.6;color:var(--muted)}
+.ico{width:calc(3.2*var(--u));height:calc(3.2*var(--u));border-radius:calc(.8*var(--u));display:grid;place-items:center;background:#e6f1ff;color:var(--blue)}
+.ico svg{width:55%;height:55%}
+.why .photo{position:relative}
+.why .photo img{width:100%;height:100%;object-fit:cover}
+.why .stat{position:absolute;left:calc(-4*var(--u));bottom:calc(5*var(--u));background:var(--navy);color:#fff;border-radius:var(--r);padding:calc(2*var(--u)) calc(2.4*var(--u));box-shadow:0 20px 50px rgba(4,24,50,.35)}
+.why .stat b{display:block;font-family:"Plus Jakarta Sans";font-size:calc(4.4*var(--u));font-weight:800;line-height:1;color:var(--sky)}
+.why .stat span{font-size:var(--t-small);color:rgba(255,255,255,.8);display:block;margin-top:calc(.5*var(--u));max-width:20ch;line-height:1.4}
+
+/* ---------- 03 estrutura ---------- */
+.structure{background:var(--navy)}
+.structure .inner{display:grid;grid-template-columns:.75fr 1.25fr;gap:calc(3.5*var(--u));align-items:center}
+.where{display:grid;gap:calc(1*var(--u));margin-top:calc(2.6*var(--u))}
+.where div{display:flex;gap:calc(1*var(--u));align-items:flex-start;padding:calc(1.2*var(--u));border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.04)}
+.where b{display:block;font-size:var(--t-body)}
+.where span{font-size:var(--t-small);color:rgba(255,255,255,.65);line-height:1.5}
+.where .ico{flex:none;background:rgba(92,184,255,.14);color:var(--sky);width:calc(2.6*var(--u));height:calc(2.6*var(--u))}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,calc(12.5*var(--u)));gap:calc(.8*var(--u))}
+.mosaic figure{position:relative;border-radius:var(--r);overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:calc(2.4*var(--u)) calc(1*var(--u)) calc(.8*var(--u));font-size:var(--t-small);font-weight:600;background:linear-gradient(transparent,rgba(4,24,50,.9))}
+.m1{grid-column:1/3;grid-row:1/3}.m2{grid-column:3/5;grid-row:1/2}.m3{grid-column:3/4;grid-row:2/4}
+.m4{grid-column:4/5;grid-row:2/4}.m5{grid-column:1/2;grid-row:3/4}.m6{grid-column:2/3;grid-row:3/4}
+
+/* ---------- 04 indice de servicos ---------- */
+.index .inner{justify-content:center}
+.index-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--gap)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:calc(3*var(--u))}
+.card{background:#fff;border:1px solid #e1e8f2;border-radius:var(--r);padding:calc(1.6*var(--u));display:flex;flex-direction:column;gap:calc(.9*var(--u));position:relative;min-height:calc(13.5*var(--u))}
+.card .n{position:absolute;right:calc(1.4*var(--u));top:calc(1.4*var(--u));font-family:Michroma;font-size:var(--t-eyebrow);color:#9fb0c7}
+.card h3{font-size:calc(1.22*var(--u));line-height:1.2}
+.card p{font-size:var(--t-small);line-height:1.5;color:var(--muted)}
+.card.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.card.dark p{color:rgba(255,255,255,.7)}
+.card.dark .ico{background:rgba(92,184,255,.16);color:var(--sky)}
+
+/* ---------- split detail slides ---------- */
+.split{display:grid;grid-template-columns:42% 58%}
+.split.flip{grid-template-columns:58% 42%}
+.split.flip .side{order:2}
+.side{position:relative}
+.side img{width:100%;height:100%;object-fit:cover}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,24,50,.05),rgba(4,24,50,.45))}
+.side .tag{position:absolute;left:calc(2*var(--u));bottom:calc(2*var(--u));z-index:1;font-size:var(--t-small);font-weight:600;padding:calc(.6*var(--u)) calc(1.1*var(--u));border-radius:99px;background:rgba(4,24,50,.7);backdrop-filter:blur(6px)}
+.split .inner{justify-content:center;background:var(--navy)}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:calc(2.4*var(--u));margin-top:calc(3*var(--u))}
+.blocks.one{grid-template-columns:1fr}
+.block h3{font-size:var(--t-h3);display:flex;align-items:center;gap:calc(.9*var(--u))}
+.block h3 .ico{background:rgba(92,184,255,.14);color:var(--sky);width:calc(2.6*var(--u));height:calc(2.6*var(--u));flex:none}
+.block > p{font-size:var(--t-small);color:rgba(255,255,255,.65);margin:calc(.8*var(--u)) 0 calc(1.3*var(--u));line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:calc(.6*var(--u))}
+.chips li{list-style:none;font-size:var(--t-small);font-weight:500;padding:calc(.55*var(--u)) calc(1.05*var(--u));border-radius:99px;border:1px solid rgba(92,184,255,.35);background:rgba(92,184,255,.08)}
+.list{display:grid;gap:calc(.7*var(--u))}
+.list li{list-style:none;font-size:var(--t-body);display:flex;gap:calc(.8*var(--u));align-items:center;padding:calc(.9*var(--u)) calc(1.1*var(--u));border-radius:calc(.7*var(--u));background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.list li::before{content:"";flex:none;width:calc(.55*var(--u));height:calc(.55*var(--u));border-radius:50%;background:var(--sky);box-shadow:0 0 0 calc(.3*var(--u)) rgba(92,184,255,.2)}
+.note{margin-top:calc(1.4*var(--u));font-size:var(--t-small);color:rgba(255,255,255,.7);padding-left:calc(1*var(--u));border-left:2px solid var(--sky)}
+.talks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(.9*var(--u));margin-top:calc(3*var(--u))}
+.talks li{list-style:none;display:flex;align-items:center;gap:calc(1.1*var(--u));padding:calc(1.15*var(--u)) calc(1.3*var(--u));border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:var(--t-body);font-weight:600}
+.talks li span{font-family:Michroma;font-size:var(--t-eyebrow);color:var(--sky);opacity:.85}
+
+/* ---------- full-bleed photo slides ---------- */
+.full .shade{background:linear-gradient(90deg,rgba(4,24,50,.95) 0%,rgba(4,24,50,.8) 50%,rgba(4,24,50,.3) 100%)}
+.full .inner{justify-content:center}
+.net{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:calc(3*var(--u));max-width:calc(62*var(--u))}
+.net div{padding:calc(1.8*var(--u));border-radius:var(--r);background:rgba(4,24,50,.55);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.net h3{font-size:var(--t-h3);margin:calc(1.1*var(--u)) 0 calc(.5*var(--u))}
+.net p{font-size:var(--t-small);color:rgba(255,255,255,.72);line-height:1.55}
+.net .ico{background:rgba(92,184,255,.16);color:var(--sky)}
+
+/* ---------- parceria ---------- */
+.partner .shade{background:linear-gradient(180deg,rgba(4,24,50,.78) 0%,rgba(4,24,50,.86) 45%,rgba(4,24,50,.95) 100%)}
+.partner .bg img{object-position:50% 30%}
+.partner .inner{justify-content:center}
+.free{display:inline-flex;align-items:center;gap:calc(.6*var(--u));margin-top:calc(1.4*var(--u));font-weight:700;font-size:var(--t-small);text-transform:uppercase;letter-spacing:.08em;background:var(--sky);color:var(--navy);padding:calc(.5*var(--u)) calc(1.1*var(--u));border-radius:99px;align-self:flex-start}
+.benefits{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);margin-top:calc(3.2*var(--u))}
+.benefit{padding:calc(1.6*var(--u));border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:calc(.8*var(--u))}
+.benefit .ico{background:rgba(92,184,255,.16);color:var(--sky)}
+.benefit h3{font-size:calc(1.2*var(--u));line-height:1.2;margin-top:calc(.4*var(--u))}
+.benefit p{font-size:var(--t-small);color:rgba(255,255,255,.7);line-height:1.5}
+
+/* ---------- contato ---------- */
+.contact{display:grid;grid-template-columns:1fr 1fr}
+.contact .inner{justify-content:center;background:var(--navy)}
+.contact .logo{width:calc(17*var(--u));margin-bottom:calc(3*var(--u))}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:calc(2.8*var(--u))}
+.person{padding:calc(1.6*var(--u));border-radius:var(--r);background:#fff;color:var(--ink)}
+.person .av{width:calc(3.4*var(--u));height:calc(3.4*var(--u));border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--sky);font-family:"Plus Jakarta Sans";font-weight:800;font-size:calc(1.4*var(--u))}
+.person small{display:block;margin-top:calc(1.1*var(--u));font-size:var(--t-eyebrow);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.person b{display:block;font-family:"Plus Jakarta Sans";font-size:calc(1.6*var(--u));margin-top:calc(.2*var(--u))}
+.person a{display:inline-flex;align-items:center;gap:calc(.5*var(--u));margin-top:calc(.9*var(--u));font-size:var(--t-body);font-weight:700;color:#0f8a4b;text-decoration:none}
+.person a svg{width:calc(1.3*var(--u));height:calc(1.3*var(--u))}
+.info{display:grid;gap:calc(.8*var(--u));margin-top:calc(2.6*var(--u));font-size:var(--t-small);color:rgba(255,255,255,.78)}
+.info div{display:flex;gap:calc(.8*var(--u));align-items:center}
+.info svg{width:calc(1.2*var(--u));height:calc(1.2*var(--u));color:var(--sky);flex:none}
+.contact .side::after{background:linear-gradient(160deg,rgba(4,24,50,.85) 0%,rgba(4,24,50,.25) 35%,rgba(4,24,50,0) 60%)}
+.contact .side img{object-position:72% 40%}
+.contact .logo{margin-bottom:calc(2.2*var(--u))!important}
+.thanks{position:absolute;left:calc(2.6*var(--u));top:calc(2.6*var(--u));text-align:left!important;z-index:1;text-align:right;font-family:"Plus Jakarta Sans";font-weight:800;font-size:calc(2.6*var(--u));line-height:1.05;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.thanks span{display:block;font-family:Michroma;font-weight:400;font-size:var(--t-eyebrow);letter-spacing:.22em;text-transform:uppercase;color:var(--sky);margin-bottom:calc(.7*var(--u))}
+
+/* ---------- navegação ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--sky));width:0;z-index:20;transition:width .35s ease}
+.nav{position:fixed;right:calc(1.6*var(--u));bottom:calc(1.6*var(--u));z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:rgba(4,24,50,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font-family:Michroma;font-size:11px;color:#fff;opacity:.35;transition:opacity .25s}
+.nav:hover,.nav:focus-within{opacity:1}
+.nav button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.nav button:hover{background:rgba(255,255,255,.12)}
+.nav button:focus-visible{outline:2px solid var(--sky)}
+.nav svg{width:16px;height:16px}
+.nav .count{padding:0 6px;letter-spacing:.1em;min-width:58px;text-align:center}
+
+/* ---------- celular / telas em pé ---------- */
+@media (max-width:900px),(orientation:portrait){
+  :root{--u:1vw;--t-hero:clamp(2.2rem,9vw,3.6rem);--t-h2:clamp(1.7rem,7vw,2.6rem);--t-h3:1.15rem;--t-body:1rem;--t-small:.9rem;--t-eyebrow:.68rem;--pad:clamp(20px,5vw,48px);--gap:14px;--r:14px}
+  html{scroll-snap-type:none}
+  .slide{height:auto;min-height:100svh;flex-direction:column}
+  .slide.why,.slide.split,.slide.contact{display:grid;grid-template-columns:minmax(0,1fr)!important}
+  .inner,.inner > *{min-width:0}
+  body{overflow-x:clip}
+  .cover .badge{margin-left:var(--pad);margin-bottom:var(--pad);margin-top:-8px}
+  .inner{padding:calc(var(--pad) + 44px) var(--pad) calc(var(--pad) + 24px)}
+  .lead,.cover .lead{font-size:1.05rem}
+  .brandmark{height:22px;top:var(--pad)}
+  .slide-num{top:calc(var(--pad) + 4px)}
+  .cover .logo{width:min(70vw,300px);margin-bottom:28px}
+  .cover .meta{flex-wrap:wrap;gap:18px;margin-top:28px}
+  .cover .meta b{font-size:1.5rem}
+  .cover .badge{position:static;align-self:flex-start;margin-top:28px;font-size:.62rem;padding:8px 14px}
+  .cover .shade{background:linear-gradient(180deg,rgba(4,24,50,.75),rgba(4,24,50,.95))}
+  .why,.split,.split.flip,.contact{grid-template-columns:1fr}
+  .split.flip .side{order:0}
+  .side{height:42vh}
+  .why .photo{height:46vh}
+  .why .stat{left:var(--pad);bottom:var(--pad);padding:16px 20px}
+  .why .stat b{font-size:2.6rem}
+  .pillars,.cards,.blocks,.talks,.net,.people,.benefits{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{min-height:0;padding:16px}
+  .card h3{font-size:1rem}
+  .card .n{right:14px;top:14px}
+  .benefit h3{font-size:1.05rem}
+  .pillar,.net div,.benefit,.person{padding:18px}
+  .ico{width:42px;height:42px;border-radius:10px}
+  .where .ico,.block h3 .ico{width:36px;height:36px}
+  .structure .inner{grid-template-columns:minmax(0,1fr)}
+  .pillars,.blocks,.talks,.net,.people,.benefits{grid-template-columns:minmax(0,1fr)!important}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:34vw}
+  .mosaic figure{grid-column:auto!important;grid-row:auto!important}
+  .mosaic .m1{grid-column:1/3!important;grid-row:span 2!important}
+  .mosaic figcaption{padding:20px 10px 8px}
+  .index-head{flex-direction:column;align-items:flex-start}
+  .chips li{padding:6px 12px}
+  .list li,.talks li{padding:12px 14px}
+  .list li::before{width:7px;height:7px;box-shadow:0 0 0 4px rgba(92,184,255,.2)}
+  .person .av{width:44px;height:44px;font-size:1.1rem}
+  .person b{font-size:1.25rem}
+  .person a svg,.info svg{width:18px;height:18px}
+  .contact .logo{width:200px;margin-bottom:24px}
+  .contact .side{height:50vh}
+  .thanks{font-size:1.6rem;left:20px;top:20px}
+  .nav{right:12px;bottom:12px;opacity:.9}
+}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+
+/* ---------- impressão / PDF (1 slide por página) ---------- */
+@page{size:1600px 900px;margin:0}
+@media print{
+  :root{--u:16px}
+  html{scroll-snap-type:none}
+  .slide{height:900px;min-height:900px;width:1600px;page-break-after:always;break-after:page}
+  .nav,.progress{display:none}
+  .net div,.benefit,.cover .badge,.side .tag{backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-usercheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m9 8-2 2 2 2M15 8l2 2-2 2M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.4 7.6 6.6 16.4M13.6 7.6l3.8 8.8M8 19h8"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-1.13.07-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.77-.36l.55.01c.18 0 .41-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.58 1.97 1.09.97 2 1.27 2.29 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.7-.17 1.37Z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<!-- 01 · CAPA -->
+<section class="slide cover" aria-label="Capa">
+  <div class="bg"><img src="img/fachada.jpg" alt="Fachada da Infoway Pro em Palmares" /></div>
+  <div class="shade"></div>
+  <div class="inner">
+    <img class="logo" src="img/logo-branco.png" alt="Infoway Pro — presente e futuro" />
+    <span class="eyebrow">Infoway Pro Empresa</span>
+    <h1 style="margin-top:calc(1.2*var(--u))">Soluções para <span class="accent">sua empresa</span></h1>
+    <p class="lead">Formação, contratação, tecnologia e parcerias que desenvolvem pessoas, processos e resultados.</p>
+    <div class="meta">
+      <div><b>28+ anos</b><span>formando profissionais</span></div>
+      <div><b>8 frentes</b><span>de serviços para empresas</span></div>
+      <div><b>2 formatos</b><span>na Infoway ou na sua empresa</span></div>
+    </div>
+  </div>
+  <span class="badge">Palmares · Mata Sul de PE</span>
+</section>
+
+<!-- 02 · POR QUE -->
+<section class="slide light why" aria-label="Por que a Infoway Pro">
+  <div class="inner">
+    <span class="eyebrow">Por que a Infoway Pro</span>
+    <h2>Competência, estrutura e foco no <span style="color:var(--blue)">desenvolvimento empresarial</span> da região.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ico"><svg><use href="#i-target"/></svg></div>
+        <h3>Objetivo</h3>
+        <p>Oferecer às empresas serviços de qualidade em formações profissionais, contratação de colaboradores, palestras, tecnologia e outros, para desenvolver ainda mais os processos, as pessoas e a lucratividade.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg><use href="#i-users"/></svg></div>
+        <h3>Equipe</h3>
+        <p>Profissionais e parceiros comerciais de alta competência para levar as empresas e seus colaboradores a outro nível de desempenho e resultado.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg><use href="#i-building"/></svg></div>
+        <h3>Estrutura</h3>
+        <p>Estrutura física e técnica para executar os serviços na própria Infoway ou na empresa contratante, com tranquilidade e confiabilidade.</p>
+      </div>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="img/recepcao.jpg" alt="Recepção da Infoway Pro" />
+    <div class="stat"><b>28+</b><span>anos transformando vidas pela educação profissionalizante</span></div>
+  </div>
+</section>
+
+<!-- 03 · ESTRUTURA -->
+<section class="slide structure" aria-label="Nossa estrutura">
+  <img class="brandmark" src="img/logo-branco.png" alt="" />
+  <span class="slide-num">03</span>
+  <div class="inner">
+    <div>
+      <span class="eyebrow">Nossa estrutura</span>
+      <h2>Um ambiente pensado para <span class="accent">aprender e evoluir</span></h2>
+      <p class="lead">Salas climatizadas, laboratórios de informática, espaço de robótica e ambientes de convivência prontos para receber a sua equipe.</p>
+      <div class="where">
+        <div><span class="ico"><svg><use href="#i-pin"/></svg></span><p><b>Na Infoway Pro</b><span>Turmas exclusivas em nossas salas e laboratórios, no centro de Palmares.</span></p></div>
+        <div><span class="ico"><svg><use href="#i-briefcase"/></svg></span><p><b>Na sua empresa</b><span>Levamos o treinamento até você, sem tirar a equipe da rotina.</span></p></div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure class="m1"><img src="img/laboratorio.jpg" alt="Laboratório de informática" /><figcaption>Laboratórios de informática</figcaption></figure>
+      <figure class="m2"><img src="img/sala-gamer.jpg" alt="Sala de tecnologia com cadeiras gamer" /><figcaption>Sala de tecnologia</figcaption></figure>
+      <figure class="m3"><img src="img/jardim.jpg" alt="Jardim vertical" style="object-position:70% 50%" /><figcaption>Jardim vertical</figcaption></figure>
+      <figure class="m4"><img src="img/convivencia.jpg" alt="Espaço de convivência" /><figcaption>Convivência</figcaption></figure>
+      <figure class="m5"><img src="img/sala-aula.jpg" alt="Sala de aula" /><figcaption>Salas de aula</figcaption></figure>
+      <figure class="m6"><img src="img/sala-robotica.jpg" alt="Sala de robótica" style="object-position:50% 35%" /><figcaption>Robótica</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · ÍNDICE DE SERVIÇOS -->
+<section class="slide light index" aria-label="Serviços ofertados">
+  <span class="slide-num" style="color:var(--ink)">04</span>
+  <div class="inner">
+    <div class="index-head">
+      <div>
+        <span class="eyebrow">Serviços ofertados</span>
+        <h2>Tudo o que sua empresa precisa<br />para <span style="color:var(--blue)">crescer com pessoas</span></h2>
+      </div>
+      <p class="lead" style="max-width:34ch">Capacitação, recrutamento, tecnologia e desenvolvimento para empresas de todos os portes.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="n">01</span><div class="ico"><svg><use href="#i-team"/></svg></div><h3>Formação e treinamento para a equipe</h3><p>Capacitação coletiva alinhada à cultura e à rotina da empresa.</p></div>
+      <div class="card"><span class="n">02</span><div class="ico"><svg><use href="#i-grad"/></svg></div><h3>Formação para colaborador ou gestor</h3><p>Desenvolvimento individual e de lideranças com foco em resultado.</p></div>
+      <div class="card"><span class="n">03</span><div class="ico"><svg><use href="#i-usercheck"/></svg></div><h3>Seleção e contratação de profissionais</h3><p>Apoio na formação do time certo para cada função.</p></div>
+      <div class="card"><span class="n">04</span><div class="ico"><svg><use href="#i-badge"/></svg></div><h3>Programa de estágio</h3><p>Talentos em formação conectados às necessidades da empresa.</p></div>
+      <div class="card"><span class="n">05</span><div class="ico"><svg><use href="#i-wrench"/></svg></div><h3>Assistência técnica</h3><p>Suporte em computadores e redes para manter a operação funcionando.</p></div>
+      <div class="card"><span class="n">06</span><div class="ico"><svg><use href="#i-mic"/></svg></div><h3>Palestras institucionais</h3><p>Conteúdos motivacionais e de desenvolvimento para inspirar equipes.</p></div>
+      <div class="card"><span class="n">07</span><div class="ico"><svg><use href="#i-code"/></svg></div><h3>Criação de sites e aplicativos</h3><p>Presença digital e soluções sob medida para o seu negócio.</p></div>
+      <div class="card dark"><span class="n">08</span><div class="ico"><svg><use href="#i-network"/></svg></div><h3>Rede de contatos entre empresários</h3><p>Conexões estratégicas para ampliar oportunidades de negócio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · FORMAÇÃO -->
+<section class="slide split" aria-label="Formação e treinamento">
+  <div class="side"><img src="img/sala-aula.jpg" alt="Sala de aula da Infoway Pro" /><span class="tag">Salas climatizadas e equipadas</span></div>
+  <div class="inner">
+    <span class="slide-num">05</span>
+    <span class="eyebrow">Serviços 01 · 02</span>
+    <h2>Formação que transforma <span class="accent">equipes e líderes</span></h2>
+    <div class="blocks">
+      <div class="block">
+        <h3><span class="ico"><svg><use href="#i-team"/></svg></span>Para a equipe</h3>
+        <p>Capacitação coletiva alinhada à cultura e à rotina da sua empresa.</p>
+        <ul class="chips"><li>Treinamento de integração</li><li>Atendimento com excelência</li><li>Vendas</li><li>Trabalho em equipe</li><li>Comunicação eficiente</li><li>5W2H</li></ul>
+      </div>
+      <div class="block">
+        <h3><span class="ico"><svg><use href="#i-grad"/></svg></span>Para colaborador ou gestor</h3>
+        <p>Desenvolvimento individual e de lideranças com foco em resultado.</p>
+        <ul class="chips"><li>Liderança</li><li>Power BI</li><li>Gestão de pessoas</li><li>Gestão de projetos</li><li>Supervisão e vendas</li><li>Excel avançado</li><li>Departamento pessoal</li><li>Gerente comercial</li><li>Marketing digital</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · CONTRATAÇÃO E ESTÁGIO -->
+<section class="slide split flip" aria-label="Contratação e estágio">
+  <div class="side"><img src="img/certificado.jpg" alt="Certificado de conclusão Infoway Pro" style="object-position:50% 45%" /><span class="tag">Profissionais formados e certificados</span></div>
+  <div class="inner">
+    <span class="slide-num">06</span>
+    <span class="eyebrow">Serviços 03 · 04</span>
+    <h2>O <span class="accent">time certo</span> para cada função</h2>
+    <div class="blocks">
+      <div class="block">
+        <h3><span class="ico"><svg><use href="#i-usercheck"/></svg></span>Seleção e contratação</h3>
+        <p>Apoio na formação do time certo para cada função.</p>
+        <ul class="list"><li>Contratação de colaboradores fixos</li><li>Oficina do Trabalho</li></ul>
+      </div>
+      <div class="block">
+        <h3><span class="ico"><svg><use href="#i-badge"/></svg></span>Programa de estágio</h3>
+        <p>Conectamos talentos em formação às necessidades da sua empresa.</p>
+        <ul class="list"><li>Estagiário com remuneração</li><li>Estagiário sem remuneração</li></ul>
+      </div>
+    </div>
+    <p class="note">Saiba mais sobre a <b>Oficina do Trabalho</b> com nossos consultores.</p>
+  </div>
+</section>
+
+<!-- 07 · PALESTRAS -->
+<section class="slide split" aria-label="Palestras institucionais">
+  <div class="side"><img src="img/espera.jpg" alt="Espaço da Infoway Pro" /><span class="tag">Na Infoway ou na sua empresa</span></div>
+  <div class="inner">
+    <span class="slide-num">07</span>
+    <span class="eyebrow">Serviço 06</span>
+    <h2>Palestras que <span class="accent">inspiram equipes</span></h2>
+    <p class="lead">Conteúdos motivacionais e de desenvolvimento para engajar colaboradores e fortalecer a cultura da empresa.</p>
+    <ul class="talks">
+      <li><span>01</span>Motivacional</li>
+      <li><span>02</span>Liderança</li>
+      <li><span>03</span>Profissionalismo</li>
+      <li><span>04</span>Autorresponsabilidade</li>
+      <li><span>05</span>O poder da ação</li>
+      <li><span>06</span>Inteligência emocional</li>
+      <li><span>07</span>Feedback de sucesso</li>
+      <li style="border-style:dashed;color:rgba(255,255,255,.7);font-weight:500"><span>+</span>Tema sob medida para sua empresa</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 · TECNOLOGIA -->
+<section class="slide split flip" aria-label="Tecnologia">
+  <div class="side"><img src="img/laboratorio-2.jpg" alt="Laboratório de informática da Infoway Pro" /><span class="tag">Laboratórios próprios de informática</span></div>
+  <div class="inner">
+    <span class="slide-num">08</span>
+    <span class="eyebrow">Serviços 05 · 07</span>
+    <h2>Tecnologia para manter sua <span class="accent">operação no ar</span></h2>
+    <div class="blocks">
+      <div class="block">
+        <h3><span class="ico"><svg><use href="#i-wrench"/></svg></span>Assistência técnica</h3>
+        <p>Suporte em computadores e redes para manter sua operação funcionando.</p>
+        <ul class="list"><li>Computadores</li><li>Rede de computadores</li></ul>
+      </div>
+      <div class="block">
+        <h3><span class="ico"><svg><use href="#i-code"/></svg></span>Sites e aplicativos</h3>
+        <p>Presença digital e soluções sob medida para o seu negócio.</p>
+        <ul class="list"><li>Sites institucionais</li><li>Aplicativos e soluções digitais</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · NETWORK -->
+<section class="slide full" aria-label="Rede de contatos entre empresários">
+  <div class="bg"><img src="img/convivencia-2.jpg" alt="Espaço de convivência Infoway Pro" /></div>
+  <div class="shade"></div>
+  <img class="brandmark" src="img/logo-branco.png" alt="" />
+  <span class="slide-num">09</span>
+  <div class="inner">
+    <span class="eyebrow">Serviço 08</span>
+    <h2 style="max-width:16ch">Rede de contatos <span class="accent">entre empresários</span></h2>
+    <p class="lead">Conexões estratégicas para ampliar oportunidades de negócio na região.</p>
+    <div class="net">
+      <div><span class="ico"><svg><use href="#i-handshake"/></svg></span><h3>Network entre empresas parceiras</h3><p>Aproximamos empresários da região para gerar parcerias e novos negócios.</p></div>
+      <div><span class="ico"><svg><use href="#i-network"/></svg></span><h3>Troca de experiências e oportunidades</h3><p>Um espaço para compartilhar desafios, soluções e oportunidades.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · PARCERIA -->
+<section class="slide partner" aria-label="Parceria Infoway Pro Empresas">
+  <div class="bg"><img src="img/jardim.jpg" alt="" /></div>
+  <div class="shade"></div>
+  <img class="brandmark" src="img/logo-branco.png" alt="" />
+  <span class="slide-num">10</span>
+  <div class="inner">
+    <span class="eyebrow">Parceria Infoway Pro Empresas</span>
+    <h2>Seja parceira e tenha <span class="accent">benefícios exclusivos</span></h2>
+    <span class="free"><svg width="14" height="14"><use href="#i-star"/></svg>Serviços gratuitos para empresas parceiras</span>
+    <div class="benefits">
+      <div class="benefit"><span class="ico"><svg><use href="#i-usercheck"/></svg></span><h3>Indicação de profissionais</h3><p>Acesso a talentos indicados pela Infoway Pro para as vagas da sua empresa.</p></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-grad"/></svg></span><h3>Estágios dos alunos</h3><p>Projeto empresa-escola: alunos em formação conectados à sua operação.</p></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-percent"/></svg></span><h3>Subsídio em cursos</h3><p>Benefício para colaboradores e parentes de 1º grau estudarem na Infoway.</p></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-handshake"/></svg></span><h3>Network de empresários</h3><p>Participação na rede de contatos entre empresas parceiras da região.</p></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-megaphone"/></svg></span><h3>Divulgação mútua</h3><p>Visibilidade cruzada de produtos e serviços entre as empresas parceiras.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · CONTATO -->
+<section class="slide contact" aria-label="Contato">
+  <div class="inner">
+    <img class="logo" src="img/logo-branco.png" alt="Infoway Pro" />
+    <span class="eyebrow">Fale agora</span>
+    <h2>Leve sua empresa ao <span class="accent">próximo nível</span></h2>
+    <p class="lead">Escolha um consultor e solicite uma proposta personalizada Infoway Pro Empresa.</p>
+    <div class="people">
+      <div class="person"><span class="av">R</span><small>Consultor</small><b>Ruan</b><a href="https://wa.me/5581998560041" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>(81) 99856-0041</a></div>
+      <div class="person"><span class="av">M</span><small>Consultora</small><b>Mariana</b><a href="https://wa.me/5581998720042" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>(81) 99872-0042</a></div>
+    </div>
+    <div class="info">
+      <div><svg><use href="#i-pin"/></svg>Rua Visconde do Rio Branco, 1565, Centro — Palmares/PE</div>
+      <div><svg><use href="#i-phone"/></svg>(81) 92004-7846</div>
+      <div><svg><use href="#i-mail"/></svg>contato@infowaypro.com.br</div>
+      <div><svg><use href="#i-globe"/></svg>infowaypro.com.br</div>
+    </div>
+  </div>
+  <div class="side">
+    <img src="img/fachada.jpg" alt="Fachada da Infoway Pro" />
+    <div class="thanks"><span>Obrigado</span>Vamos crescer<br />juntos?</div>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Navegação dos slides">
+  <button id="prev" aria-label="Slide anterior"><svg><use href="#i-prev"/></svg></button>
+  <span class="count" id="count">01 / 11</span>
+  <button id="next" aria-label="Próximo slide"><svg><use href="#i-next"/></svg></button>
+  <button id="fs" aria-label="Tela cheia (F)"><svg><use href="#i-full"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const count = document.getElementById('count');
+  const bar = document.getElementById('progress');
+  const pad = n => String(n).padStart(2, '0');
+  let cur = 0;
+  const update = i => {
+    cur = i;
+    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+  };
+  const go = i => slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ behavior: 'smooth' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) update(slides.indexOf(e.target)); }), { threshold: 0.55 });
+  slides.forEach(s => io.observe(s));
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  document.getElementById('fs').onclick = fs;
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea')) return;
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+    else if (e.key.toLowerCase() === 'f') fs();
+  });
+  slides.forEach((s, i) => s.id = 's' + (i + 1));
+  const h = parseInt(location.hash.replace('#s', ''), 10);
+  if (h > 1 && location.search.includes('shot')) slides.forEach((s, i) => { if (i !== h - 1) s.style.display = 'none'; });
+  else if (h > 1) slides[h - 1]?.scrollIntoView({ behavior: 'instant' });
+  update(h > 1 ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>

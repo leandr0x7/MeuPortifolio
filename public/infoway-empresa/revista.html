@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Revista Infoway Pro Empresa</title>
+<meta name="description" content="Protótipo da revista impressa Infoway Pro Empresa: catálogo de serviços para empresas, 20 páginas em A4." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Michroma&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{
+  --navy:#041832; --navy-2:#0a2547; --blue:#1f7ae0; --sky:#5cb8ff; --sky-soft:#e7f2ff;
+  --ink:#0b1a30; --muted:#56667d; --rule:#d9e1ec; --paper:#ffffff; --cream:#f4f7fb;
+  --table:#cfd5dd; --m:15mm;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--table)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--table);-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+ul{list-style:none}
+.accent{color:var(--blue)} .sky{color:var(--sky)}
+
+/* ===== mesa de visualização (tela) ===== */
+.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:rgba(4,24,50,.94);color:#fff;backdrop-filter:blur(8px);font-size:13px}
+.toolbar b{font-family:Michroma;font-size:11px;letter-spacing:.18em;font-weight:400}
+.toolbar span{opacity:.65}
+.toolbar button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;background:var(--sky);color:var(--navy);font-weight:700;font-size:12px}
+.toolbar button:focus-visible{outline:2px solid #fff}
+.desk{display:flex;flex-direction:column;align-items:center;gap:14mm;padding:12mm 0 20mm}
+.spread{display:flex;box-shadow:0 18px 50px rgba(4,24,50,.28);position:relative}
+.spread.single-right{margin-left:210mm}
+.spread.single-left{margin-right:210mm}
+.spread:not(.single-right):not(.single-left)::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:16mm;transform:translateX(-50%);background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.10) 48%,rgba(0,0,0,.16) 50%,rgba(0,0,0,.10) 52%,rgba(0,0,0,0) 100%);pointer-events:none;z-index:5}
+.label{font-family:Michroma;font-size:9px;letter-spacing:.2em;color:#5d6b7e;text-transform:uppercase;margin-bottom:-10mm}
+
+/* ===== página A4 ===== */
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);flex:none;isolation:isolate}
+.pad{position:absolute;inset:var(--m)}
+.run{position:absolute;top:8mm;left:var(--m);right:var(--m);display:flex;justify-content:space-between;font-family:Michroma;font-size:6.5pt;letter-spacing:.2em;text-transform:uppercase;color:#8796ab}
+.folio{position:absolute;bottom:8mm;font-family:Michroma;font-size:7pt;letter-spacing:.12em;color:#8796ab}
+.even .folio{left:var(--m)} .odd .folio{right:var(--m)}
+.dark{background:var(--navy);color:#fff}
+.dark .run,.dark .folio,.onphoto .run,.onphoto .folio{color:rgba(255,255,255,.7)}
+.bleed{position:absolute;inset:0;z-index:-2}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;z-index:-1}
+.kicker{font-family:Michroma;font-size:7pt;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:3mm}
+.kicker::before{content:"";width:9mm;height:1.2px;background:currentColor}
+.dark .kicker,.onphoto .kicker{color:var(--sky)}
+.h-xl{font-size:40pt} .h-l{font-size:30pt} .h-m{font-size:20pt}
+.body{font-size:9.6pt;line-height:1.6;color:#3b4b62}
+.dark .body,.onphoto .body{color:rgba(255,255,255,.8)}
+.body p+p{margin-top:3.2mm}
+.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+.dropcap::first-letter{font-family:Fraunces,serif;float:left;font-size:44pt;line-height:.85;padding:1.5mm 2.5mm 0 0;color:var(--blue)}
+.num{font-family:Michroma;color:var(--blue)}
+.photo{position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:7pt;color:var(--muted);margin-top:2mm;line-height:1.4}
+.cap b{color:var(--ink)}
+.chip{display:inline-block;font-size:7pt;font-weight:600;padding:1mm 2.6mm;border-radius:99px;background:var(--sky-soft);color:var(--blue)}
+.ico{width:9mm;height:9mm;border-radius:2.4mm;display:grid;place-items:center;background:var(--sky-soft);color:var(--blue);flex:none}
+.ico svg{width:5mm;height:5mm}
+.dark .ico{background:rgba(92,184,255,.14);color:var(--sky)}
+.svc-num{font-family:Michroma;font-size:56pt;line-height:.8;color:var(--sky-soft);position:absolute}
+
+/* ===== 01 capa ===== */
+.cover .bleed img{object-position:50% 28%}
+.cover .veil{background:linear-gradient(180deg,rgba(4,24,50,.92) 0%,rgba(4,24,50,.35) 26%,rgba(4,24,50,.1) 45%,rgba(4,24,50,.75) 68%,rgba(4,24,50,.97) 100%)}
+.mast{position:absolute;top:13mm;left:var(--m);right:var(--m);display:flex;justify-content:space-between;align-items:flex-start}
+.mast img{width:96mm}
+.mast .ed{text-align:right;font-family:Michroma;font-size:6.5pt;letter-spacing:.2em;line-height:1.9;color:#fff;text-transform:uppercase}
+.mast .ed b{display:block;font-size:13pt;letter-spacing:.06em;color:var(--sky)}
+.cover .tagline{position:absolute;top:47mm;left:var(--m);font-family:Michroma;font-size:8pt;letter-spacing:.34em;color:#fff;text-transform:uppercase;padding:1.6mm 3mm;background:var(--blue)}
+.cover .headline{position:absolute;left:var(--m);right:var(--m);bottom:58mm;color:#fff}
+.cover .headline h1{font-size:42pt;line-height:.98}
+.cover .headline p{margin-top:4mm;font-size:11pt;color:rgba(255,255,255,.85);max-width:120mm;line-height:1.5}
+.coverlines{position:absolute;left:var(--m);right:var(--m);bottom:16mm;display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;color:#fff}
+.coverlines div{border-top:1.5px solid var(--sky);padding-top:3mm}
+.coverlines b{display:block;font-family:"Plus Jakarta Sans";font-size:12pt;line-height:1.15}
+.coverlines span{display:block;font-size:7.5pt;color:rgba(255,255,255,.7);margin-top:1.4mm;line-height:1.4}
+.seal{position:absolute;right:var(--m);bottom:122mm;width:30mm;height:30mm;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 6mm 14mm rgba(0,0,0,.3)}
+.seal b{display:block;font-family:"Plus Jakarta Sans";font-size:20pt;line-height:1}
+.seal span{font-size:6pt;font-weight:700;text-transform:uppercase;letter-spacing:.1em;line-height:1.3}
+
+/* ===== 02 carta ===== */
+.letter .top{position:absolute;top:var(--m);left:var(--m);right:var(--m);height:118mm}
+.letter .txt{position:absolute;top:144mm;left:var(--m);right:var(--m);display:grid;grid-template-columns:62mm 1fr;gap:9mm}
+.letter h2{font-size:24pt}
+.sign{margin-top:6mm;font-family:Fraunces,serif;font-style:italic;font-size:12pt;color:var(--ink)}
+.sign small{display:block;font-family:Inter;font-style:normal;font-size:7.5pt;color:var(--muted);margin-top:1mm}
+
+/* ===== 03 sumário ===== */
+.toc h2{font-size:40pt}
+.toc ol{list-style:none;margin-top:8mm;border-top:1px solid var(--rule)}
+.toc li{display:grid;grid-template-columns:16mm 1fr auto;align-items:baseline;gap:4mm;padding:2.7mm 0;border-bottom:1px solid var(--rule)}
+.toc li .p{font-family:Michroma;font-size:9pt;color:var(--blue)}
+.toc li b{font-family:"Plus Jakarta Sans";font-size:12.5pt}
+.toc li span{display:block;font-size:8pt;color:var(--muted);margin-top:.8mm}
+.toc li i{font-style:normal;font-family:Michroma;font-size:7pt;color:#9aa8bb}
+.toc .thumbs{position:absolute;left:var(--m);right:var(--m);bottom:17mm;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;height:30mm}
+.toc .thumbs .photo{border-radius:2mm}
+
+/* ===== 04-05 quem somos ===== */
+.quote-page .veil{background:linear-gradient(180deg,rgba(4,24,50,.1) 0%,rgba(4,24,50,.25) 45%,rgba(4,24,50,.92) 100%)}
+.quote-page .bleed img{object-position:30% 50%}
+.bigquote{position:absolute;left:var(--m);right:var(--m);bottom:24mm;color:#fff}
+.bigquote q{display:block;font-family:Fraunces,serif;font-size:36pt;line-height:1.05;quotes:"“" "”"}
+.bigquote q::before{content:open-quote;color:var(--sky)}
+.bigquote q::after{content:close-quote;color:var(--sky)}
+.bigquote span{display:block;margin-top:5mm;font-size:8pt;letter-spacing:.06em;color:rgba(255,255,255,.75)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:9mm 0}
+.stats div{border-top:2px solid var(--navy);padding-top:3mm}
+.stats b{display:block;font-family:"Plus Jakarta Sans";font-size:26pt;font-weight:800;line-height:1}
+.stats span{display:block;font-size:7.5pt;color:var(--muted);margin-top:1.5mm;line-height:1.35}
+.pillars{display:grid;gap:4mm;margin-top:8mm}
+.pillar{display:grid;grid-template-columns:9mm 1fr;gap:4mm;padding:4.5mm;border-radius:3mm;background:var(--cream)}
+.pillar h4{font-size:11pt;margin-bottom:1.2mm}
+.pillar p{font-size:8.4pt;line-height:1.55;color:#3b4b62}
+
+/* ===== 06-07 estrutura ===== */
+.grid-l{position:absolute;top:24mm;left:var(--m);right:var(--m);bottom:20mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr;gap:3mm}
+.grid-l .photo{border-radius:2mm}
+.grid-l .a{grid-column:1/3}
+.grid-r{position:absolute;top:24mm;left:var(--m);right:var(--m);height:134mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.grid-r .photo{border-radius:2mm}
+.ph-tag{position:absolute;left:2.5mm;bottom:2.5mm;font-size:6.8pt;font-weight:600;color:#fff;background:rgba(4,24,50,.72);padding:1mm 2.4mm;border-radius:99px}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:7mm}
+.where div{padding:4.5mm;border-radius:3mm;border:1px solid var(--rule)}
+.where h4{font-size:11pt;margin:3mm 0 1.4mm}
+.where p{font-size:8.2pt;line-height:1.5;color:var(--muted)}
+
+/* ===== 08 catálogo índice ===== */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:10mm;border-top:1px solid rgba(255,255,255,.18)}
+.cat-grid div{padding:5mm 4mm 5mm 0;border-bottom:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:13mm 1fr;gap:2mm}
+.cat-grid div:nth-child(odd){border-right:1px solid rgba(255,255,255,.18);padding-right:6mm}
+.cat-grid div:nth-child(even){padding-left:6mm}
+.cat-grid .n{font-family:Michroma;font-size:10pt;color:var(--sky)}
+.cat-grid b{font-family:"Plus Jakarta Sans";font-size:11.5pt;display:block;line-height:1.2}
+.cat-grid span{display:block;font-size:7.8pt;color:rgba(255,255,255,.65);margin-top:1.2mm;line-height:1.45}
+.cat-grid i{font-style:normal;font-family:Michroma;font-size:6.5pt;color:rgba(255,255,255,.45);display:block;margin-top:2mm;letter-spacing:.1em}
+
+/* ===== páginas de serviço ===== */
+.svc-head{position:absolute;top:0;left:0;right:0;height:92mm}
+.svc-head .veil{background:linear-gradient(180deg,rgba(4,24,50,.25),rgba(4,24,50,.9))}
+.svc-head .t{position:absolute;left:var(--m);right:var(--m);bottom:9mm;color:#fff}
+.svc-head .t h2{font-size:27pt;margin-top:3mm}
+.svc-head .t p{font-size:9.5pt;color:rgba(255,255,255,.82);margin-top:2.5mm;max-width:140mm;line-height:1.5}
+.svc-head .bignum{position:absolute;right:var(--m);top:12mm;font-family:Michroma;font-size:46pt;color:rgba(255,255,255,.9);line-height:1}
+.svc-body{position:absolute;top:102mm;left:var(--m);right:var(--m);bottom:20mm}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:4.2mm 7mm}
+.item{padding-top:3.2mm;border-top:1px solid var(--rule)}
+.item h4{font-size:11pt;display:flex;align-items:baseline;gap:2.4mm}
+.item h4 .num{font-size:7pt}
+.item p{font-size:8.2pt;line-height:1.5;color:#3b4b62;margin-top:1.4mm}
+.meta-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:7mm;padding:4.5mm;border-radius:3mm;background:var(--cream)}
+.meta-bar small{display:block;font-family:Michroma;font-size:6pt;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.meta-bar b{display:block;font-size:8.6pt;margin-top:1.4mm;line-height:1.4}
+.items.dense{gap:3.4mm 7mm}
+.items.dense .item{padding-top:2.6mm}
+.items.dense .item p{font-size:7.9pt}
+.callout{display:flex;gap:4mm;align-items:center;margin-top:6mm;padding:4.5mm 5mm;border-radius:3mm;background:var(--navy);color:#fff}
+.callout p{font-size:8.6pt;line-height:1.5;color:rgba(255,255,255,.85)}
+.callout b{color:#fff}
+
+/* contratação */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.box{padding:5mm;border-radius:3mm;border:1px solid var(--rule)}
+.box h3{font-size:13pt;margin:3mm 0 1.6mm}
+.box > p{font-size:8.3pt;color:var(--muted);line-height:1.5}
+.opt{margin-top:4mm;display:grid;gap:2.6mm}
+.opt li{padding:3mm 3.4mm;border-radius:2mm;background:var(--cream);font-size:8.3pt;line-height:1.45}
+.opt li b{display:block;font-size:9pt;margin-bottom:.6mm}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:7mm}
+.steps div{position:relative;padding:4mm 3.4mm;border-radius:3mm;background:var(--cream)}
+.steps .n{font-family:Michroma;font-size:8pt;color:var(--blue)}
+.steps b{display:block;font-size:9pt;margin-top:2mm;line-height:1.25}
+.steps span{display:block;font-size:7.4pt;color:var(--muted);margin-top:1.2mm;line-height:1.4}
+
+/* palestras */
+.talks{display:grid;gap:0;border-top:1px solid var(--rule)}
+.talks li{display:grid;grid-template-columns:12mm 52mm 1fr;align-items:baseline;gap:3mm;padding:3.3mm 0;border-bottom:1px solid var(--rule)}
+.talks .num{font-size:8pt}
+.talks b{font-family:"Plus Jakarta Sans";font-size:11.5pt}
+.talks span{font-size:8.2pt;color:#3b4b62;line-height:1.45}
+.occasions{display:flex;flex-wrap:wrap;gap:2mm;margin-top:5mm;align-items:center}
+.occasions small{font-family:Michroma;font-size:6pt;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-right:1mm}
+
+/* tecnologia */
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.tech .box ul{margin-top:4mm;display:grid;gap:2mm}
+.tech .box li{font-size:8.3pt;display:flex;gap:2.4mm;align-items:flex-start;line-height:1.45}
+.tech .box li::before{content:"";width:1.6mm;height:1.6mm;border-radius:50%;background:var(--blue);margin-top:1.5mm;flex:none}
+
+/* network (página escura com foto) */
+.net-page .bleed img{object-position:50% 50%}
+.net-page .veil{background:linear-gradient(180deg,rgba(4,24,50,.55) 0%,rgba(4,24,50,.88) 45%,rgba(4,24,50,.98) 100%)}
+.net-cards{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:9mm}
+.net-cards div{padding:5mm;border-radius:3mm;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.net-cards h4{font-size:12pt;margin:3mm 0 1.6mm;color:#fff}
+.net-cards p{font-size:8.3pt;line-height:1.5;color:rgba(255,255,255,.72)}
+.pull{margin-top:10mm;font-family:Fraunces,serif;font-size:19pt;line-height:1.2;color:#fff;padding-left:5mm;border-left:2px solid var(--sky)}
+
+/* parceria */
+.partner-top{position:absolute;top:0;left:0;right:0;height:120mm}
+.partner-top .veil{background:linear-gradient(180deg,rgba(4,24,50,.4),rgba(4,24,50,.95))}
+.partner-top .t{position:absolute;left:var(--m);right:var(--m);bottom:10mm;color:#fff}
+.free{display:inline-block;margin-top:4mm;font-size:7.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--sky);color:var(--navy);padding:1.4mm 3.4mm;border-radius:99px}
+.benefits{position:absolute;top:130mm;left:var(--m);right:var(--m);display:grid;gap:3.2mm}
+.benefit{display:grid;grid-template-columns:9mm 1fr 18mm;gap:4.5mm;align-items:center;padding:4mm 4.5mm;border-radius:3mm;background:var(--cream)}
+.benefit h4{font-size:11pt}
+.benefit p{font-size:8.2pt;color:#3b4b62;margin-top:1mm;line-height:1.45}
+.benefit .g{font-family:Michroma;font-size:6pt;letter-spacing:.14em;color:#0f8a4b;text-align:right}
+
+/* depoimentos (espaço reservado) */
+.ph{border:1.4px dashed #b7c4d6;border-radius:3mm;padding:5mm;background:repeating-linear-gradient(135deg,#fafcff 0 6px,#f3f7fc 6px 12px)}
+.ph q{display:block;font-family:Fraunces,serif;font-style:italic;font-size:11pt;line-height:1.45;color:#7b8aa0}
+.ph .who{display:flex;align-items:center;gap:3mm;margin-top:4mm}
+.ph .av{width:10mm;height:10mm;border-radius:50%;background:#dfe7f2}
+.ph .who span{font-size:7.5pt;color:#7b8aa0;line-height:1.4}
+.ph .who b{display:block;color:#5d6d84}
+.todo{display:inline-block;font-family:Michroma;font-size:5.8pt;letter-spacing:.16em;color:#c0392b;border:1px solid #e6b0aa;border-radius:99px;padding:.8mm 2.2mm;text-transform:uppercase;background:#fff}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:5mm}
+.logos div{height:17mm;border-radius:2mm;border:1.4px dashed #b7c4d6;display:grid;place-items:center;font-family:Michroma;font-size:6pt;letter-spacing:.14em;color:#9aa8bb}
+
+/* plano / formulário */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 7mm;margin-top:6mm}
+.check li{display:flex;gap:3mm;align-items:center;font-size:8.8pt;padding:2.2mm 0;border-bottom:1px solid var(--rule)}
+.check li::before{content:"";width:4.2mm;height:4.2mm;border:1.4px solid var(--navy);border-radius:1mm;flex:none}
+.check h5{grid-column:1/-1;font-family:Michroma;font-size:6.5pt;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;margin-top:3mm;font-weight:400}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm;margin-top:8mm}
+.fields div{border-bottom:1.2px solid var(--navy);padding-bottom:6mm;font-size:6.5pt;font-family:Michroma;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.fields .w{grid-column:1/-1}
+.fields .tall{padding-bottom:18mm}
+
+/* contato */
+.consult{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:9mm}
+.consult small{display:block;font-family:Michroma;font-size:6pt;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.consult b{display:block;font-family:"Plus Jakarta Sans";font-size:17pt;margin-top:1mm}
+.consult span{display:flex;gap:1.6mm;align-items:center;font-size:9pt;font-weight:700;color:#0f8a4b;margin-top:2mm}
+.consult span svg{width:3.6mm;height:3.6mm}
+.qr{width:24mm;height:24mm}
+.qr svg{width:100%;height:100%;display:block}
+.qr-cap{font-size:5.8pt;color:var(--muted);text-align:center;margin-top:1mm;grid-column:2}
+.info{display:grid;gap:3mm;margin-top:9mm;font-size:9pt;color:rgba(255,255,255,.85)}
+.info div{display:flex;gap:3mm;align-items:center}
+.info svg{width:4.2mm;height:4.2mm;color:var(--sky);flex:none}
+.map-strip{position:absolute;left:0;right:0;bottom:0;height:78mm}
+.map-strip .veil{background:linear-gradient(180deg,var(--navy) 0%,rgba(4,24,50,.35) 45%,rgba(4,24,50,.15) 100%)}
+
+/* contracapa */
+.back .bleed{bottom:auto;height:150mm}
+.back .bleed img{object-position:50% 20%}
+.back .veil{bottom:auto;height:150mm;background:linear-gradient(180deg,rgba(4,24,50,.1) 40%,var(--navy) 100%)}
+.back .content{position:absolute;left:var(--m);right:var(--m);top:150mm;bottom:16mm;display:flex;flex-direction:column}
+.back .logo{width:82mm}
+.back .slogan{font-family:Fraunces,serif;font-size:22pt;line-height:1.15;margin-top:8mm}
+.back .row{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-top:6mm;border-top:1px solid rgba(255,255,255,.18)}
+.back .row .info{margin-top:0;font-size:8.5pt}
+.back .qrb{text-align:center;font-size:6pt;color:rgba(255,255,255,.7)}
+.back .qrb .qr{background:#fff;padding:1.6mm;border-radius:2mm;margin-bottom:1.6mm;width:26mm;height:26mm}
+
+/* ===== ajustes de preenchimento ===== */
+.svc-head{height:116mm}
+.svc-body{top:126mm}
+.svc-head .t h2{font-size:30pt}
+.svc-head .t p{font-size:10pt}
+.items{gap:6mm 8mm}
+.item{padding-top:4mm}
+.item h4{font-size:12.5pt}
+.item p{font-size:9pt;margin-top:1.8mm}
+.items.dense{gap:4.6mm 8mm}
+.items.dense .item p{font-size:8.6pt}
+.meta-bar{margin-top:8mm}
+.gains{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+.gains div{padding:4mm;border-left:2px solid var(--blue)}
+.gains b{display:block;font-family:"Plus Jakarta Sans";font-size:11pt}
+.gains span{display:block;font-size:8pt;color:var(--muted);margin-top:1.2mm;line-height:1.45}
+.box{padding:6mm}
+.opt li{padding:3.6mm 4mm;font-size:8.8pt}
+.steps{margin-top:8mm}
+.steps div{padding:5mm 4mm}
+.steps b{font-size:10pt}
+.steps span{font-size:8pt}
+.talks li{padding:4.6mm 0}
+.talks b{font-size:12.5pt}
+.talks span{font-size:9pt}
+.occasions{margin-top:7mm}
+.tech .box li{font-size:9pt}
+.tech-photos{display:grid;grid-template-columns:1fr 1fr;gap:3mm;height:44mm;margin-top:6mm}
+.tech-photos .photo{border-radius:2mm}
+.cat-grid div{padding-top:7.5mm;padding-bottom:7.5mm}
+.cat-grid b{font-size:13pt}
+.cat-grid span{font-size:8.6pt}
+.net-page .veil{background:linear-gradient(180deg,rgba(4,24,50,.2) 0%,rgba(4,24,50,.55) 30%,rgba(4,24,50,.92) 55%,rgba(4,24,50,.98) 100%)}
+.benefits{gap:4mm}
+.benefit{padding:5.2mm 5mm}
+.benefit h4{font-size:12pt}
+.benefit p{font-size:8.8pt}
+.partner-note{position:absolute;left:var(--m);right:var(--m);bottom:18mm;display:flex;gap:4mm;align-items:center;padding:5mm;border-radius:3mm;background:var(--navy);color:#fff;font-size:9pt;line-height:1.5}
+.partner-note b{color:var(--sky)}
+.ph{padding:6.5mm}
+.ph q{font-size:12pt}
+.logos div{height:22mm}
+.consult > div{padding:5mm;border-radius:3mm;background:#fff;color:var(--ink);display:grid;grid-template-columns:1fr 24mm;gap:3mm;align-items:center}
+.consult div.qr{padding:0;background:none;display:block}
+.mission{position:absolute;left:var(--m);right:var(--m);bottom:18mm;padding:6mm 7mm;border-radius:3mm;background:var(--navy);color:#fff}
+.mission p{font-family:Fraunces,serif;font-size:15pt;line-height:1.3}
+.mission small{display:block;margin-top:3mm;font-family:Michroma;font-size:6pt;letter-spacing:.2em;color:var(--sky);text-transform:uppercase}
+
+/* ===== responsivo (tela pequena: 1 página por vez) ===== */
+@media (max-width:900px){
+  .spread{flex-direction:column;gap:6mm;box-shadow:none}
+  .spread .page{box-shadow:0 10px 30px rgba(4,24,50,.25)}
+  .spread.single-right,.spread.single-left{margin:0}
+  .spread::after{display:none}
+  .toolbar span{display:none}
+}
+
+/* ===== impressão / PDF ===== */
+@page{size:210mm 297mm;margin:0}
+@media print{
+  html,body{background:#fff}
+  .toolbar,.label{display:none!important}
+  .desk{display:block;padding:0;zoom:1!important}
+  .spread{display:contents;box-shadow:none}
+  .spread::after{display:none}
+  .page{break-after:page;page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-usercheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m9 8-2 2 2 2M15 8l2 2-2 2M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.4 7.6 6.6 16.4M13.6 7.6l3.8 8.8M8 19h8"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.950 1.35-.5.05-1.13.07-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.170-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.77-.36l.55.01c.18 0 .41-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.58 1.97 1.09.97 2 1.27 2.29 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.7-.17 1.37Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  </defs>
+</svg>
+
+<div class="toolbar">
+  <div><b>REVISTA INFOWAY PRO EMPRESA</b> <span>· Protótipo · 20 páginas A4 · visualização em páginas espelhadas</span></div>
+  <button onclick="print()">Imprimir / salvar PDF</button>
+</div>
+
+<main class="desk" id="desk">
+
+<p class="label">Capa</p>
+<div class="spread single-right">
+  <!-- 01 CAPA -->
+  <section class="page cover onphoto">
+    <div class="bleed"><img src="img/fachada.jpg" alt="Fachada da Infoway Pro" /></div>
+    <div class="veil"></div>
+    <div class="mast">
+      <img src="img/logo-branco.png" alt="Infoway Pro — presente e futuro" />
+      <div class="ed"><b>Nº 01</b>Edição 2026<br />Palmares · PE</div>
+    </div>
+    <span class="tagline">Empresa · Catálogo de serviços</span>
+    <div class="seal"><div><b>8</b><span>frentes de<br />serviços</span></div></div>
+    <div class="headline">
+      <h1>Pessoas preparadas.<br /><span class="sky">Empresas que crescem.</span></h1>
+      <p>O guia completo de formação, contratação, palestras, tecnologia e parcerias da Infoway Pro para o seu negócio.</p>
+    </div>
+    <div class="coverlines">
+      <div><b>Treinamentos sob medida</b><span>15 temas para equipes, colaboradores e gestores · p. 09</span></div>
+      <div><b>Parceria Infoway Pro</b><span>5 benefícios gratuitos para empresas parceiras · p. 15</span></div>
+      <div><b>28+ anos de história</b><span>Formando profissionais na Mata Sul de Pernambuco · p. 05</span></div>
+    </div>
+  </section>
+</div>
+
+<p class="label">Páginas 2 e 3</p>
+<div class="spread">
+  <!-- 02 CARTA -->
+  <section class="page letter">
+    <div class="top photo" style="border-radius:3mm"><img src="img/recepcao-2.jpg" alt="Recepção da Infoway Pro" style="object-position:50% 60%" /></div>
+    <div class="txt">
+      <div>
+        <span class="kicker">Carta ao empresário</span>
+        <h2 style="margin-top:4mm">Crescer é uma decisão. <span class="accent">Preparar pessoas</span> é o caminho.</h2>
+      </div>
+      <div class="body">
+        <p class="dropcap">Toda empresa que cresce tem algo em comum: pessoas preparadas para fazer acontecer. Há mais de 28 anos, a Infoway Pro forma profissionais em Palmares e na Mata Sul de Pernambuco — e agora coloca essa experiência a serviço do seu negócio.</p>
+        <p>Nesta revista você encontra, em detalhes, tudo o que podemos fazer pela sua empresa: treinamentos para equipes e lideranças, apoio na contratação, programa de estágio, palestras, assistência técnica, criação de sites e uma rede de contatos entre empresários da região.</p>
+        <p>Guarde este catálogo, marque o que faz sentido para o seu momento e fale com a gente. Vamos montar juntos um plano sob medida.</p>
+        <p class="sign">Equipe Infoway Pro<small>Infoway Pro Empresa</small></p>
+      </div>
+    </div>
+    <footer class="folio">02</footer>
+  </section>
+
+  <!-- 03 SUMÁRIO -->
+  <section class="page toc">
+    <header class="run"><span>Infoway Pro Empresa</span><span>Nº 01 · 2026</span></header>
+    <div class="pad" style="top:22mm">
+      <span class="kicker">Nesta edição</span>
+      <h2 style="margin-top:3mm">Sumário</h2>
+      <ol>
+        <li><span class="p">04</span><div><b>Quem somos</b><span>28 anos formando profissionais na região</span></div><i>INSTITUCIONAL</i></li>
+        <li><span class="p">06</span><div><b>Nossa estrutura</b><span>Salas, laboratórios e espaços para a sua equipe</span></div><i>INSTITUCIONAL</i></li>
+        <li><span class="p">08</span><div><b>Catálogo de serviços</b><span>As 8 frentes Infoway Pro Empresa</span></div><i>CATÁLOGO</i></li>
+        <li><span class="p">09</span><div><b>Formação e treinamento</b><span>Para a equipe, colaboradores e gestores</span></div><i>SERVIÇOS 01–02</i></li>
+        <li><span class="p">11</span><div><b>Contratação e estágio</b><span>O time certo para cada função</span></div><i>SERVIÇOS 03–04</i></li>
+        <li><span class="p">12</span><div><b>Palestras institucionais</b><span>Sete temas para inspirar equipes</span></div><i>SERVIÇO 05</i></li>
+        <li><span class="p">13</span><div><b>Tecnologia</b><span>Assistência técnica, sites e aplicativos</span></div><i>SERVIÇOS 06–07</i></li>
+        <li><span class="p">14</span><div><b>Rede de empresários</b><span>Conexões que geram negócios</span></div><i>SERVIÇO 08</i></li>
+        <li><span class="p">15</span><div><b>Parceria Infoway Pro</b><span>Benefícios gratuitos para empresas parceiras</span></div><i>PARCERIA</i></li>
+        <li><span class="p">16</span><div><b>Como contratar</b><span>Do primeiro contato à execução</span></div><i>GUIA</i></li>
+        <li><span class="p">18</span><div><b>Monte o seu plano</b><span>Marque o que sua empresa precisa</span></div><i>FORMULÁRIO</i></li>
+      </ol>
+    </div>
+    <div class="thumbs">
+      <div class="photo"><img src="img/laboratorio-3.jpg" alt="" /></div>
+      <div class="photo"><img src="img/jardim.jpg" alt="" style="object-position:70% 40%" /></div>
+      <div class="photo"><img src="img/sala-gamer-2.jpg" alt="" /></div>
+    </div>
+    <footer class="folio">03</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 4 e 5 · Quem somos</p>
+<div class="spread">
+  <!-- 04 FOTO + FRASE -->
+  <section class="page quote-page onphoto">
+    <div class="bleed"><img src="img/convivencia.jpg" alt="Espaço de convivência com a frase O sucesso é treinável" /></div>
+    <div class="veil"></div>
+    <header class="run"><span>Infoway Pro Empresa</span><span>Quem somos</span></header>
+    <div class="bigquote">
+      <q>O sucesso é treinável.</q>
+      <span>Frase do nosso espaço de convivência — e a crença que guia tudo o que fazemos.</span>
+    </div>
+    <footer class="folio">04</footer>
+  </section>
+
+  <!-- 05 QUEM SOMOS -->
+  <section class="page">
+    <header class="run"><span>Quem somos</span><span>Infoway Pro Empresa</span></header>
+    <div class="pad" style="top:24mm">
+      <span class="kicker">Quem somos</span>
+      <h2 class="h-l" style="margin-top:3mm">Competência, estrutura e foco no <span class="accent">desenvolvimento empresarial</span> da região.</h2>
+      <div class="stats">
+        <div><b>28+</b><span>anos de educação profissionalizante</span></div>
+        <div><b>8</b><span>frentes de serviços para empresas</span></div>
+        <div><b>2</b><span>formatos: na Infoway ou na sua empresa</span></div>
+      </div>
+      <div class="body"><p>A Infoway Pro nasceu para transformar vidas pela educação profissionalizante em Palmares e na Mata Sul de Pernambuco. Com a Infoway Pro Empresa, levamos essa experiência para dentro das organizações: desenvolvendo pessoas, processos e resultados.</p></div>
+      <div class="pillars">
+        <div class="pillar"><span class="ico"><svg><use href="#i-target"/></svg></span><div><h4>Objetivo</h4><p>Oferecer às empresas serviços de qualidade nas áreas de formações profissionais, contratações de colaboradores, palestras, tecnologia e outros, com o intuito de desenvolver ainda mais os processos, as pessoas e a lucratividade.</p></div></div>
+        <div class="pillar"><span class="ico"><svg><use href="#i-users"/></svg></span><div><h4>Equipe</h4><p>Uma equipe de profissionais e parceiros comerciais de alta competência para levar as empresas e seus colaboradores a um outro nível de desempenho e resultado.</p></div></div>
+        <div class="pillar"><span class="ico"><svg><use href="#i-building"/></svg></span><div><h4>Estrutura</h4><p>Estrutura física e técnica para executar os serviços na própria Infoway ou na empresa contratante — o que traz tranquilidade e confiabilidade na hora da execução das atividades.</p></div></div>
+      </div>
+    </div>
+    <div class="mission"><p>Formação, contratação, tecnologia e parcerias que desenvolvem pessoas, processos e resultados.</p><small>Infoway Pro Empresa</small></div>
+    <footer class="folio">05</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 6 e 7 · Nossa estrutura</p>
+<div class="spread">
+  <!-- 06 ESTRUTURA FOTOS -->
+  <section class="page">
+    <header class="run"><span>Infoway Pro Empresa</span><span>Nossa estrutura</span></header>
+    <div class="grid-l">
+      <div class="photo a"><img src="img/laboratorio.jpg" alt="Laboratório de informática" /><span class="ph-tag">Laboratórios de informática</span></div>
+      <div class="photo"><img src="img/sala-aula-2.jpg" alt="Sala de aula" /><span class="ph-tag">Salas de aula climatizadas</span></div>
+      <div class="photo"><img src="img/sala-tv-2.jpg" alt="Sala com TV" /><span class="ph-tag">Salas com TV e projeção</span></div>
+      <div class="photo"><img src="img/sala-gamer.jpg" alt="Sala de tecnologia" /><span class="ph-tag">Sala de tecnologia</span></div>
+      <div class="photo"><img src="img/sala-robotica.jpg" alt="Sala de robótica" style="object-position:50% 30%" /><span class="ph-tag">Robótica · Sala 08</span></div>
+    </div>
+    <footer class="folio">06</footer>
+  </section>
+
+  <!-- 07 ESTRUTURA TEXTO -->
+  <section class="page">
+    <header class="run"><span>Nossa estrutura</span><span>Infoway Pro Empresa</span></header>
+    <div class="grid-r">
+      <div class="photo"><img src="img/jardim-escada.jpg" alt="Jardim vertical" /><span class="ph-tag">Jardim vertical</span></div>
+      <div class="photo"><img src="img/corredor.jpg" alt="Espaço de convivência" /><span class="ph-tag">Espaço de convivência</span></div>
+    </div>
+    <div class="pad" style="top:166mm">
+      <span class="kicker">Nossa estrutura</span>
+      <h2 class="h-m" style="margin-top:3mm;font-size:24pt">Um ambiente pensado para <span class="accent">aprender e evoluir</span></h2>
+      <div class="body" style="margin-top:4mm"><p>Salas climatizadas, laboratórios de informática, espaço de robótica e ambientes de convivência prontos para receber a sua equipe — no centro de Palmares.</p></div>
+      <div class="where">
+        <div><span class="ico"><svg><use href="#i-pin"/></svg></span><h4>Na Infoway Pro</h4><p>Turmas exclusivas para a sua empresa em nossas salas e laboratórios, com toda a estrutura pronta.</p></div>
+        <div><span class="ico"><svg><use href="#i-briefcase"/></svg></span><h4>Na sua empresa</h4><p>Levamos o treinamento até você, sem tirar a equipe da rotina e no ambiente real de trabalho.</p></div>
+      </div>
+    </div>
+    <footer class="folio">07</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 8 e 9 · Catálogo</p>
+<div class="spread">
+  <!-- 08 CATÁLOGO -->
+  <section class="page dark">
+    <header class="run"><span>Infoway Pro Empresa</span><span>Catálogo de serviços</span></header>
+    <div class="pad" style="top:26mm">
+      <span class="kicker">Catálogo de serviços</span>
+      <h2 class="h-xl" style="margin-top:4mm">Tudo o que sua empresa precisa para <span class="sky">crescer com pessoas</span></h2>
+      <div class="body" style="margin-top:5mm;max-width:140mm"><p>Capacitação, recrutamento, tecnologia e desenvolvimento para empresas de todos os portes.</p></div>
+      <div class="cat-grid">
+        <div><span class="n">01</span><p><b>Formação e treinamento para a equipe</b><span>Capacitação coletiva alinhada à cultura e à rotina da empresa.</span><i>P. 09</i></p></div>
+        <div><span class="n">02</span><p><b>Formação para colaborador ou gestor</b><span>Desenvolvimento individual e de lideranças com foco em resultado.</span><i>P. 10</i></p></div>
+        <div><span class="n">03</span><p><b>Seleção e contratação de profissionais</b><span>Apoio na formação do time certo para cada função.</span><i>P. 11</i></p></div>
+        <div><span class="n">04</span><p><b>Programa de estágio</b><span>Talentos em formação conectados às necessidades da empresa.</span><i>P. 11</i></p></div>
+        <div><span class="n">05</span><p><b>Palestras institucionais</b><span>Conteúdos motivacionais e de desenvolvimento para inspirar equipes.</span><i>P. 12</i></p></div>
+        <div><span class="n">06</span><p><b>Assistência técnica</b><span>Suporte em computadores e redes para manter a operação funcionando.</span><i>P. 13</i></p></div>
+        <div><span class="n">07</span><p><b>Criação de sites e aplicativos</b><span>Presença digital e soluções sob medida para o seu negócio.</span><i>P. 13</i></p></div>
+        <div><span class="n">08</span><p><b>Rede de contatos entre empresários</b><span>Conexões estratégicas para ampliar oportunidades de negócio.</span><i>P. 14</i></p></div>
+      </div>
+    </div>
+    <footer class="folio">08</footer>
+  </section>
+
+  <!-- 09 SERVIÇO 01 -->
+  <section class="page">
+    <div class="svc-head onphoto">
+      <div class="bleed"><img src="img/sala-aula.jpg" alt="Sala de aula" style="object-position:50% 55%" /></div>
+      <div class="veil"></div>
+      <span class="bignum">01</span>
+      <div class="t">
+        <span class="kicker">Serviço 01 · Para a equipe</span>
+        <h2>Formação e treinamento para a equipe</h2>
+        <p>Capacitação coletiva alinhada à cultura e à rotina da sua empresa. Turmas fechadas, conteúdo adaptado ao seu segmento e aplicação prática no dia a dia.</p>
+      </div>
+    </div>
+    <div class="svc-body">
+      <div class="items">
+        <div class="item"><h4><span class="num">01</span>Treinamento de integração</h4><p>Recepção estruturada de novos colaboradores: cultura, processos e postura desde o primeiro dia.</p></div>
+        <div class="item"><h4><span class="num">02</span>Atendimento com excelência</h4><p>Técnicas de atendimento presencial, por telefone e digital para encantar e fidelizar clientes.</p></div>
+        <div class="item"><h4><span class="num">03</span>Vendas</h4><p>Abordagem, argumentação, contorno de objeções e fechamento para aumentar a conversão.</p></div>
+        <div class="item"><h4><span class="num">04</span>Trabalho em equipe</h4><p>Colaboração, papéis e responsabilidades para equipes mais integradas e produtivas.</p></div>
+        <div class="item"><h4><span class="num">05</span>Comunicação eficiente</h4><p>Comunicação clara entre setores, alinhamento e feedback para reduzir ruídos e retrabalho.</p></div>
+        <div class="item"><h4><span class="num">06</span>5W2H</h4><p>Ferramenta de planejamento que transforma ideias em planos de ação com prazo, responsável e custo.</p></div>
+      </div>
+      <div class="meta-bar">
+        <div><small>Para quem</small><b>Equipes de todos os setores</b></div>
+        <div><small>Onde</small><b>Na Infoway Pro ou na sua empresa</b></div>
+        <div><small>Formato</small><b>Turmas fechadas, conteúdo adaptado</b></div>
+      </div>
+      <div class="gains">
+        <div><b>Equipe alinhada</b><span>Todos falando a mesma língua da empresa.</span></div>
+        <div><b>Clientes mais satisfeitos</b><span>Atendimento e vendas com padrão de qualidade.</span></div>
+        <div><b>Menos retrabalho</b><span>Processos claros e comunicação eficiente.</span></div>
+      </div>
+    </div>
+    <footer class="folio">09</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 10 e 11 · Serviços</p>
+<div class="spread">
+  <!-- 10 SERVIÇO 02 -->
+  <section class="page">
+    <div class="svc-head onphoto">
+      <div class="bleed"><img src="img/laboratorio-3.jpg" alt="Laboratório de informática" /></div>
+      <div class="veil"></div>
+      <span class="bignum">02</span>
+      <div class="t">
+        <span class="kicker">Serviço 02 · Individual e lideranças</span>
+        <h2>Formação para colaborador ou gestor</h2>
+        <p>Desenvolvimento individual e de lideranças com foco em resultado — do domínio de ferramentas à gestão de pessoas e equipes comerciais.</p>
+      </div>
+    </div>
+    <div class="svc-body">
+      <div class="items dense">
+        <div class="item"><h4><span class="num">01</span>Liderança</h4><p>Líderes que inspiram, delegam e conduzem equipes a resultados.</p></div>
+        <div class="item"><h4><span class="num">02</span>Power BI</h4><p>Painéis e relatórios que transformam os dados da empresa em decisões.</p></div>
+        <div class="item"><h4><span class="num">03</span>Gestão de pessoas</h4><p>Motivação, avaliação de desempenho e retenção de talentos.</p></div>
+        <div class="item"><h4><span class="num">04</span>Gestão de projetos</h4><p>Planejamento, execução e controle com prazos e metas claras.</p></div>
+        <div class="item"><h4><span class="num">05</span>Supervisão e vendas</h4><p>Acompanhamento de equipes comerciais, metas e indicadores.</p></div>
+        <div class="item"><h4><span class="num">06</span>Excel avançado</h4><p>Fórmulas, tabelas dinâmicas e automações para ganhar produtividade.</p></div>
+        <div class="item"><h4><span class="num">07</span>Departamento pessoal</h4><p>Admissão, folha, férias, rescisões e rotinas trabalhistas.</p></div>
+        <div class="item"><h4><span class="num">08</span>Gerente comercial</h4><p>Estratégia comercial, gestão de carteira e desenvolvimento do time.</p></div>
+        <div class="item" style="grid-column:1/-1"><h4><span class="num">09</span>Marketing digital</h4><p>Redes sociais, conteúdo e anúncios para atrair e converter clientes.</p></div>
+      </div>
+      <div class="callout"><span class="ico"><svg><use href="#i-grad"/></svg></span><p><b>Dica:</b> combine a formação individual com o treinamento da equipe (Serviço 01) para alinhar líderes e liderados no mesmo plano de desenvolvimento.</p></div>
+    </div>
+    <footer class="folio">10</footer>
+  </section>
+
+  <!-- 11 SERVIÇOS 03-04 -->
+  <section class="page">
+    <div class="svc-head onphoto">
+      <div class="bleed"><img src="img/certificado.jpg" alt="Certificado de conclusão Infoway Pro" style="object-position:50% 45%" /></div>
+      <div class="veil"></div>
+      <span class="bignum">03·04</span>
+      <div class="t">
+        <span class="kicker">Serviços 03 e 04 · Contratação</span>
+        <h2>O time certo para cada função</h2>
+        <p>Apoio na seleção e contratação de profissionais e um programa de estágio que conecta talentos em formação à sua operação.</p>
+      </div>
+    </div>
+    <div class="svc-body">
+      <div class="two-col">
+        <div class="box">
+          <span class="ico"><svg><use href="#i-usercheck"/></svg></span>
+          <h3>Seleção e contratação</h3>
+          <p>Apoio na formação do time certo para cada função.</p>
+          <ul class="opt">
+            <li><b>Contratação de colaboradores fixos</b>Indicação de profissionais alinhados ao perfil da vaga.</li>
+            <li><b>Oficina do Trabalho</b>Iniciativa Infoway Pro de preparação e conexão com o mercado — consulte os detalhes com nossos consultores.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="ico"><svg><use href="#i-badge"/></svg></span>
+          <h3>Programa de estágio</h3>
+          <p>Conectamos talentos em formação às necessidades da sua empresa.</p>
+          <ul class="opt">
+            <li><b>Estagiário com remuneração</b>Modalidade com bolsa, de acordo com a necessidade da empresa.</li>
+            <li><b>Estagiário sem remuneração</b>Modalidade sem bolsa, nos casos previstos para estágio.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="steps">
+        <div><span class="n">01</span><b>Perfil da vaga</b><span>Entendemos a função e o perfil ideal.</span></div>
+        <div><span class="n">02</span><b>Indicação</b><span>Apresentamos candidatos e alunos.</span></div>
+        <div><span class="n">03</span><b>Entrevista</b><span>Sua empresa escolhe quem contratar.</span></div>
+        <div><span class="n">04</span><b>Acompanhamento</b><span>Seguimos juntos na adaptação.</span></div>
+      </div>
+    </div>
+    <footer class="folio">11</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 12 e 13 · Serviços</p>
+<div class="spread">
+  <!-- 12 PALESTRAS -->
+  <section class="page">
+    <div class="svc-head onphoto">
+      <div class="bleed"><img src="img/espera.jpg" alt="Espaço Infoway Pro" style="object-position:50% 60%" /></div>
+      <div class="veil"></div>
+      <span class="bignum">05</span>
+      <div class="t">
+        <span class="kicker">Serviço 05 · Palestras</span>
+        <h2>Palestras que inspiram equipes</h2>
+        <p>Conteúdos motivacionais e de desenvolvimento para engajar colaboradores e fortalecer a cultura da empresa.</p>
+      </div>
+    </div>
+    <div class="svc-body">
+      <ul class="talks">
+        <li><span class="num">01</span><b>Motivacional</b><span>Energia, propósito e engajamento para a equipe dar o seu melhor.</span></li>
+        <li><span class="num">02</span><b>Liderança</b><span>O papel do líder na construção de times e resultados.</span></li>
+        <li><span class="num">03</span><b>Profissionalismo</b><span>Postura, ética e compromisso no ambiente de trabalho.</span></li>
+        <li><span class="num">04</span><b>Autorresponsabilidade</b><span>Assumir o protagonismo da própria carreira e dos resultados.</span></li>
+        <li><span class="num">05</span><b>O poder da ação</b><span>Sair do planejamento e partir para a execução.</span></li>
+        <li><span class="num">06</span><b>Inteligência emocional</b><span>Lidar com pressão, conflitos e emoções no dia a dia.</span></li>
+        <li><span class="num">07</span><b>Feedback de sucesso</b><span>Dar e receber feedback que gera evolução.</span></li>
+      </ul>
+      <div class="occasions"><small>Ideal para</small><span class="chip">Abertura do ano</span><span class="chip">Convenção de vendas</span><span class="chip">Semana interna</span><span class="chip">Lançamento de metas</span><span class="chip">Datas comemorativas</span></div>
+    </div>
+    <footer class="folio">12</footer>
+  </section>
+
+  <!-- 13 TECNOLOGIA -->
+  <section class="page">
+    <div class="svc-head onphoto">
+      <div class="bleed"><img src="img/laboratorio-2.jpg" alt="Laboratório de informática" /></div>
+      <div class="veil"></div>
+      <span class="bignum">06·07</span>
+      <div class="t">
+        <span class="kicker">Serviços 06 e 07 · Tecnologia</span>
+        <h2>Tecnologia para manter sua operação no ar</h2>
+        <p>Suporte técnico e presença digital para a sua empresa funcionar bem — dentro e fora da internet.</p>
+      </div>
+    </div>
+    <div class="svc-body">
+      <div class="tech">
+        <div class="box">
+          <span class="ico"><svg><use href="#i-wrench"/></svg></span>
+          <h3>Assistência técnica</h3>
+          <p>Suporte em computadores e redes para manter sua operação funcionando.</p>
+          <ul>
+            <li>Assistência técnica em computadores: manutenção preventiva e corretiva</li>
+            <li>Assistência técnica em rede de computadores: instalação, configuração e manutenção</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="ico"><svg><use href="#i-code"/></svg></span>
+          <h3>Criação de sites e aplicativos</h3>
+          <p>Presença digital e soluções sob medida para o seu negócio.</p>
+          <ul>
+            <li>Sites institucionais para apresentar a empresa e gerar contatos</li>
+            <li>Aplicativos e soluções digitais sob medida para a sua rotina</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:6mm"><span class="ico"><svg><use href="#i-building"/></svg></span><p><b>Estrutura própria:</b> laboratórios de informática e equipe técnica da Infoway Pro dão suporte a cada atendimento.</p></div>
+      <div class="tech-photos">
+        <div class="photo"><img src="img/sala-tv.jpg" alt="Sala de informática" /></div>
+        <div class="photo"><img src="img/sala-gamer-2.jpg" alt="Sala de tecnologia" /></div>
+      </div>
+    </div>
+    <footer class="folio">13</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 14 e 15 · Network e parceria</p>
+<div class="spread">
+  <!-- 14 NETWORK -->
+  <section class="page net-page onphoto dark">
+    <div class="bleed"><img src="img/convivencia-2.jpg" alt="Espaço de convivência Infoway Pro" /></div>
+    <div class="veil"></div>
+    <header class="run"><span>Infoway Pro Empresa</span><span>Serviço 08</span></header>
+    <div class="pad" style="top:118mm">
+      <span class="kicker">Serviço 08 · Network</span>
+      <h2 class="h-xl" style="margin-top:4mm;color:#fff">Rede de contatos <span class="sky">entre empresários</span></h2>
+      <div class="body" style="margin-top:4mm"><p>Conexões estratégicas para ampliar oportunidades de negócio na região.</p></div>
+      <div class="net-cards">
+        <div><span class="ico"><svg><use href="#i-handshake"/></svg></span><h4>Network entre empresas parceiras</h4><p>Aproximamos empresários da região para gerar parcerias e novos negócios.</p></div>
+        <div><span class="ico"><svg><use href="#i-network"/></svg></span><h4>Troca de experiências e oportunidades</h4><p>Um espaço para compartilhar desafios, soluções e oportunidades.</p></div>
+      </div>
+      <p class="pull">Quem cresce junto, cresce mais longe.</p>
+    </div>
+    <footer class="folio">14</footer>
+  </section>
+
+  <!-- 15 PARCERIA -->
+  <section class="page">
+    <div class="partner-top onphoto">
+      <div class="bleed"><img src="img/jardim.jpg" alt="Jardim vertical" style="object-position:60% 40%" /></div>
+      <div class="veil"></div>
+      <header class="run"><span>Parceria</span><span>Infoway Pro Empresa</span></header>
+      <div class="t">
+        <span class="kicker">Parceria Infoway Pro Empresas</span>
+        <h2 class="h-l" style="margin-top:3mm">Seja parceira e tenha <span class="sky">benefícios exclusivos</span></h2>
+        <span class="free">Serviços gratuitos para empresas parceiras</span>
+      </div>
+    </div>
+    <div class="benefits">
+      <div class="benefit"><span class="ico"><svg><use href="#i-usercheck"/></svg></span><div><h4>Indicação de profissionais</h4><p>Acesso a talentos indicados pela Infoway Pro para as vagas da sua empresa.</p></div><span class="g">GRÁTIS</span></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-grad"/></svg></span><div><h4>Estágios dos alunos Infoway Pro</h4><p>Projeto empresa-escola: conectamos alunos em formação à sua operação.</p></div><span class="g">GRÁTIS</span></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-percent"/></svg></span><div><h4>Subsídio em cursos</h4><p>Benefício para colaboradores e parentes de 1º grau realizarem cursos na Infoway.</p></div><span class="g">GRÁTIS</span></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-handshake"/></svg></span><div><h4>Network de empresários</h4><p>Participação na rede de contatos entre empresas parceiras da região.</p></div><span class="g">GRÁTIS</span></div>
+      <div class="benefit"><span class="ico"><svg><use href="#i-megaphone"/></svg></span><div><h4>Divulgação mútua</h4><p>Visibilidade cruzada de produtos e serviços entre as empresas parceiras.</p></div><span class="g">GRÁTIS</span></div>
+    </div>
+    <div class="partner-note"><span class="ico"><svg><use href="#i-handshake"/></svg></span><p><b>Como se tornar parceira:</b> fale com um dos nossos consultores (p. 19) e conheça as condições do programa Infoway Pro Empresa.</p></div>
+    <footer class="folio">15</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 16 e 17 · Como contratar</p>
+<div class="spread">
+  <!-- 16 COMO CONTRATAR -->
+  <section class="page">
+    <header class="run"><span>Infoway Pro Empresa</span><span>Como contratar</span></header>
+    <div class="pad" style="top:24mm">
+      <span class="kicker">Como contratar</span>
+      <h2 class="h-l" style="margin-top:3mm">Do primeiro contato à <span class="accent">execução</span> em 4 passos</h2>
+      <div class="body" style="margin-top:4mm;max-width:150mm"><p>Cada empresa tem um momento diferente. Por isso, toda proposta Infoway Pro Empresa é personalizada.</p></div>
+      <div style="display:grid;gap:4mm;margin-top:9mm">
+        <div class="pillar" style="grid-template-columns:14mm 1fr"><span class="num" style="font-size:16pt">01</span><div><h4>Contato</h4><p>Fale com um dos nossos consultores pelo WhatsApp ou visite a Infoway Pro no centro de Palmares.</p></div></div>
+        <div class="pillar" style="grid-template-columns:14mm 1fr"><span class="num" style="font-size:16pt">02</span><div><h4>Diagnóstico</h4><p>Entendemos o momento da sua empresa, a equipe envolvida e os resultados que você busca.</p></div></div>
+        <div class="pillar" style="grid-template-columns:14mm 1fr"><span class="num" style="font-size:16pt">03</span><div><h4>Proposta personalizada</h4><p>Montamos um plano com os serviços, o formato (na Infoway ou na sua empresa) e o cronograma ideais.</p></div></div>
+        <div class="pillar" style="grid-template-columns:14mm 1fr"><span class="num" style="font-size:16pt">04</span><div><h4>Execução e acompanhamento</h4><p>Colocamos o plano em prática e acompanhamos a evolução junto com a sua empresa.</p></div></div>
+      </div>
+    </div>
+    <div class="photo" style="position:absolute;left:var(--m);right:var(--m);bottom:18mm;height:98mm;border-radius:3mm"><img src="img/recepcao.jpg" alt="Recepção" style="object-position:50% 55%" /><span class="ph-tag">Rua Visconde do Rio Branco, 1565 · Centro · Palmares/PE</span></div>
+    <footer class="folio">16</footer>
+  </section>
+
+  <!-- 17 DEPOIMENTOS (ESPAÇO RESERVADO) -->
+  <section class="page">
+    <header class="run"><span>Quem confia</span><span>Infoway Pro Empresa</span></header>
+    <div class="pad" style="top:24mm">
+      <span class="kicker">Quem confia na Infoway Pro</span>
+      <h2 class="h-l" style="margin-top:3mm">Resultados que <span class="accent">falam por nós</span></h2>
+      <p style="margin-top:4mm"><span class="todo">Espaço reservado · depoimentos reais a coletar</span></p>
+      <div style="display:grid;gap:4mm;margin-top:7mm">
+        <div class="ph"><q>Espaço para o depoimento de uma empresa parceira sobre o treinamento da equipe e o resultado percebido.</q><div class="who"><span class="av"></span><span><b>Nome do empresário</b>Cargo · Empresa parceira</span></div></div>
+        <div class="ph"><q>Espaço para o depoimento de uma empresa que contratou estagiários ou profissionais indicados pela Infoway Pro.</q><div class="who"><span class="av"></span><span><b>Nome do gestor</b>Cargo · Empresa parceira</span></div></div>
+        <div class="ph"><q>Espaço para o depoimento sobre uma palestra ou serviço de tecnologia.</q><div class="who"><span class="av"></span><span><b>Nome</b>Cargo · Empresa parceira</span></div></div>
+      </div>
+      <h4 style="margin-top:9mm;font-size:11pt">Empresas parceiras</h4>
+      <div class="logos"><div>LOGO</div><div>LOGO</div><div>LOGO</div><div>LOGO</div><div>LOGO</div><div>LOGO</div><div>LOGO</div><div>LOGO</div></div>
+    </div>
+    <footer class="folio">17</footer>
+  </section>
+</div>
+
+<p class="label">Páginas 18 e 19 · Plano e contato</p>
+<div class="spread">
+  <!-- 18 MONTE SEU PLANO -->
+  <section class="page">
+    <header class="run"><span>Infoway Pro Empresa</span><span>Monte o seu plano</span></header>
+    <div class="pad" style="top:22mm">
+      <span class="kicker">Monte o seu plano</span>
+      <h2 class="h-m" style="margin-top:3mm;font-size:24pt">Marque o que a sua empresa precisa</h2>
+      <div class="body" style="margin-top:2.5mm"><p>Preencha, destaque esta página ou envie uma foto dela para um de nossos consultores.</p></div>
+      <ul class="check">
+        <h5>Formação e treinamento</h5>
+        <li>Treinamento de integração</li><li>Atendimento com excelência</li>
+        <li>Vendas</li><li>Trabalho em equipe</li>
+        <li>Comunicação eficiente</li><li>5W2H</li>
+        <li>Liderança / Gestão de pessoas</li><li>Power BI / Excel avançado</li>
+        <li>Gestão de projetos</li><li>Departamento pessoal</li>
+        <li>Supervisão, vendas e gerência comercial</li><li>Marketing digital</li>
+        <h5>Pessoas, palestras e tecnologia</h5>
+        <li>Contratação de colaboradores</li><li>Programa de estágio</li>
+        <li>Palestra institucional</li><li>Assistência técnica</li>
+        <li>Site ou aplicativo</li><li>Parceria Infoway Pro Empresas</li>
+      </ul>
+      <div class="fields">
+        <div class="w">Empresa</div>
+        <div>Responsável</div><div>WhatsApp</div>
+        <div>Nº de colaboradores</div><div>Formato · ( ) Infoway ( ) Empresa</div>
+        <div class="w tall">Observações</div>
+      </div>
+    </div>
+    <footer class="folio">18</footer>
+  </section>
+
+  <!-- 19 CONTATO -->
+  <section class="page dark">
+    <header class="run"><span>Fale agora</span><span>Infoway Pro Empresa</span></header>
+    <div class="pad" style="top:26mm">
+      <span class="kicker">Fale agora</span>
+      <h2 class="h-xl" style="margin-top:4mm">Leve sua empresa ao <span class="sky">próximo nível</span></h2>
+      <div class="body" style="margin-top:4mm"><p>Escolha um consultor e solicite uma proposta personalizada Infoway Pro Empresa. Aponte a câmera do celular para o código e fale direto pelo WhatsApp.</p></div>
+      <div class="consult">
+        <div><p><small>Consultor</small><b>Ruan</b><span><svg><use href="#i-wa"/></svg>(81) 99856-0041</span></p><div class="qr" data-qr="https://wa.me/5581998560041"></div></div>
+        <div><p><small>Consultora</small><b>Mariana</b><span><svg><use href="#i-wa"/></svg>(81) 99872-0042</span></p><div class="qr" data-qr="https://wa.me/5581998720042"></div></div>
+      </div>
+      <div class="info">
+        <div><svg><use href="#i-pin"/></svg>Rua Visconde do Rio Branco, 1565, Centro — Palmares/PE</div>
+        <div><svg><use href="#i-phone"/></svg>(81) 92004-7846</div>
+        <div><svg><use href="#i-mail"/></svg>contato@infowaypro.com.br</div>
+        <div><svg><use href="#i-globe"/></svg>infowaypro.com.br</div>
+      </div>
+    </div>
+    <div class="map-strip">
+      <div class="bleed"><img src="img/fachada-2.jpg" alt="Fachada da Infoway Pro" style="object-position:50% 45%" /></div>
+      <div class="veil"></div>
+    </div>
+    <footer class="folio">19</footer>
+  </section>
+</div>
+
+<p class="label">Contracapa</p>
+<div class="spread single-left">
+  <!-- 20 CONTRACAPA -->
+  <section class="page back dark">
+    <div class="bleed"><img src="img/jardim-escada.jpg" alt="Jardim vertical da Infoway Pro" style="object-position:50% 35%" /></div>
+    <div class="veil"></div>
+    <div class="content">
+      <img class="logo" src="img/logo-branco.png" alt="Infoway Pro — presente e futuro" />
+      <p class="slogan">Há mais de 28 anos transformando vidas através da educação profissionalizante em Palmares e região da Mata Sul de Pernambuco.</p>
+      <div class="row">
+        <div class="info">
+          <div><svg><use href="#i-pin"/></svg>Rua Visconde do Rio Branco, 1565, Centro — Palmares/PE</div>
+          <div><svg><use href="#i-phone"/></svg>(81) 92004-7846 · contato@infowaypro.com.br</div>
+          <div><svg><use href="#i-globe"/></svg>infowaypro.com.br</div>
+        </div>
+        <div class="qrb"><div class="qr" data-qr="https://infowaypro.com.br/ServicosInfowayEmpresas"></div>Serviços para empresas</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<script>
+(() => {
+  // páginas pares/ímpares (fólio no canto externo)
+  document.querySelectorAll('.page').forEach((p, i) => p.classList.add((i + 1) % 2 ? 'odd' : 'even'));
+
+  // QR codes
+  document.querySelectorAll('[data-qr]').forEach(el => {
+    try {
+      const q = qrcode(0, 'M'); q.addData(el.dataset.qr); q.make();
+      el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) { el.textContent = el.dataset.qr; el.style.fontSize = '6px'; }
+  });
+
+  // modo captura: ?p=N mostra só a página N
+  const only = new URLSearchParams(location.search).get('p');
+  if (only) {
+    document.querySelector('.toolbar').style.display = 'none';
+    document.querySelectorAll('.label').forEach(l => l.style.display = 'none');
+    document.querySelectorAll('.page').forEach((p, i) => { if (i + 1 !== +only) p.style.display = 'none'; });
+    document.querySelectorAll('.spread').forEach(s => { s.style.margin = 0; s.style.boxShadow = 'none'; });
+    const st = document.createElement('style');
+    st.textContent = '.desk{padding:0!important;gap:0!important;zoom:1!important}.spread::after{display:none!important}.spread:not(:has(.page:not([style*="none"]))){display:none!important}html,body{background:#fff}';
+    document.head.append(st);
+    return;
+  }
+
+  // escala da mesa para caber na tela
+  const desk = document.getElementById('desk');
+  const fit = () => {
+    const mm = 3.7795;
+    const need = (innerWidth <= 900 ? 210 : 420) * mm + 48;
+    desk.style.zoom = Math.min(1, innerWidth / need);
+  };
+  fit(); addEventListener('resize', fit);
+  addEventListener('beforeprint', () => desk.style.zoom = 1);
+  addEventListener('afterprint', fit);
+})();
+</script>
+</body>
+</html>
