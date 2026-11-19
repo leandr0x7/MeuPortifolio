@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Arsenal de Slides: estruturas, estilos e tutoriais de PowerPoint para alunos de informática.">
+<title>Arsenal de Slides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: prancheta técnica. Fundo quadriculado, slides como wireframes cotados, cada categoria é um carrossel. */
+:root{
+  --bg:#EDEFF4; --grid:rgba(47,69,232,.06); --paper:#FFFFFF; --ink:#151924; --muted:#586078; --line:#CDD2DE;
+  --accent:#2F45E8; --accent-soft:#DDE2FF; --accent-ink:#FFFFFF;
+  --wf:#8C95AB; --wf-fill:#F1F3F8; --wf-mid:#D9DEE9; --wf-strong:#2B3245; --img:#E2E6EF;
+  --photo:linear-gradient(160deg,#F6B26B 0%,#E06666 35%,#674EA7 70%,#1C2541 100%);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1118; --grid:rgba(130,145,255,.07); --paper:#171B26; --ink:#E6E9F2; --muted:#9AA2B8; --line:#2A3042;
+  --accent:#8291FF; --accent-soft:#262D58; --accent-ink:#0E1118;
+  --wf:#5D6782; --wf-fill:#1E2331; --wf-mid:#2B3246; --wf-strong:#C9D0E0; --img:#222939; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1118; --grid:rgba(130,145,255,.07); --paper:#171B26; --ink:#E6E9F2; --muted:#9AA2B8; --line:#2A3042;
+  --accent:#8291FF; --accent-soft:#262D58; --accent-ink:#0E1118;
+  --wf:#5D6782; --wf-fill:#1E2331; --wf-mid:#2B3246; --wf-strong:#C9D0E0; --img:#222939; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font:600 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+/* nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding-block:12px}
+.brand{font:800 1.1rem var(--display);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:13px;border:2px solid var(--accent);border-radius:2px;display:inline-block}
+.top nav{display:flex;gap:4px;overflow-x:auto;min-width:0}
+.top nav a{font:500 .9rem var(--body);text-decoration:none;padding:6px 10px;border-radius:6px;color:var(--muted);white-space:nowrap}
+.top nav a:hover{color:var(--ink);background:var(--wf-mid)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-block:56px 48px}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem);font-weight:800;letter-spacing:-.02em;margin-block:12px 18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:52ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font:500 .85rem var(--mono);color:var(--muted)}
+.stats b{color:var(--ink);font-size:1.05rem}
+.hero-fig{display:grid;gap:10px;min-width:0;margin:0}
+.hero-fig figcaption{font:500 .78rem var(--mono);color:var(--muted)}
+.hero-fig .safe{opacity:1}
+.dim{position:absolute;font:600 1.5cqw var(--mono);color:var(--accent);background:var(--paper);padding:.2cqw .6cqw;border-radius:.4cqw;z-index:3;white-space:nowrap}
+
+/* sections */
+section{padding-block:56px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.sec-head{display:grid;gap:10px;margin-bottom:24px;max-width:72ch}
+.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--muted)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
+.rule{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px;align-content:start}
+.rule h3{font-size:1.2rem;font-weight:700}
+.rule p{color:var(--muted);font-size:.95rem}
+.rule .big{font:800 1.6rem var(--display);color:var(--accent)}
+
+/* toolbar / jump */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:32px}
+.chip{font:500 .85rem var(--body);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip small{font:600 .7rem var(--mono);color:var(--muted);margin-left:4px}
+.toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font:500 .85rem var(--body);color:var(--muted);cursor:pointer}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+
+/* carousel */
+.row{margin-bottom:40px;scroll-margin-top:80px}
+.row:last-child{margin-bottom:0}
+.row-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.row-head h3{font-size:1.4rem;font-weight:700}
+.row-head .count{font:500 .78rem var(--mono);color:var(--muted)}
+.ctrl{margin-left:auto;display:flex;gap:6px}
+.car-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:600 1rem var(--body);display:grid;place-items:center}
+.car-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.car-btn:disabled{opacity:.3;cursor:default}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*20px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 16px;scrollbar-width:thin;scrollbar-color:var(--wf) transparent;overscroll-behavior-x:contain}
+.track.three{grid-auto-columns:calc((100% - 2*20px)/3)}
+.track>*{scroll-snap-align:start;min-width:0}
+@media (max-width:1000px){.track{grid-auto-columns:calc((100% - 2*20px)/3)}.track.three{grid-auto-columns:calc((100% - 20px)/2)}}
+@media (max-width:700px){.track,.track.three{grid-auto-columns:84%}}
+
+/* layout cards */
+.lcard{all:unset;cursor:pointer;display:grid;gap:8px;align-content:start;min-width:0}
+.lcard .slide{transition:transform .15s,border-color .15s,box-shadow .15s}
+.lcard:hover .slide,.lcard:focus-visible .slide{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 24px -12px rgba(20,25,50,.35)}
+.lcard:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.lcard h4{margin:0;font:600 1rem var(--body)}
+.lcard p{font-size:.86rem;color:var(--muted)}
+
+/* wireframe */
+.slide{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;container-type:inline-size}
+.wf{position:absolute;display:grid;place-items:center;text-align:center;overflow:hidden;border:1px dashed var(--wf);background:var(--wf-fill);border-radius:.5cqw;font:600 1.6cqw/1.1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.tag{font:600 1.5cqw/1 var(--mono);letter-spacing:.06em;color:var(--muted);background:var(--paper);padding:.35cqw .7cqw;border-radius:.4cqw;position:relative;z-index:1;white-space:nowrap}
+.wf-t{background:var(--wf-strong);border:0;color:var(--paper);font-size:2.4cqw}
+.wf-s{background:var(--wf-mid);border:0;color:var(--ink);font-size:1.5cqw}
+.wf-x{background:repeating-linear-gradient(to bottom,var(--wf-mid) 0 .9cqw,transparent .9cqw 2.3cqw) content-box,var(--wf-fill);padding:1.1cqw}
+.wf-x .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.wf-i,.wf-c,.wf-ph,.wf-mn,.wf-v{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--wf) 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),var(--wf) 50%,transparent calc(50% + .5px)),var(--img)}
+.wf-i .tag,.wf-c .tag{font-size:2cqw;color:var(--ink)}
+.wf-c{border-radius:50%}
+.wf-ph{border:.9cqw solid var(--wf-strong);border-radius:2.4cqw}
+.wf-mn{border:.8cqw solid var(--wf-strong);border-radius:.8cqw}
+.wf-v{gap:.8cqw;align-content:center}
+.play{width:5cqw;aspect-ratio:1;background:var(--accent);clip-path:polygon(22% 10%,92% 50%,22% 90%)}
+.wf-o{border-radius:50%;background:var(--accent-soft);border:0;font-size:1.1cqw;color:var(--accent)}
+.wf-n{background:none;border:0;font-family:var(--display);font-weight:800;color:var(--accent);letter-spacing:-.02em;place-items:center start}
+.wf-q{background:none;border:0;place-items:start;align-content:start;text-align:left;gap:.5cqw}
+.wf-q .qm{font:800 12cqw/.7 var(--display);color:var(--accent)}
+.wf-q .tag{font-size:2cqw}
+.wf-b{background:var(--accent);border:0;color:var(--accent-ink);font-size:1.6cqw}
+.wf-dg{background:var(--accent);border:0;border-radius:0;clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)}
+.wf-dm{background:var(--wf-strong);border:0;border-radius:0;color:var(--paper);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.wf-l{border-radius:1cqw;font-size:1.3cqw}
+.wf-k{background:var(--accent);border:0;border-radius:99cqw;color:var(--accent-ink);font-size:1.4cqw}
+.wf-bd{background:none;border:1px solid var(--accent);border-radius:99cqw;color:var(--accent);font-size:1.2cqw}
+.wf-r{background:var(--wf);border:0;border-radius:0}
+.wf-a{background:var(--wf-strong);border:0;border-radius:0;color:var(--paper);font-size:1.5cqw;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%)}
+.wf-tb{background:linear-gradient(var(--wf) 1px,transparent 1px) 0 0/100% 20%,linear-gradient(90deg,var(--wf) 1px,transparent 1px) 0 0/25% 100%,linear-gradient(var(--wf-mid),var(--wf-mid)) 0 0/100% 20% no-repeat,var(--wf-fill)}
+.wf-ov{background:rgba(10,12,22,.55);border:0;border-radius:0;place-items:start end;padding:1cqw}
+.wf-ov .tag{font-size:1.2cqw}
+.wf-card{background:var(--paper);border:1px solid var(--wf);box-shadow:0 .6cqw 1.8cqw rgba(10,14,30,.14);border-radius:1cqw}
+.wf-qr{background:repeating-conic-gradient(var(--wf-strong) 0 25%,var(--paper) 0 50%) 0 0/25% 25%;border:1px solid var(--wf-strong);border-radius:0}
+.wf-pie{border-radius:50%;border:0;background:conic-gradient(var(--accent) 0 45%,var(--wf-strong) 0 70%,var(--wf-mid) 0)}
+.wf-pg{background:var(--wf-mid);border:0;border-radius:99cqw;place-items:stretch start}
+.wf-pg i{background:var(--accent);border-radius:99cqw}
+.wf-g{place-items:start}
+.wf-g .tag{position:absolute;left:1cqw;top:1cqw}
+.bars{position:absolute;inset:20% 8% 8%;display:flex;align-items:flex-end;gap:6%;border-bottom:1px solid var(--wf);border-left:1px solid var(--wf);padding-left:4%}
+.bars i{flex:1;background:var(--accent);opacity:.75;border-radius:.3cqw .3cqw 0 0}
+.safe{position:absolute;inset:9% 6%;border:1px dashed var(--accent);pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.show-safe .safe{opacity:.9}
+
+/* styles */
+.style{display:grid;gap:10px;align-content:start;min-width:0}
+.mock{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:6px;overflow:hidden;container-type:inline-size;border:1px solid var(--line)}
+.mock>*{position:absolute;margin:0}
+.style h4{margin:0;font:700 1.15rem var(--display)}
+.style p{font-size:.88rem;color:var(--muted)}
+.fonts{font:500 .76rem var(--mono);color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.sw button{all:unset;cursor:pointer;height:44px;border-radius:4px;display:grid;align-items:end;padding:4px;font:600 .6rem var(--mono);border:1px solid rgba(0,0,0,.08);transition:transform .12s}
+.sw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw button:hover{transform:translateY(-2px)}
+.note{font-size:.9rem;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:32px;max-width:84ch}
+
+/* tutorial cards */
+.tcard{display:grid;gap:10px;align-content:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.pv{height:170px;background:var(--wf-fill);border-radius:7px;display:grid;place-items:center;overflow:hidden;position:relative}
+.tcard header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:4px}
+.tcard h4{margin:0;font:700 1.15rem/1.2 var(--display)}
+.lvl{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tcard .why{color:var(--muted);font-size:.88rem}
+ol.steps{margin:2px 0 0;padding-left:1.35em;display:grid;gap:6px;font-size:.9rem}
+ol.steps li::marker{font:600 .85em var(--mono);color:var(--accent)}
+.menu{font:500 .8em var(--mono);background:var(--accent-soft);color:var(--ink);padding:.12em .45em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* previews */
+.pv-btn{background:var(--accent);color:var(--accent-ink);font:600 1rem var(--body);padding:14px 34px;border-radius:999px;box-shadow:0 8px 16px -6px rgba(20,25,60,.45);transition:transform .15s}
+.pv:hover .pv-btn{transform:translateY(-2px)}
+.pv-btn2{border:2px solid var(--accent);color:var(--accent);font:600 1rem var(--body);padding:11px 22px;border-radius:999px;display:flex;align-items:center;gap:10px}
+.pv-3d{background:var(--accent);color:var(--accent-ink);font:800 1.1rem var(--display);padding:14px 36px;border-radius:12px;box-shadow:0 7px 0 color-mix(in srgb,var(--accent) 55%,#000);transform:translateY(-4px);transition:.1s}
+.pv:hover .pv-3d{transform:translateY(0);box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.pv-zoom{display:flex;gap:10px}
+.pv-zoom i{width:74px;aspect-ratio:16/9;background:var(--paper);border:2px solid var(--accent);border-radius:4px;display:grid;place-items:center;font:700 .9rem var(--mono);font-style:normal;color:var(--accent);box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.pv-quiz{display:grid;gap:7px;width:70%}
+.pv-quiz span{font:600 .85rem var(--body);padding:7px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
+.pv-quiz .ok{background:#16A34A;color:#fff;border-color:#16A34A}
+.pv-card{background:var(--paper);border-radius:10px;width:190px;padding:18px;display:grid;gap:8px;box-shadow:0 8px 22px -6px rgba(10,14,30,.25);border:1px solid var(--line)}
+.pv-card i{width:30px;height:30px;border-radius:50%;background:var(--accent-soft)}
+.pv-card b{font:600 .95rem var(--body)}
+.pv-card span{height:7px;border-radius:4px;background:var(--wf-mid)}
+.pv-card span+span{width:70%}
+.pv-photo{width:120px;height:120px;border-radius:50%;background:var(--photo);border:5px solid var(--paper);box-shadow:0 6px 16px -4px rgba(0,0,0,.35)}
+.pv-ov{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),var(--photo);display:grid;place-items:center;color:#fff;font:800 1.5rem var(--display)}
+.pv-ov::before{content:"sem sobreposição";position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--photo);font:600 .62rem var(--mono);color:#fff;padding:8px;display:block}
+.pv-pola{background:#fff;padding:10px 10px 30px;box-shadow:0 8px 18px -6px rgba(0,0,0,.4);transform:rotate(-5deg);position:relative}
+.pv-pola i{display:block;width:120px;height:100px;background:var(--photo)}
+.pv-pola span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:400 .85rem "Ink Free","Segoe Print",cursive;color:#333}
+.pv-rmbg{width:150px;height:130px;border-radius:6px;background:repeating-conic-gradient(#d4d7de 0 25%,#fff 0 50%) 0 0/16px 16px;position:relative}
+.pv-rmbg::before{content:"";position:absolute;left:50%;top:18px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--accent)}
+.pv-rmbg::after{content:"";position:absolute;left:50%;bottom:0;width:96px;height:56px;margin-left:-48px;border-radius:48px 48px 0 0;background:var(--accent)}
+.pv-duo{position:absolute;inset:0;background:linear-gradient(var(--accent),var(--accent)),linear-gradient(160deg,#eee,#888 50%,#222);background-blend-mode:multiply,normal}
+.pv-duo::after{content:"recolorido";position:absolute;right:10px;bottom:8px;font:600 .7rem var(--mono);color:#fff}
+.pv-phone{width:78px;height:150px;border-radius:16px;background:#111;padding:6px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45)}
+.pv-phone i{display:block;height:100%;border-radius:11px;background:var(--photo)}
+.pv-grad{position:absolute;inset:0;background:linear-gradient(45deg,#6D28D9,#DB2777);display:grid;place-items:center;color:#fff;font:700 1.1rem var(--mono)}
+.pv-glassbg{position:absolute;inset:0;background:var(--photo);display:grid;place-items:center}
+.pv-glass{padding:22px 30px;border-radius:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);color:#fff;font:700 1.2rem var(--display);box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.pv-clip{font:900 5rem/1 "Arial Black","Archivo Black",var(--display);background:var(--photo);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.pv-out{display:flex;align-items:center;gap:14px}
+.pv-out b{font:800 5.5rem/1 var(--display);color:transparent;-webkit-text-stroke:2px var(--accent)}
+.pv-out span{font:700 1.4rem var(--display)}
+.pv-hl{font:500 1.05rem/1.5 var(--body);width:78%}
+.pv-hl mark{background:#FDE047;color:#111;padding:0 .2em}
+.pv-hs{font:900 3rem/1 "Arial Black","Archivo Black",var(--display);color:var(--ink);text-shadow:5px 5px 0 var(--accent)}
+.pv-q{display:grid;width:78%}
+.pv-q b{font:700 7rem/.6 Georgia,serif;color:var(--accent);opacity:.7;height:56px}
+.pv-q span{font:italic 1.15rem Georgia,serif}
+.pv-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:80%}
+.pv-tags span{font:600 .75rem var(--mono);letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent)}
+.pv-tags span:first-child{background:var(--accent);color:var(--accent-ink)}
+.pv-chev{display:flex;width:88%}
+.pv-chev i{flex:1;height:52px;margin-left:-10px;display:grid;place-items:center;font:700 1rem var(--mono);color:#fff;font-style:normal;clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,18% 50%)}
+.pv-chev i:first-child{margin-left:0;clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.pv-tl{position:relative;width:86%;height:100px}
+.pv-tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--wf);transform:translateY(-50%)}
+.pv-tl div{position:absolute;top:0;bottom:0;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;transform:translateX(-50%);font:600 .8rem var(--mono)}
+.pv-tl div i{width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);align-self:center}
+.pv-tl div.now i{width:24px;height:24px;background:var(--accent)}
+.pv-tl div b{align-self:end;padding-bottom:6px}
+.pv-tl div span{align-self:start;padding-top:6px;color:var(--muted);font-weight:500}
+.pv-prog{width:80%;display:grid;gap:14px}
+.pv-prog div{display:grid;gap:5px;font:500 .8rem var(--body)}
+.pv-prog div p{display:flex;justify-content:space-between}
+.pv-prog s{height:10px;border-radius:999px;background:var(--wf-mid);position:relative;display:block}
+.pv-prog s::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:999px;background:var(--accent)}
+.pv-donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--accent) 0 75%,var(--wf-mid) 0);display:grid;place-items:center;position:relative}
+.pv-donut::before{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--wf-fill)}
+.pv-donut b{position:relative;font:800 1.6rem var(--display)}
+.pv-icons{display:flex;gap:16px}
+.pv-icons i{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.pv-icons i:nth-child(2){background:var(--accent-soft);color:var(--accent)}
+.pv-sa{display:grid;grid-template-columns:repeat(3,auto);align-items:center;gap:0}
+.pv-sa i{width:64px;height:40px;border-radius:8px;background:var(--accent);opacity:var(--o,1)}
+.pv-sa s{width:18px;height:3px;background:var(--wf);display:block}
+.pv-sa{grid-template-columns:auto auto auto auto auto}
+.pv-blob{position:absolute;width:190px;height:170px;left:-30px;top:-40px;background:var(--accent-soft);border-radius:42% 58% 63% 37%/41% 44% 56% 59%}
+.pv-blob+.pv-blob{left:auto;top:auto;right:-40px;bottom:-50px;width:150px;height:150px;background:var(--accent);opacity:.3;border-radius:58% 42% 37% 63%/56% 59% 41% 44%}
+.pv-blobt{position:relative;font:800 1.5rem var(--display)}
+.pv-diag{position:absolute;inset:0;display:grid;align-items:center;padding-left:24px}
+.pv-diag::before{content:"";position:absolute;inset:0;background:var(--accent);clip-path:polygon(58% 0,100% 0,100% 100%,30% 100%)}
+.pv-diag b{position:relative;font:800 1.8rem/1 var(--display)}
+.pv-dots{position:absolute;right:16px;top:16px;width:120px;height:90px;background:radial-gradient(var(--accent) 2.5px,transparent 3px) 0 0/15px 15px}
+.pv-dotst{position:relative;font:800 1.5rem var(--display);margin-right:60px}
+.pv-wave{position:absolute;left:0;right:0;bottom:0;height:70px;color:var(--accent)}
+.pv-wavet{position:relative;font:800 1.5rem var(--display);margin-bottom:50px}
+.pv-frame{position:relative;padding:26px 40px;font:800 1.6rem var(--display)}
+.pv-frame::before,.pv-frame::after{content:"";position:absolute;width:34px;height:34px;border:4px solid var(--accent)}
+.pv-frame::before{left:0;top:0;border-right:0;border-bottom:0}
+.pv-frame::after{right:0;bottom:0;border-left:0;border-top:0}
+.pv-rings{position:absolute;width:200px;height:200px;right:-50px;top:-50px;border-radius:50%;border:18px solid var(--accent);opacity:.85}
+.pv-rings::after{content:"";position:absolute;inset:26px;border-radius:50%;border:12px solid var(--accent-soft)}
+.pv-ringst{position:relative;font:800 1.5rem var(--display);margin-right:80px}
+.pv-morph{display:flex;align-items:center;gap:14px}
+.pv-morph div{width:96px;aspect-ratio:16/9;background:var(--paper);border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.pv-morph div i{position:absolute;border-radius:50%;background:var(--accent)}
+.pv-morph div:first-child i{width:18px;height:18px;left:8px;top:8px}
+.pv-morph div:last-child i{width:46px;height:46px;right:10px;top:4px}
+.pv-morph span{font:700 1.2rem var(--mono);color:var(--accent)}
+.pv-rev{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:66%}
+.pv-rev li{font:600 .95rem var(--body);padding:8px 12px;border-radius:8px;background:var(--paper);border-left:4px solid var(--accent)}
+.pv-curve{width:86%;height:130px}
+
+/* dialog */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:0;width:min(1060px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(8,10,20,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:28px}
+.dlg-left,.dlg-right{display:grid;gap:14px;align-content:start}
+.dlg h2{font-size:1.7rem;font-weight:800}
+.dlg h5{margin:0;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.dlg p{color:var(--muted);font-size:.95rem}
+.tip{background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:12px 14px;font-size:.93rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--wf-fill)}
+td.num{text-align:right;font-family:var(--mono)}
+tr:last-child td{border-bottom:0}
+.dlg ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:.9rem}
+.dlg-nav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.btn{font:500 .88rem var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.x{position:absolute;right:12px;top:10px;font-size:1.6rem;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:6px;z-index:2}
+.x:hover{color:var(--ink)}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:500 .88rem var(--mono);padding:10px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-block:36px}
+  .dlg{grid-template-columns:1fr;padding:22px 18px}
+  .top .wrap{gap:12px}
+  .toggle{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html,.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i></i>Arsenal de Slides</a>
+    <nav aria-label="Seções">
+      <a href="#regras">Regras de ouro</a>
+      <a href="#estruturas">Estruturas</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#elementos">Elementos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero" id="inicio">
+    <div>
+      <span class="eyebrow">Referência · PowerPoint 16:9</span>
+      <h1>Pegue a estrutura. <em>Coloque o seu conteúdo.</em></h1>
+      <p class="lead">Modelos de posição, estilos prontos e elementos de design que você monta só com as formas do próprio PowerPoint. Clique em qualquer estrutura para ver as medidas exatas em centímetros.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <figure class="hero-fig">
+      <div id="heroSlide"></div>
+      <figcaption>Área tracejada = zona segura. Nada importante fica fora dela.</figcaption>
+    </figure>
+  </div>
+
+  <section id="regras">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Antes de começar</span>
+        <h2>Regras de ouro</h2>
+        <p>Seis regras que separam um slide amador de um profissional. Todas as estruturas deste arsenal seguem estas regras.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><span class="big">~2 cm</span><h3>Respiro</h3><p>Deixe margem de 1,5 a 2 cm em volta do slide. Espaço vazio não é desperdício: ele separa as ideias e dá destaque ao que importa.</p></div>
+        <div class="rule"><span class="big">4,5 : 1</span><h3>Contraste</h3><p>Texto escuro em fundo claro, ou o contrário. Nunca cinza claro sobre branco. Sobre foto, use uma sobreposição escura.</p></div>
+        <div class="rule"><span class="big">Alt + F9</span><h3>Alinhamento</h3><p>Tudo alinhado a alguma coisa. Ligue as guias em <span class="menu">Exibir › Guias</span> e siga as linhas vermelhas que aparecem ao arrastar.</p></div>
+        <div class="rule"><span class="big">40 · 28 · 20</span><h3>Hierarquia</h3><p>Três tamanhos bastam: título 36–44 pt, subtítulo 24–28 pt, texto 18–24 pt. Nunca use texto menor que 18 pt.</p></div>
+        <div class="rule"><span class="big">1 ideia</span><h3>Foco</h3><p>Uma ideia por slide, no máximo 6 linhas. Sobrou texto? Vai para o próximo slide ou para as anotações do apresentador.</p></div>
+        <div class="rule"><span class="big">2 fontes</span><h3>Consistência</h3><p>Título sempre no mesmo lugar, no máximo 2 fontes e 3 a 4 cores. Fixe tudo em <span class="menu">Exibir › Slide Mestre</span>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estruturas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Posição dos elementos</span>
+        <h2>Estruturas de slide</h2>
+        <p>Cada retângulo representa uma área: <b>TÍTULO</b>, <b>TEXTO</b>, <b>IMG</b> (imagem), <b>ÍCONE</b>, <b>GRÁFICO</b>. Use as setas ou arraste para o lado para ver mais modelos. Clique num modelo para ver as medidas e como montar.</p>
+      </div>
+      <div class="toolbar" id="jump">
+        <label class="toggle"><input type="checkbox" id="safeToggle"> Mostrar margens</label>
+      </div>
+      <div id="layouts"></div>
+    </div>
+  </section>
+
+  <section id="estilos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Identidade visual</span>
+        <h2>Estilos de apresentação</h2>
+        <p>Combine qualquer estrutura com um destes estilos. As fontes indicadas já vêm no Windows ou no Office.</p>
+      </div>
+      <p class="note">Clique numa cor para copiar o código. No PowerPoint: selecione a forma › <span class="menu">Preenchimento da Forma › Mais Cores de Preenchimento › Personalizado</span> e cole no campo <b>Hex</b>. Para salvar a paleta: <span class="menu">Design › Variantes › Cores › Personalizar Cores</span>.</p>
+      <div id="styles"></div>
+    </div>
+  </section>
+
+  <section id="elementos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Mão na massa</span>
+        <h2>Elementos de design</h2>
+        <p>Tudo feito com as ferramentas do próprio PowerPoint, sem baixar nada. Os nomes dos menus seguem o PowerPoint do Microsoft 365 em português.</p>
+      </div>
+      <div class="toolbar" id="jumpT"></div>
+      <div id="tuts"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Arsenal de Slides · material de referência para as aulas de informática. Slide padrão: Widescreen 16:9, 33,867 × 19,05 cm.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <button class="x" id="dlgClose" aria-label="Fechar">×</button>
+  <div id="dlgBody"></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+// Elementos: [tipo, x%, y%, largura%, altura%, rótulo?]. Porcentagens do slide 16:9.
+const DEF={t:'TÍTULO',s:'SUBTÍTULO',x:'TEXTO',i:'IMG',c:'FOTO',o:'ÍCONE',g:'GRÁFICO',n:'00',q:'CITAÇÃO',b:'',l:'LOGO',k:'BOTÃO',r:'',a:'ETAPA',tb:'TABELA',ov:'SOBREPOSIÇÃO 50%',card:'CARD',qr:'QR',dg:'',ph:'TELA',mn:'TELA',v:'VÍDEO',pie:'',pg:'70%',bd:'TAG',dm:'?'};
+const NAME={t:'Título',s:'Subtítulo',x:'Texto',i:'Imagem',c:'Foto (círculo)',o:'Ícone',g:'Gráfico',n:'Número',q:'Citação',b:'Bloco de cor',l:'Logo',k:'Botão',r:'Linha',a:'Seta de etapa',tb:'Tabela',ov:'Sobreposição escura',card:'Card',qr:'QR code',dg:'Faixa diagonal',ph:'Celular (moldura)',mn:'Monitor (moldura)',v:'Vídeo',pie:'Gráfico de pizza',pg:'Barra de progresso',bd:'Etiqueta',dm:'Losango (decisão)'};
+const CATS={capa:'Capas',secao:'Seção e agenda',conteudo:'Conteúdo',imagem:'Imagem e mockups',comparacao:'Comparação',dados:'Dados',processo:'Processo',pessoas:'Pessoas',encerramento:'Encerramento'};
+
+const C3=[6,36.67,67.33], W3=26.67, C4=[6,28.75,51.5,74.25], W4=19.75, CX4=[17,39,61,83];
+const L=[
+ // ---------- CAPAS ----------
+ {n:'Capa centralizada',c:'capa',u:'Abertura de seminários, trabalhos e apresentações formais.',d:'Deixe pelo menos um terço do slide vazio em volta do título. O vazio é o que dá peso a ele.',
+  e:[['t',15,32,70,17],['s',25,53,50,7],['r',44,65,12,.7],['l',44,79,12,8]]},
+ {n:'Capa com imagem lateral',c:'capa',u:'Projetos com uma foto forte: produto, lugar, pessoa.',d:'Encoste a imagem na borda do slide (sangria). Imagem "flutuando" no meio do slide parece amadora.',
+  e:[['i',52,0,48,100],['t',6,30,40,18],['s',6,52,34,7],['l',6,80,10,8]]},
+ {n:'Capa com foto de fundo',c:'capa',u:'Quando a imagem conta a história sozinha: viagens, eventos, causas.',d:'Uma faixa preta com 40 a 60% de transparência garante contraste do texto sobre qualquer foto.',
+  e:[['i',0,0,100,100],['ov',0,56,100,44],['t',6,63,58,15],['s',6,81,40,6]]},
+ {n:'Capa de trabalho escolar',c:'capa',u:'O modelo completo para trabalhos de escola e curso: escola, turma, integrantes e data.',d:'Agrupe as informações secundárias (turma, data, nomes) com o mesmo tamanho de fonte. Só o título se destaca.',
+  e:[['b',0,0,100,14],['s',6,24,30,5,'ESCOLA · TURMA'],['t',6,33,56,18],['x',6,57,40,14,'INTEGRANTES'],['s',6,77,22,5,'DATA'],['i',66,24,28,58]]},
+ {n:'Capa com bloco de cor',c:'capa',u:'Visual forte e organizado, bom para qualquer tema.',d:'O bloco de cor ocupa quase metade do slide. Use a cor principal da sua paleta e texto branco.',
+  e:[['b',0,0,45,100],['t',6,34,33,18],['s',6,56,30,7],['i',50,9,44,82]]},
+ {n:'Capa tipográfica',c:'capa',u:'Quando não há uma boa imagem: o próprio título vira a arte.',d:'Título enorme, ocupando a largura toda. Uma linha fina separa as informações de rodapé.',
+  e:[['s',6,12,30,5,'DISCIPLINA'],['t',6,28,88,32],['r',6,70,88,.4],['x',6,75,40,8,'NOMES DO GRUPO'],['l',82,75,12,8]]},
+ {n:'Capa com diagonal',c:'capa',u:'Capa com sensação de movimento, boa para esportes, tecnologia e eventos.',d:'A faixa diagonal deve sair pelas bordas do slide. Encaixe uma foto dentro dela ou deixe só a cor.',
+  e:[['dg',45,0,55,100],['t',6,32,44,17],['s',6,53,34,7],['l',6,80,10,8]]},
+ {n:'Capa com imagem em círculo',c:'capa',u:'Apresentar uma pessoa, um objeto ou um ícone central do tema.',d:'O círculo grande cria um ponto focal forte. Alinhe o centro do título com o centro do círculo.',
+  e:[['c',58,14,36],['t',6,33,46,17],['s',6,54,36,7]]},
+ {n:'Capa com faixa de fotos',c:'capa',u:'Projetos com várias imagens: viagem, portfólio, evento.',d:'Três fotos com o mesmo tamanho lado a lado. Um espaço fino entre elas deixa o visual limpo.',
+  e:[['i',0,0,33,50],['i',33.5,0,33,50],['i',67,0,33,50],['t',6,60,60,15],['s',6,79,40,6]]},
+ {n:'Capa com foto e texto central',c:'capa',u:'Abertura de impacto, com o texto bem no meio.',d:'Escureça a foto inteira com sobreposição e use texto branco centralizado.',
+  e:[['i',0,0,100,100],['ov',0,0,100,100],['t',15,36,70,16],['s',28,56,44,6]]},
+ {n:'Capa com cartão central',c:'capa',u:'Elegante: a foto fica em volta e o título num cartão.',d:'O cartão branco precisa de margem interna generosa. Ele funciona como uma moldura para o título.',
+  e:[['i',0,0,100,100],['card',22,26,56,48,''],['t',28,35,44,14],['s',32,55,36,6]]},
+
+ // ---------- SEÇÃO E AGENDA ----------
+ {n:'Divisor de seção',c:'secao',u:'Separar partes da apresentação: introdução, desenvolvimento, conclusão.',d:'Número enorme e título curto. Use a mesma cor de destaque em todos os divisores.',
+  e:[['n',6,26,28,48,'01'],['r',37,30,.4,40],['t',41,36,50,14],['s',41,54,38,7]]},
+ {n:'Divisor centralizado',c:'secao',u:'Divisor simples e simétrico, combina com capas centralizadas.',d:'Tudo no eixo central. Uma linha curta embaixo fecha a composição.',
+  e:[['n',40,18,20,30,'02'],['t',20,52,60,14],['r',44,72,12,.7]]},
+ {n:'Divisor com foto',c:'secao',u:'Divisor que já antecipa o assunto da parte com uma imagem.',d:'Metade imagem, metade texto. Troque só a foto e o número a cada nova seção.',
+  e:[['i',0,0,50,100],['n',56,24,20,26,'03'],['t',56,52,38,14],['s',56,70,30,6]]},
+ {n:'Divisor em cor cheia',c:'secao',u:'Pausa visual forte entre blocos de conteúdo.',d:'Fundo inteiro na cor de destaque e texto branco. Quebra o ritmo e acorda o público.',
+  e:[['b',0,0,100,100],['t',6,40,60,16],['s',6,60,40,6]]},
+ {n:'Sumário / agenda',c:'secao',u:'Mostrar o roteiro logo no começo, com 3 a 5 tópicos.',d:'Números numa coluna e textos em outra, todos alinhados. O olho percorre a lista sem esforço.',
+  e:[['t',6,9,40,12],...[29,44,59,74].flatMap((y,k)=>[['n',6,y,6,10,'0'+(k+1)],['x',14,y,32,10]]),['i',54,0,46,100]]},
+ {n:'Agenda em cards',c:'secao',u:'Roteiro com 4 partes, cada uma num card.',d:'Cards iguais lado a lado. O número grande no topo ajuda a lembrar a ordem.',
+  e:[['t',6,9,88,12],...C4.flatMap((x,k)=>[['card',x,30,W4,56,''],['n',x+2,34,8,12,'0'+(k+1)],['s',x+2,52,W4-4,6],['x',x+2,62,W4-4,18]])]},
+ {n:'Agenda em duas colunas',c:'secao',u:'Roteiro longo, com 6 tópicos.',d:'Divida em duas colunas em vez de espremer 6 itens numa só.',
+  e:[['t',6,9,88,12],...[6,52].flatMap((x,j)=>[30,46,62].flatMap((y,k)=>[['n',x,y,6,10,'0'+(j*3+k+1)],['x',x+8,y,34,10]]))]},
+ {n:'Objetivo do trabalho',c:'secao',u:'Dizer em uma frase o que a apresentação quer mostrar.',d:'Uma frase grande e mais nada. Se o objetivo não cabe em 2 linhas, ele ainda não está claro.',
+  e:[['s',6,22,30,5,'OBJETIVO'],['t',6,32,70,26,'FRASE DO OBJETIVO'],['b',6,66,8,1.2]]},
+
+ // ---------- CONTEÚDO ----------
+ {n:'Título + texto',c:'conteudo',u:'Explicar um conceito com poucas linhas.',d:'No máximo 6 linhas. Passou disso, divida em dois slides ou leve o resto para as anotações.',
+  e:[['t',6,9,88,12],['x',6,28,64,46]]},
+ {n:'Texto + imagem',c:'conteudo',u:'O layout coringa: explica de um lado, mostra do outro.',d:'Alinhe o topo do título com o topo da imagem. Essa linha invisível organiza o slide inteiro.',
+  e:[['t',6,9,40,12],['x',6,28,40,55],['i',52,9,42,82]]},
+ {n:'Imagem + texto (40/60)',c:'conteudo',u:'Quando a imagem é apoio e o texto é o principal.',d:'A imagem encostada na borda puxa o olhar e entrega a leitura para o texto ao lado.',
+  e:[['i',0,0,40,100],['t',46,9,48,12],['x',46,28,48,55]]},
+ {n:'Duas colunas',c:'conteudo',u:'Dois tópicos do mesmo peso lado a lado.',d:'O espaço entre as colunas deve ser menor que a margem externa. Assim as colunas parecem um conjunto.',
+  e:[['t',6,9,88,12],['s',6,28,42,7],['x',6,38,42,48],['s',52,28,42,7],['x',52,38,42,48]]},
+ {n:'Três colunas com ícones',c:'conteudo',u:'Listar 3 benefícios, características ou ferramentas.',d:'Três itens é o número mais equilibrado. Use ícones do mesmo estilo, cor e tamanho.',
+  e:[['t',6,9,88,12],...C3.flatMap(x=>[['o',x+9.33,29,8],['s',x,48,W3,7],['x',x,58,W3,28]])]},
+ {n:'Quatro colunas',c:'conteudo',u:'Quatro itens curtos: pilares, valores, categorias.',d:'Com 4 colunas o texto precisa ser curto: 2 a 3 linhas por coluna.',
+  e:[['t',6,9,88,12],...C4.flatMap(x=>[['o',x,29,6],['s',x,44,W4,6],['x',x,53,W4,32]])]},
+ {n:'Seis tópicos com ícones',c:'conteudo',u:'Lista grande organizada em grade 3 × 2.',d:'Ícone à esquerda e texto à direita em todos os itens. A repetição é o que deixa organizado.',
+  e:[['t',6,9,88,12],...[30,62].flatMap(y=>C3.flatMap(x=>[['o',x,y,6],['s',x+8,y,18.67,5],['x',x+8,y+7,18.67,14]]))]},
+ {n:'Cards em grade 2×2',c:'conteudo',u:'Quatro itens que precisam de destaque igual.',d:'Mesmo tamanho, mesma margem interna e o ícone na mesma posição em todos os cards.',
+  e:[['t',6,9,88,12],['card',6,27,42,28],['card',52,27,42,28],['card',6,62,42,28],['card',52,62,42,28]]},
+ {n:'Lista com ícones',c:'conteudo',u:'Tópicos que pedem um pouco mais de explicação.',d:'Ícone, título e texto sempre na mesma ordem e com o mesmo espaço entre as linhas.',
+  e:[['t',6,9,40,12],...[30,52,74].flatMap(y=>[['o',6,y,6],['s',15,y,31,5],['x',15,y+7,31,8]]),['i',54,9,40,82]]},
+ {n:'Lista numerada grande',c:'conteudo',u:'Passos, dicas ou regras em ordem.',d:'Números grandes na cor de destaque guiam a leitura mesmo de longe.',
+  e:[['t',6,9,40,12],...[30,50,70].flatMap((y,k)=>[['n',6,y,10,16,'0'+(k+1)],['s',18,y+1,30,5],['x',18,y+8,30,7]]),['i',54,9,40,82]]},
+ {n:'Texto + caixa de destaque',c:'conteudo',u:'Explicação com uma informação que não pode passar despercebida.',d:'A caixa colorida é para UMA informação: um alerta, uma curiosidade, uma fórmula.',
+  e:[['t',6,9,88,12],['x',6,28,54,56],['b',64,28,30,56],['s',67,36,24,6,'DESTAQUE'],['x',67,46,24,30]]},
+ {n:'Definição de conceito',c:'conteudo',u:'Apresentar uma palavra nova e o que ela significa.',d:'A palavra em tamanho grande, a definição em tamanho normal. Igual a um verbete de dicionário.',
+  e:[['s',6,20,24,5,'CONCEITO'],['t',6,28,60,16,'PALAVRA'],['r',6,48,10,.7],['x',6,53,60,24,'DEFINIÇÃO'],['o',74,26,20]]},
+ {n:'Frase de impacto',c:'conteudo',u:'Uma afirmação forte, um dado chocante, uma mensagem central.',d:'Só a frase, grande, com muito espaço em volta. Menos elementos = mais impacto.',
+  e:[['t',10,30,80,30,'FRASE DE IMPACTO'],['s',10,66,30,6]]},
+ {n:'Pergunta para o público',c:'conteudo',u:'Fazer a turma pensar antes de dar a resposta.',d:'Um ponto de interrogação gigante é um elemento gráfico por si só.',
+  e:[['n',6,12,20,42,'?'],['t',6,58,70,16,'PERGUNTA'],['s',6,78,40,6]]},
+
+ // ---------- IMAGEM E MOCKUPS ----------
+ {n:'Imagem grande + legenda',c:'imagem',u:'Mostrar um print de tela, um mapa, uma obra, um resultado.',d:'Quando a imagem é o conteúdo, ela ocupa a maior área. O título fica curto.',
+  e:[['t',6,7,60,10],['i',6,21,88,60],['x',6,84,50,7,'LEGENDA']]},
+ {n:'Mosaico de imagens',c:'imagem',u:'Portfólio, fotos de uma visita, exemplos de um projeto.',d:'Espaços iguais entre todas as imagens. Uma imagem maior que as outras cria o ponto focal.',
+  e:[['t',6,9,30,12],['x',6,28,30,36],['i',40,9,30,82],['i',72,9,22,39.5],['i',72,51.5,22,39.5]]},
+ {n:'Galeria em linha',c:'imagem',u:'Comparar 4 produtos, ferramentas ou exemplos.',d:'Todas as imagens no mesmo tamanho e proporção. Use Cortar › Taxa de Proporção para padronizar.',
+  e:[['t',6,9,88,12],...C4.flatMap(x=>[['i',x,28,W4,40],['s',x,72,W4,6],['x',x,80,W4,10]])]},
+ {n:'Grade de fotos 3×2',c:'imagem',u:'Álbum de fotos, resultados de um projeto, portfólio.',d:'Sem texto: as fotos falam. Espaço fino e igual entre todas.',
+  e:[9,51].flatMap(y=>[6,36,66].map(x=>['i',x,y,28,40]))},
+ {n:'Duas imagens com texto',c:'imagem',u:'Mostrar dois exemplos com explicação curta.',d:'Cada texto fica embaixo da sua imagem, alinhado à esquerda dela.',
+  e:[['t',6,9,88,12],['i',6,27,42,44],['i',52,27,42,44],['x',6,75,42,14],['x',52,75,42,14]]},
+ {n:'Imagem panorâmica',c:'imagem',u:'Paisagens, fotos de grupo, prints largos.',d:'A imagem ocupa toda a largura na parte de cima. O texto fica em uma faixa embaixo.',
+  e:[['i',0,0,100,55],['t',6,62,50,12],['x',6,78,60,12]]},
+ {n:'Foto com card sobreposto',c:'imagem',u:'Destacar uma mensagem sem esconder a foto.',d:'Card opaco por cima da foto: o texto fica legível e a imagem continua aparecendo.',
+  e:[['i',0,0,100,100],['card',50,16,40,68,''],['t',54,26,32,10],['x',54,42,32,24],['k',54,70,14,8]]},
+ {n:'Imagem anotada',c:'imagem',u:'Explicar as partes de algo: placa-mãe, mapa, interface, máquina.',d:'Marcadores numerados na imagem e a explicação de cada número ao lado.',
+  e:[['i',6,9,56,82],['o',22,26,4,'1'],['o',44,48,4,'2'],['o',28,70,4,'3'],...[22,42,62].flatMap((y,k)=>[['n',66,y,5,10,String(k+1)],['x',72,y,22,12]])]},
+ {n:'Mockup de celular',c:'imagem',u:'Mostrar um app, um site no celular ou uma rede social.',d:'O print fica dentro da moldura do celular. Parece um produto real, não só uma imagem.',
+  e:[['t',6,9,44,12],['x',6,28,44,40],['k',6,74,18,8],['ph',62,6,20,88]]},
+ {n:'Mockup de computador',c:'imagem',u:'Apresentar sites, sistemas, programas e jogos.',d:'A tela do monitor recebe o print. Use Cortar › Preencher para a imagem encaixar certinho.',
+  e:[['t',6,18,30,12],['x',6,36,30,36],['mn',40,12,54,60],['r',64,72,6,7],['r',57,79,20,1.4]]},
+ {n:'Slide de vídeo',c:'imagem',u:'Exibir um vídeo com uma explicação ao lado.',d:'Inserir › Vídeo › Este Dispositivo. Ajuste a reprodução para iniciar automaticamente ou ao clicar.',
+  e:[['t',6,9,88,12],['v',6,27,60,64],['s',70,27,24,6,'SOBRE O VÍDEO'],['x',70,37,24,30]]},
+
+ // ---------- COMPARAÇÃO ----------
+ {n:'Antes × Depois',c:'comparacao',u:'Mostrar transformação, melhoria ou resultado.',d:'As duas imagens com exatamente o mesmo tamanho. Tamanhos diferentes parecem favorecer um lado.',
+  e:[['t',6,9,88,12],['i',6,28,42,52],['i',52,28,42,52],['s',6,83,42,6,'ANTES'],['s',52,83,42,6,'DEPOIS']]},
+ {n:'Prós × Contras',c:'comparacao',u:'Comparar duas opções, tecnologias ou ideias.',d:'Cabeçalhos coloridos identificam cada lado antes mesmo de alguém ler o texto.',
+  e:[['t',6,9,88,12],['b',6,27,42,9,'PRÓS'],['x',6,40,42,48],['b',52,27,42,9,'CONTRAS'],['x',52,40,42,48]]},
+ {n:'Versus (VS)',c:'comparacao',u:'Duelo entre duas coisas: Android × iOS, Windows × Linux.',d:'O selo "VS" no meio é o centro do slide. Os dois lados idênticos em tamanho.',
+  e:[['i',6,9,38,60],['i',56,9,38,60],['o',45.5,31,9,'VS'],['s',6,74,38,6],['x',6,83,38,8],['s',56,74,38,6],['x',56,83,38,8]]},
+ {n:'Mito × Verdade',c:'comparacao',u:'Desmentir ideias erradas de um jeito visual.',d:'Um lado com fundo colorido, o outro com card claro. A diferença visual já mostra quem é quem.',
+  e:[['t',6,9,88,12],['b',6,28,42,62],['s',10,34,34,6,'MITO'],['x',10,44,34,38],['card',52,28,42,62,''],['s',56,34,34,6,'VERDADE'],['x',56,44,34,38]]},
+ {n:'Comparação de 3 opções',c:'comparacao',u:'Planos, produtos, propostas ou soluções lado a lado.',d:'Destaque a opção recomendada com um botão ou cor diferente. As outras ficam neutras.',
+  e:C3.flatMap(x=>[['card',x,12,W3,78,''],['s',x+2,17,W3-4,6],['n',x+2,27,W3-4,14,'00'],['x',x+2,46,W3-4,26],['k',x+4,77,W3-8,7]])},
+ {n:'Matriz 2×2',c:'comparacao',u:'Classificar ideias em quadrantes: urgente × importante, custo × benefício.',d:'Nomeie os dois eixos. Sem os nomes, ninguém entende o que cada quadrante significa.',
+  e:[['t',6,6,88,10],['card',20,20,29,34,''],['card',51,20,29,34,''],['card',20,57,29,34,''],['card',51,57,29,34,''],['s',6,52,12,6,'EIXO Y'],['s',82,52,12,6,'EIXO X']]},
+ {n:'Análise SWOT (FOFA)',c:'comparacao',u:'Forças, Fraquezas, Oportunidades e Ameaças de um projeto.',d:'Pinte os pontos positivos com a cor de destaque e os negativos com uma cor neutra.',
+  e:[['t',6,9,88,12],['b',6,27,42,30,'FORÇAS'],['card',52,27,42,30,'FRAQUEZAS'],['b',6,61,42,30,'OPORTUNIDADES'],['card',52,61,42,30,'AMEAÇAS']]},
+
+ // ---------- DADOS ----------
+ {n:'Número em destaque',c:'dados',u:'Um dado impactante: porcentagem, total, crescimento.',d:'Um número grande fala mais que uma tabela inteira. Sempre coloque a fonte do dado embaixo.',
+  e:[['n',6,20,46,50,'87%'],['t',56,28,38,12],['x',56,45,38,24],['s',6,80,30,6,'FONTE']]},
+ {n:'Gráfico + conclusão',c:'dados',u:'Apresentar dados e dizer o que eles significam.',d:'Escreva a conclusão ao lado do gráfico. Gráfico sem conclusão obriga o público a adivinhar.',
+  e:[['t',6,9,88,12],['g',6,27,54,64],['s',64,27,30,7,'CONCLUSÃO'],['x',64,38,30,36]]},
+ {n:'Gráfico em destaque',c:'dados',u:'Quando o gráfico tem muitos detalhes e precisa de espaço.',d:'Tire do gráfico tudo que não ajuda: linhas de grade fortes, legenda desnecessária, efeito 3D.',
+  e:[['t',6,9,60,10],['g',6,23,88,58],['x',6,84,60,6,'FONTE']]},
+ {n:'Pizza + legenda',c:'dados',u:'Mostrar partes de um todo: pesquisa, orçamento, divisão de tempo.',d:'No máximo 4 fatias. Mais que isso, use gráfico de barras.',
+  e:[['t',6,9,88,12],['pie',10,28,30],...[34,50,66].flatMap(y=>[['o',50,y,2.5,''],['s',55,y,30,5],['x',55,y+6.5,30,5]])]},
+ {n:'Três indicadores',c:'dados',u:'Resumo de resultados: metas, estatísticas, notas.',d:'Números do mesmo tamanho e alinhados pela base, com um rótulo curto embaixo de cada um.',
+  e:[['t',6,9,88,12],...C3.flatMap(x=>[['n',x,32,W3,26,'00'],['s',x,62,W3,6],['x',x,71,W3,15]])]},
+ {n:'Infográfico com ícones',c:'dados',u:'Dados de pesquisa com ícones: pessoas, celulares, horas.',d:'Ícone + número + frase curta. É o formato de infográfico mais fácil de montar.',
+  e:[['t',6,9,88,12],...C3.flatMap(x=>[['o',x+8.33,27,10],['n',x,50,W3,16,'00%'],['x',x,70,W3,14]])]},
+ {n:'Barras de progresso',c:'dados',u:'Habilidades, andamento de tarefas, resultados de votação.',d:'Todas as barras com o mesmo comprimento total. Só a parte colorida muda.',
+  e:[['t',6,9,40,12],...[[30,'90%'],[44,'70%'],[58,'55%'],[72,'35%']].flatMap(([y,p])=>[['s',6,y,20,5],['pg',6,y+6.5,40,3.5,p]]),['i',54,9,40,82]]},
+ {n:'Tabela',c:'dados',u:'Comparar vários itens em várias características.',d:'No máximo 5 linhas e 4 colunas. Cabeçalho com fundo diferente e sem bordas grossas.',
+  e:[['t',6,9,88,12],['tb',6,27,88,54],['s',6,84,30,6,'FONTE']]},
+ {n:'Painel de indicadores',c:'dados',u:'Resumo completo de resultados num slide só, estilo dashboard.',d:'Indicadores pequenos em cima e gráficos embaixo. O olho vai do resumo para o detalhe.',
+  e:[['t',6,9,88,10],...C4.flatMap(x=>[['card',x,23,W4,20,''],['n',x+1.5,25,12,16,'00']]),['g',6,48,56,43],['pie',66,48,24]]},
+
+ // ---------- PROCESSO ----------
+ {n:'Linha do tempo',c:'processo',u:'História, cronograma, evolução de uma tecnologia.',d:'Pontos com distâncias iguais, mesmo que as datas não sejam igualmente espaçadas.',
+  e:[['t',6,9,88,12],['r',6,52,88,.7],...CX4.flatMap(c=>[['s',c-10,32,20,6,'ANO'],['o',c-2.5,47.9,5,''],['x',c-10,64,20,20]])]},
+ {n:'Linha do tempo vertical',c:'processo',u:'Etapas com mais texto, ou quando sobra pouco espaço na largura.',d:'A linha vertical liga os pontos. Texto sempre do mesmo lado da linha.',
+  e:[['t',6,9,40,12],['r',7.3,30,.4,52],...[30,52,74].flatMap(y=>[['o',6,y,3,''],['s',12,y,32,5],['x',12,y+7,32,8]]),['i',54,9,40,82]]},
+ {n:'Etapas do processo',c:'processo',u:'Passo a passo, metodologia, fluxo de trabalho.',d:'Setas encaixadas mostram que uma etapa leva à outra. Tons da mesma cor indicam progresso.',
+  e:[['t',6,9,88,12],...[0,1,2,3].flatMap(k=>{const x=6+k*21.7;return [['a',x,32,22.9,18,'ETAPA '+(k+1)],['x',x+2,58,18.9,26]]})]},
+ {n:'Escada de evolução',c:'processo',u:'Crescimento, níveis, evolução de um projeto.',d:'Cada degrau mais alto que o anterior. A forma já conta a história de crescimento.',
+  e:[['t',6,9,40,12],['b',6,70,20,20,'1'],['b',28,56,20,34,'2'],['b',50,42,20,48,'3'],['b',72,28,22,62,'4'],['x',6,57,20,10],['x',28,43,20,10],['x',50,29,20,10],['x',72,15,22,10]]},
+ {n:'Ciclo de etapas',c:'processo',u:'Processos que se repetem: ciclo da água, PDCA, desenvolvimento de software.',d:'Etapas em volta de um centro com o nome do ciclo. Use setas curvas entre elas.',
+  e:[['t',6,9,30,12],['x',6,28,28,50],['o',59.5,12,9,'1'],['o',77.5,44,9,'2'],['o',59.5,76,9,'3'],['o',41.5,44,9,'4'],['s',56,49,16,6,'CICLO']]},
+ {n:'Funil',c:'processo',u:'Filtrar ou afunilar: vendas, seleção, etapas de pesquisa.',d:'Blocos cada vez mais estreitos e centralizados. A explicação de cada nível fica à direita.',
+  e:[['t',6,9,88,12],['b',6,26,50,12,'ETAPA 1'],['b',10,41,42,12,'ETAPA 2'],['b',14,56,34,12,'ETAPA 3'],['b',18,71,26,12,'ETAPA 4'],...[26,41,56,71].map(y=>['x',62,y,32,12])]},
+ {n:'Fluxograma',c:'processo',u:'Algoritmos, lógica de programação, tomada de decisão.',d:'Retângulo = ação, losango = decisão. Conecte com Inserir › Formas › Conector para as setas acompanharem as formas.',
+  e:[['t',6,9,88,12],['card',6,40,18,16,'INÍCIO'],['r',24,47.8,6,.6],['card',30,40,18,16,'PASSO'],['r',48,47.8,6,.6],['dm',54,34,14,28,'?'],['r',68,47.8,6,.6],['card',74,40,20,16,'FIM']]},
+
+ // ---------- PESSOAS ----------
+ {n:'Citação com foto',c:'pessoas',u:'Depoimento, frase de um autor, opinião de especialista.',d:'Aspas grandes funcionam como elemento gráfico. A frase deve caber em até 3 linhas.',
+  e:[['c',9,30,22],['q',38,24,54,34],['s',38,64,28,6,'NOME'],['x',38,72,28,6,'CARGO']]},
+ {n:'Equipe',c:'pessoas',u:'Apresentar o grupo do trabalho ou os autores.',d:'Fotos cortadas no mesmo formato (círculo) e com o rosto no mesmo enquadramento.',
+  e:[['t',6,9,88,12],...CX4.flatMap(c=>[['c',c-7,30,14],['s',c-10,62,20,6,'NOME'],['x',c-10,70,20,8,'FUNÇÃO']])]},
+ {n:'Sobre mim / perfil',c:'pessoas',u:'Apresentação pessoal, currículo, perfil de personagem.',d:'Etiquetas (tags) mostram habilidades de forma rápida e visual.',
+  e:[['c',8,22,26],['s',8,74,26,6,'NOME'],['t',42,18,52,12,'SOBRE MIM'],['x',42,36,52,30],['bd',42,72,12,6],['bd',56,72,12,6],['bd',70,72,12,6]]},
+ {n:'Destaque de pessoa',c:'pessoas',u:'Biografia de um cientista, artista ou personalidade.',d:'Foto grande encostada na borda e o nome como título. Uma etiqueta indica a área.',
+  e:[['i',0,0,42,100],['s',48,20,30,5,'BIOGRAFIA'],['t',48,28,46,12,'NOME'],['x',48,46,46,24],['bd',48,76,14,6,'ÁREA']]},
+ {n:'Depoimentos em cards',c:'pessoas',u:'Três opiniões de usuários, clientes ou colegas.',d:'Cards iguais com aspas, texto curto e a foto pequena da pessoa embaixo.',
+  e:[['t',6,9,88,12],...C3.flatMap(x=>[['card',x,27,W3,64,''],['q',x+2,30,W3-4,18],['x',x+2,50,W3-4,12],['c',x+2,68,5],['s',x+9,70,W3-11,5,'NOME']])]},
+ {n:'Organograma',c:'pessoas',u:'Hierarquia de uma empresa, equipe ou projeto.',d:'Linhas retas e ângulos de 90°. Caixas do mesmo nível com o mesmo tamanho.',
+  e:[['t',6,6,88,10],['card',40,22,20,12,'LÍDER'],['r',50,34,.4,8],['r',17,42,66.4,.4],['r',17,42,.4,8],['r',50,42,.4,8],['r',83,42,.4,8],...[7,40,73].flatMap(x=>[['card',x,50,20,12,'CARGO'],['x',x,66,20,14]])]},
+
+ // ---------- ENCERRAMENTO ----------
+ {n:'Encerramento / contato',c:'encerramento',u:'Último slide: agradecimento, contatos, perguntas.',d:'Termine com um próximo passo claro: um link, um QR code ou uma pergunta para o público.',
+  e:[['t',6,28,44,18,'OBRIGADO!'],['x',6,52,40,18,'CONTATO'],['k',6,76,18,8],['b',58,0,42,100],['qr',67,30,24]]},
+ {n:'Obrigado com foto',c:'encerramento',u:'Final emocionante, fechando com a imagem principal do trabalho.',d:'Repita a foto da capa no final. Fecha a história com começo e fim.',
+  e:[['i',0,0,100,100],['ov',0,0,100,100],['t',20,36,60,16,'OBRIGADO!'],['x',30,58,40,8,'CONTATO']]},
+ {n:'Perguntas?',c:'encerramento',u:'Abrir espaço para dúvidas da turma.',d:'Deixe esse slide simples. Ele fica na tela enquanto você conversa com o público.',
+  e:[['n',6,16,30,44,'?'],['t',40,34,54,16,'PERGUNTAS?'],['s',40,54,30,6]]},
+ {n:'Conclusão em 3 pontos',c:'encerramento',u:'Resumir o que o público precisa lembrar.',d:'Três pontos e só. Se você quer que lembrem de tudo, ninguém lembra de nada.',
+  e:[['t',6,9,88,12],...C3.flatMap(x=>[['o',x,30,6,'✓'],['s',x,46,W3,6],['x',x,56,W3,26]])]},
+ {n:'Próximos passos',c:'encerramento',u:'Dizer o que acontece depois: tarefas, prazos, convite.',d:'Termine com um botão de ação. O público sai sabendo o que fazer.',
+  e:[['t',6,9,52,12,'PRÓXIMOS PASSOS'],...[30,44,58].flatMap((y,k)=>[['n',6,y,6,10,'0'+(k+1)],['x',14,y,44,10]]),['k',6,78,20,8],['i',64,9,30,82]]},
+ {n:'Contatos e redes',c:'encerramento',u:'Divulgar e-mail, redes sociais e site do projeto.',d:'Cada contato com seu ícone, todos alinhados. O QR code leva direto ao link principal.',
+  e:[['t',6,9,50,14,'VAMOS CONVERSAR?'],...[34,48,62,76].flatMap(y=>[['o',6,y,4,''],['s',12,y+1.5,30,5,'@USUARIO']]),['b',58,0,42,100],['qr',67,26,24],['bd',67,76,24,6,'ESCANEIE']]},
+ {n:'Referências',c:'encerramento',u:'Listar as fontes usadas no trabalho (obrigatório em trabalho escolar).',d:'Fonte menor (14 a 16 pt) é aceitável só aqui. Siga o padrão ABNT pedido pelo professor.',
+  e:[['t',6,9,88,12],['x',6,28,88,56,'REFERÊNCIAS (ABNT)']]},
+];
+// formas redondas: altura calculada pela largura (slide 16:9)
+L.forEach(l=>l.e.forEach(e=>{ if(['c','o','qr','pie'].includes(e[0])) e[4]=+(e[3]*16/9).toFixed(2); }));
+
+function el([t,x,y,w,h,lab]){
+  const txt=lab??DEF[t]; let st=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`, inner='';
+  const tag=txt?`<span class="tag">${txt}</span>`:'';
+  if(t==='n'){ st+=`;font-size:${Math.min(h*.5625*.8,w*.45).toFixed(2)}cqw`; inner=txt; }
+  else if(t==='o'){ if(lab) st+=`;font-size:${(w*.3).toFixed(2)}cqw`; inner=txt; }
+  else if(t==='q') inner=`<span class="qm">“</span>${tag}`;
+  else if(t==='g') inner=`<div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:88%"></i><i style="height:72%"></i></div>${tag}`;
+  else if(t==='v') inner=`<span class="play"></span>${tag}`;
+  else if(t==='pg') inner=`<i style="width:${txt}"></i>`;
+  else if(['x','i','c','tb','ov','card','qr','l','ph','mn'].includes(t)) inner=tag;
+  else inner=txt?`<span>${txt}</span>`:'';
+  return `<div class="wf wf-${t}" style="${st}">${inner}</div>`;
+}
+const slide=(l,extra='')=>`<div class="slide">${l.e.map(el).join('')}<div class="safe"></div>${extra}</div>`;
+
+// ---------- estilos ----------
+const SG={pro:'Profissionais',cri:'Criativos',tem:'Temáticos'};
+const S=[
+ {g:'pro',n:'Minimalista',u:'TCC, trabalhos acadêmicos e apresentações sérias.',f:'Títulos: Segoe UI Light · Texto: Segoe UI',p:['#FFFFFF','#111111','#6B7280','#E5E7EB','#E11D48'],bg:'#FFFFFF',m:`
+  <div style="left:8cqw;top:15cqw;font:300 7.5cqw/1.02 'Segoe UI Light','Segoe UI',system-ui,sans-serif;color:#111;letter-spacing:-.02em">Menos é<br>mais.</div>
+  <div style="left:8cqw;top:37cqw;width:7cqw;height:.7cqw;background:#E11D48"></div>
+  <div style="left:8cqw;top:41cqw;font:400 2.1cqw 'Segoe UI',system-ui,sans-serif;color:#6B7280">Uma ideia por slide, muito espaço livre</div>
+  <div style="right:8cqw;bottom:6cqw;font:600 1.6cqw 'Segoe UI',sans-serif;color:#9CA3AF">03</div>`},
+ {g:'pro',n:'Corporativo',u:'Relatórios, apresentações de empresa, projetos de gestão.',f:'Títulos: Calibri Bold · Texto: Calibri',p:['#0B2545','#134074','#8DA9C4','#EEF4ED','#F2A541'],bg:'#FFFFFF',m:`
+  <div style="left:0;top:0;width:34cqw;height:100%;background:#0B2545"></div>
+  <div style="left:4cqw;top:5cqw;font:700 1.7cqw Calibri,Carlito,sans-serif;color:#8DA9C4;letter-spacing:.15em">EMPRESA</div>
+  <div style="left:4cqw;bottom:5cqw;width:5cqw;height:.6cqw;background:#F2A541"></div>
+  <div style="left:40cqw;top:7cqw;width:52cqw;font:700 4.6cqw/1.05 Calibri,Carlito,sans-serif;color:#0B2545">Resultados do trimestre</div>
+  <div style="left:40cqw;top:20cqw;font:400 2cqw Calibri,Carlito,sans-serif;color:#134074">Crescimento de 24% em vendas</div>
+  <div style="left:40cqw;bottom:6cqw;width:52cqw;height:19cqw;display:flex;align-items:flex-end;gap:2.5cqw"><i style="flex:1;height:45%;background:#8DA9C4"></i><i style="flex:1;height:62%;background:#8DA9C4"></i><i style="flex:1;height:72%;background:#134074"></i><i style="flex:1;height:100%;background:#0B2545"></i></div>`},
+ {g:'pro',n:'Editorial',u:'Histórias, artes, literatura, apresentações com muitas fotos.',f:'Títulos: Georgia · Texto: Segoe UI',p:['#FFFFFF','#141414','#525252','#D4D4D4','#B91C1C'],bg:'#FFFFFF',m:`
+  <div style="right:0;top:0;width:42cqw;height:100%;background:linear-gradient(160deg,#7d8a96,#2a3540)"></div>
+  <div style="left:7cqw;top:7cqw;font:700 1.5cqw 'Segoe UI',sans-serif;letter-spacing:.2em;color:#B91C1C">EDIÇÃO 04</div>
+  <div style="left:7cqw;top:12cqw;width:46cqw;font:400 6cqw/1.02 Georgia,'Times New Roman',serif;color:#141414">A arte de contar histórias</div>
+  <div style="left:7cqw;top:42cqw;width:44cqw;height:1px;background:#141414"></div>
+  <div style="left:7cqw;top:44cqw;width:44cqw;font:italic 1.8cqw Georgia,serif;color:#525252">Por que algumas apresentações ficam na memória</div>`},
+ {g:'pro',n:'Escandinavo',u:'Arquitetura, decoração, bem-estar, produtos.',f:'Títulos: Segoe UI Semilight · Texto: Segoe UI',p:['#F7F5F2','#D8CFC4','#8C7B6B','#3E3A36','#A3B18A'],bg:'#F7F5F2',m:`
+  <div style="right:7cqw;top:8cqw;width:34cqw;height:48cqw;border-radius:17cqw 17cqw 0 0;background:#D8CFC4"></div>
+  <div style="right:15cqw;top:26cqw;width:18cqw;height:30cqw;border-radius:9cqw 9cqw 0 0;background:#A3B18A"></div>
+  <div style="left:8cqw;top:16cqw;font:300 5cqw/1.1 'Segoe UI Semilight','Segoe UI',sans-serif;color:#3E3A36">Casa<br>simples</div>
+  <div style="left:8cqw;top:33cqw;font:400 1.8cqw 'Segoe UI',sans-serif;color:#8C7B6B">Tons neutros, formas suaves</div>`},
+ {g:'pro',n:'Luxo',u:'Moda, gastronomia, eventos formais, premiações.',f:'Títulos: Garamond · Texto: Gill Sans MT',p:['#0A0A0A','#1C1C1C','#C9A227','#E8D9A8','#F5F5F5'],bg:'#0A0A0A',m:`
+  <div style="left:5cqw;top:5cqw;right:5cqw;bottom:5cqw;border:1px solid #C9A227"></div>
+  <div style="left:0;right:0;top:15cqw;text-align:center;font:700 1.6cqw 'Gill Sans MT','Segoe UI',sans-serif;letter-spacing:.4em;color:#C9A227">COLEÇÃO</div>
+  <div style="left:0;right:0;top:20cqw;text-align:center;font:400 6.4cqw/1 Garamond,'EB Garamond',Georgia,serif;color:#F5F5F5">Edição Ouro</div>
+  <div style="left:50%;top:31cqw;width:8cqw;height:1px;background:#C9A227;transform:translateX(-50%)"></div>
+  <div style="left:0;right:0;top:34cqw;text-align:center;font:italic 1.9cqw Garamond,Georgia,serif;color:#E8D9A8">elegância em cada detalhe</div>`},
+ {g:'pro',n:'Saúde clean',u:'Saúde, biologia, campanhas de prevenção, hospitais.',f:'Títulos: Segoe UI Bold · Texto: Segoe UI',p:['#FFFFFF','#E0F2FE','#0EA5E9','#0F766E','#334155'],bg:'#FFFFFF',m:`
+  <div style="right:0;top:0;width:44cqw;height:100%;background:#E0F2FE"></div>
+  <div style="right:14cqw;top:14cqw;width:16cqw;height:16cqw;background:#0EA5E9;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)"></div>
+  <div style="left:7cqw;top:14cqw;font:700 5cqw/1.05 'Segoe UI',sans-serif;color:#0F766E">Saúde em<br>primeiro lugar</div>
+  <div style="left:7cqw;top:31cqw;font:400 1.9cqw 'Segoe UI',sans-serif;color:#334155">Campanha de prevenção 2026</div>
+  <div style="left:7cqw;top:38cqw;padding:.7cqw 2cqw;border-radius:5cqw;background:#0EA5E9;color:#fff;font:600 1.6cqw 'Segoe UI',sans-serif">Agende já</div>`},
+
+ {g:'cri',n:'Geométrico',u:'Design, matemática, criatividade, apresentações ousadas.',f:'Títulos: Arial Black · Texto: Arial',p:['#FAFAF7','#1D3557','#E63946','#F1C40F','#2A9D8F'],bg:'#FAFAF7',m:`
+  <div style="right:6cqw;top:6cqw;width:24cqw;height:24cqw;border-radius:50%;background:#E63946"></div>
+  <div style="right:24cqw;bottom:0;width:16cqw;height:16cqw;background:#1D3557"></div>
+  <div style="right:2cqw;bottom:0;width:20cqw;height:20cqw;background:#F1C40F;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+  <div style="left:7cqw;top:13cqw;font:900 6.4cqw/.95 'Arial Black','Archivo Black',sans-serif;color:#1D3557">FORMA<br>&amp; COR</div>
+  <div style="left:7cqw;top:35cqw;width:22cqw;height:2cqw;background:#2A9D8F"></div>`},
+ {g:'cri',n:'Gradiente moderno',u:'Tecnologia, startups, inovação, redes sociais.',f:'Títulos: Segoe UI Black · Texto: Segoe UI',p:['#6D28D9','#DB2777','#F97316','#FFFFFF','#1E1B4B'],bg:'linear-gradient(135deg,#6D28D9,#DB2777 60%,#F97316)',m:`
+  <div style="left:8cqw;top:10cqw;width:50cqw;height:37cqw;border-radius:2.4cqw;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)"></div>
+  <div style="left:12cqw;top:15cqw;font:900 5.4cqw/1 'Segoe UI Black','Segoe UI',sans-serif;color:#fff">Futuro<br>digital</div>
+  <div style="left:12cqw;top:29cqw;width:40cqw;font:400 1.9cqw 'Segoe UI',sans-serif;color:rgba(255,255,255,.88)">Inteligência artificial na sala de aula</div>
+  <div style="left:12cqw;top:37cqw;padding:.7cqw 2cqw;border-radius:5cqw;background:#fff;color:#6D28D9;font:700 1.6cqw 'Segoe UI',sans-serif">Saiba mais</div>`},
+ {g:'cri',n:'Retrô anos 70',u:'Música, cultura pop, história recente, festas.',f:'Títulos: Cooper Black · Texto: Franklin Gothic',p:['#F4E3C1','#E76F51','#F4A261','#2A9D8F','#264653'],bg:'#F4E3C1',m:`
+  <div style="right:-10cqw;bottom:-32cqw;width:62cqw;height:62cqw;border-radius:50%;background:radial-gradient(circle,#F4E3C1 0 20%,#E76F51 20% 32%,#F4A261 32% 44%,#E9C46A 44% 56%,#2A9D8F 56% 68%,transparent 68%)"></div>
+  <div style="left:7cqw;top:13cqw;font:400 6.4cqw/1 'Cooper Black','Cooper Std',Georgia,serif;color:#264653">Good<br>vibes</div>
+  <div style="left:7cqw;top:31cqw;font:600 1.8cqw 'Franklin Gothic Medium','Segoe UI',sans-serif;color:#E76F51;letter-spacing:.1em">FESTIVAL DE MÚSICA · 1975</div>`},
+ {g:'cri',n:'Brutalista',u:'Arte, protesto, design experimental, moda urbana.',f:'Títulos: Impact · Texto: Courier New',p:['#FFFFFF','#000000','#FFE600','#FF3B30','#E5E5E5'],bg:'#FFFFFF',m:`
+  <div style="left:4cqw;top:4cqw;right:4cqw;bottom:4cqw;border:.8cqw solid #000"></div>
+  <div style="left:8cqw;top:9cqw;padding:.5cqw 1.5cqw;background:#FFE600;border:.4cqw solid #000;font:700 1.7cqw 'Courier New',monospace;color:#000">AVISO_01</div>
+  <div style="left:8cqw;top:16cqw;font:400 9cqw/.9 Impact,'Arial Narrow',sans-serif;color:#000">SEM<br>FILTRO</div>
+  <div style="right:8cqw;bottom:9cqw;width:16cqw;height:16cqw;background:#FF3B30;border:.4cqw solid #000"></div>
+  <div style="left:8cqw;bottom:8cqw;font:700 1.7cqw 'Courier New',monospace;color:#000">// design cru e direto</div>`},
+ {g:'cri',n:'Pop quadrinhos',u:'Literatura, histórias em quadrinhos, apresentações divertidas.',f:'Títulos: Arial Black · Texto: Arial',p:['#FFDE00','#E4002B','#0057B8','#000000','#FFFFFF'],bg:'#FFDE00',bgi:'radial-gradient(rgba(228,0,43,.3) 22%,transparent 24%)',bgs:'2.4cqw 2.4cqw',m:`
+  <div style="right:6cqw;top:6cqw;width:32cqw;height:32cqw;background:#E4002B;clip-path:polygon(50% 0,61% 32%,95% 20%,72% 47%,100% 70%,64% 68%,58% 100%,43% 70%,10% 88%,30% 58%,0 35%,36% 33%)"></div>
+  <div style="right:13cqw;top:19cqw;font:900 4.2cqw 'Arial Black',sans-serif;color:#fff;transform:rotate(-8deg)">POW!</div>
+  <div style="left:7cqw;top:11cqw;padding:1.2cqw 2.4cqw;background:#fff;border:.6cqw solid #000;box-shadow:1.2cqw 1.2cqw 0 #000;font:900 5cqw/1 'Arial Black',sans-serif;color:#0057B8">SUPER<br>IDEIA</div>
+  <div style="left:7cqw;bottom:7cqw;padding:.6cqw 1.4cqw;background:#0057B8;color:#fff;font:700 1.8cqw 'Arial Black',sans-serif">CAPÍTULO 1</div>`},
+ {g:'cri',n:'Neon synthwave',u:'Música eletrônica, anos 80, festas, games retrô.',f:'Títulos: Bahnschrift SemiBold · Texto: Consolas',p:['#0D0221','#261447','#FF2A6D','#05D9E8','#D1F7FF'],bg:'#0D0221',m:`
+  <div style="left:50%;top:6cqw;width:24cqw;height:24cqw;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#FF2A6D,#F9C80E)"></div>
+  <div style="left:0;right:0;bottom:0;height:22cqw;background-color:#261447;background-image:linear-gradient(rgba(5,217,232,.7) 1px,transparent 1px),linear-gradient(90deg,rgba(5,217,232,.7) 1px,transparent 1px);background-size:6cqw 4cqw"></div>
+  <div style="left:0;right:0;top:28cqw;text-align:center;font:700 6cqw/1 Bahnschrift,'Segoe UI',sans-serif;color:#D1F7FF;letter-spacing:.06em;text-shadow:0 0 1.2cqw #FF2A6D,0 0 2.4cqw #FF2A6D">SYNTHWAVE</div>`},
+
+ {g:'tem',n:'Tech escuro',u:'Programação, redes, hardware, cibersegurança.',f:'Títulos: Bahnschrift · Detalhes: Consolas',p:['#0B1120','#111C33','#22D3EE','#A78BFA','#E2E8F0'],bg:'#0B1120',bgi:'linear-gradient(rgba(34,211,238,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.10) 1px,transparent 1px)',bgs:'5cqw 5cqw',m:`
+  <div style="right:-6cqw;top:-10cqw;width:42cqw;height:42cqw;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.55),rgba(34,211,238,0) 65%)"></div>
+  <div style="left:7cqw;top:11cqw;font:500 1.8cqw Consolas,'Cascadia Code',monospace;color:#22D3EE">&gt; iniciar_apresentacao()</div>
+  <div style="left:7cqw;top:17cqw;font:700 6.4cqw/1 Bahnschrift,'Segoe UI',sans-serif;color:#E2E8F0">Redes &amp;<br>Sistemas</div>
+  <div style="left:7cqw;top:38cqw;font:400 1.9cqw Consolas,monospace;color:#A78BFA">// módulo 02: protocolos</div>
+  <div style="left:7cqw;bottom:6cqw;width:30cqw;height:.4cqw;background:linear-gradient(90deg,#22D3EE,#A78BFA)"></div>`},
+ {g:'tem',n:'Educacional pastel',u:'Aulas, conteúdo infantil, trabalhos escolares, tutoriais.',f:'Títulos: Century Gothic Bold · Texto: Century Gothic',p:['#FFF7ED','#FDE68A','#A7F3D0','#BFDBFE','#1F2937'],bg:'#FFF7ED',m:`
+  <div style="left:-7cqw;top:-9cqw;width:28cqw;height:28cqw;border-radius:50%;background:#FDE68A"></div>
+  <div style="right:-5cqw;bottom:-8cqw;width:30cqw;height:30cqw;border-radius:50%;background:#A7F3D0"></div>
+  <div style="right:20cqw;top:6cqw;width:8cqw;height:8cqw;border-radius:50%;background:#BFDBFE"></div>
+  <div style="left:12cqw;top:18cqw;font:700 5.6cqw/1.05 'Century Gothic',Questrial,sans-serif;color:#1F2937">Vamos<br>aprender!</div>
+  <div style="left:12cqw;top:36cqw;padding:.8cqw 2.2cqw;border-radius:5cqw;background:#1F2937;color:#FFF7ED;font:700 1.7cqw 'Century Gothic',sans-serif">Aula 1</div>`},
+ {g:'tem',n:'Natural',u:'Meio ambiente, saúde, biologia, projetos sociais.',f:'Títulos: Georgia Bold · Texto: Calibri',p:['#F0F4EC','#2F5D50','#7FB069','#E6AA68','#1B2B26'],bg:'#F0F4EC',m:`
+  <div style="right:-4cqw;top:-6cqw;width:40cqw;height:40cqw;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:#7FB069"></div>
+  <div style="right:14cqw;bottom:-10cqw;width:28cqw;height:28cqw;border-radius:45% 55% 40% 60%/55% 45% 60% 40%;background:#2F5D50"></div>
+  <div style="left:8cqw;top:15cqw;font:700 5.2cqw/1.05 Georgia,serif;color:#1B2B26">Cuidar do<br>planeta</div>
+  <div style="left:8cqw;top:33cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#E6AA68"></div>
+  <div style="left:12cqw;top:33cqw;font:400 1.9cqw Calibri,Carlito,sans-serif;color:#2F5D50">Projeto de sustentabilidade</div>`},
+ {g:'tem',n:'Lousa',u:'Matemática, física, aulas expositivas, revisão.',f:'Títulos: Segoe Print · Texto: Segoe UI',p:['#1F3B2D','#F5F5DC','#F4D35E','#E07A5F','#7A5230'],bg:'#1F3B2D',m:`
+  <div style="inset:0;border:2.2cqw solid #7A5230"></div>
+  <div style="left:9cqw;top:10cqw;font:700 5cqw/1.1 'Segoe Print','Ink Free',cursive;color:#F5F5DC">Aula de hoje:</div>
+  <div style="left:9cqw;top:22cqw;font:400 3cqw/1.4 'Segoe Print','Ink Free',cursive;color:#F4D35E">a² + b² = c²</div>
+  <div style="left:9cqw;top:32cqw;width:30cqw;height:.5cqw;background:#E07A5F;border-radius:1cqw;transform:rotate(-1.5deg)"></div>
+  <div style="right:9cqw;bottom:6cqw;width:10cqw;height:2cqw;background:#F5F5DC;border-radius:.4cqw"></div>`},
+ {g:'tem',n:'Caderno',u:'Resumos, revisão para prova, diário de bordo, anotações.',f:'Títulos: Ink Free · Texto: Segoe UI',p:['#FFFFFF','#93C5FD','#EF4444','#1E3A8A','#FDE047'],bg:'#FFFFFF',bgi:'repeating-linear-gradient(transparent 0 3.6cqw,#93C5FD 3.6cqw 3.75cqw)',bgs:'auto',m:`
+  <div style="left:10cqw;top:0;bottom:0;width:.3cqw;background:#EF4444"></div>
+  <div style="left:14cqw;top:6cqw;font:700 5cqw/1.2 'Ink Free','Segoe Print',cursive;color:#1E3A8A">Meu resumo</div>
+  <div style="left:14cqw;top:18.5cqw;width:44cqw;font:400 2.4cqw/1.5 'Ink Free','Segoe Print',cursive;color:#1E3A8A"><span style="background:#FDE047;padding:0 .5cqw">Fotossíntese</span> é o processo que a planta usa para produzir energia.</div>
+  <div style="right:7cqw;top:20cqw;width:20cqw;height:20cqw;padding:2cqw;background:#FDE047;transform:rotate(4deg);box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.15);font:400 2.2cqw 'Ink Free',cursive;color:#1E3A8A">Revisar<br>sexta!</div>`},
+ {g:'tem',n:'Games 8-bit',u:'Jogos, programação de games, gamificação de aulas.',f:'Títulos e texto: Consolas',p:['#1A1C2C','#5D275D','#B13E53','#EF7D57','#FFCD75'],bg:'#1A1C2C',m:`
+  <div style="left:0;right:0;bottom:0;height:9cqw;background:#5D275D;border-top:2cqw solid #B13E53"></div>
+  <div style="left:14cqw;bottom:16cqw;width:3cqw;height:3cqw;background:#FFCD75;box-shadow:6cqw 0 #FFCD75,12cqw 0 #FFCD75"></div>
+  <div style="left:0;right:0;top:11cqw;text-align:center;font:700 5.6cqw/1 Consolas,'Courier New',monospace;color:#FFCD75;text-shadow:.5cqw .5cqw 0 #B13E53;letter-spacing:.1em">LEVEL 1</div>
+  <div style="left:0;right:0;top:23cqw;text-align:center;font:700 2cqw Consolas,monospace;color:#EF7D57">▶ PRESS START</div>`},
+
+ // ---- profissionais (novos) ----
+ {g:'pro',n:'Clássico serifado',u:'Direito, história, seminários formais, cerimônias.',f:'Títulos: Cambria Bold · Texto: Calibri',p:['#FBFAF7','#1F2A44','#8B6F47','#E7E2D8','#5B5B5B'],bg:'#FBFAF7',m:`
+  <div style="left:6cqw;right:6cqw;top:6cqw;height:.9cqw;border-top:1px solid #1F2A44;border-bottom:1px solid #1F2A44"></div>
+  <div style="left:0;right:0;top:13cqw;text-align:center;font:600 1.5cqw Calibri,Carlito,sans-serif;letter-spacing:.3em;color:#8B6F47">SEMINÁRIO DE DIREITO</div>
+  <div style="left:0;right:0;top:18cqw;text-align:center;font:700 5.4cqw/1.05 Cambria,Georgia,serif;color:#1F2A44">Constituição e<br>Cidadania</div>
+  <div style="left:50%;top:36cqw;width:7cqw;height:7cqw;transform:translateX(-50%);border-radius:50%;border:.6cqw double #8B6F47"></div>
+  <div style="left:6cqw;right:6cqw;bottom:6cqw;height:.9cqw;border-top:1px solid #1F2A44;border-bottom:1px solid #1F2A44"></div>`},
+ {g:'pro',n:'Pitch de startup',u:'Apresentar um projeto, uma ideia de negócio ou um app.',f:'Títulos: Segoe UI Bold · Texto: Segoe UI',p:['#FFFFFF','#111827','#4F46E5','#10B981','#F3F4F6'],bg:'#FFFFFF',m:`
+  <div style="left:7cqw;top:8cqw;padding:.5cqw 1.4cqw;border-radius:5cqw;background:#EEF2FF;color:#4F46E5;font:600 1.5cqw 'Segoe UI',sans-serif">TRAÇÃO</div>
+  <div style="left:7cqw;top:14cqw;font:800 8.4cqw/1 'Segoe UI',sans-serif;color:#111827;letter-spacing:-.03em">+320%</div>
+  <div style="left:7cqw;top:27cqw;width:36cqw;font:400 2cqw 'Segoe UI',sans-serif;color:#6B7280">usuários ativos nos últimos 6 meses</div>
+  <div style="right:7cqw;top:10cqw;width:38cqw;height:36cqw;border-radius:2cqw;background:#F3F4F6"></div>
+  <svg style="right:9cqw;top:16cqw;width:34cqw;height:26cqw" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 55 L20 48 L40 42 L60 28 L80 18 L100 4" fill="none" stroke="#4F46E5" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+  <div style="right:9cqw;bottom:10cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#10B981"></div>`},
+ {g:'pro',n:'Financeiro',u:'Economia, matemática financeira, relatórios de resultado.',f:'Títulos: Bahnschrift · Texto: Segoe UI',p:['#0F172A','#1E293B','#16A34A','#DC2626','#F8FAFC'],bg:'#0F172A',m:`
+  <div style="left:7cqw;top:8cqw;font:600 1.6cqw Bahnschrift,'Segoe UI',sans-serif;color:#94A3B8;letter-spacing:.15em">RELATÓRIO FINANCEIRO</div>
+  <div style="left:7cqw;top:13cqw;font:700 5cqw/1.05 Bahnschrift,'Segoe UI',sans-serif;color:#F8FAFC">Lucro em<br>alta</div>
+  <div style="left:7cqw;top:31cqw;font:700 3cqw Bahnschrift,sans-serif;color:#16A34A">▲ 18,4%</div>
+  <div style="left:7cqw;top:37cqw;font:700 2cqw Bahnschrift,sans-serif;color:#DC2626">▼ 2,1% custos</div>
+  <div style="right:6cqw;bottom:7cqw;width:40cqw;height:32cqw;border-left:1px solid #334155;border-bottom:1px solid #334155;background:repeating-linear-gradient(#1E293B 0 1px,transparent 1px 8cqw)"></div>
+  <svg style="right:6cqw;bottom:7cqw;width:40cqw;height:32cqw" viewBox="0 0 100 80" preserveAspectRatio="none"><path d="M0 70 L15 62 L30 66 L45 48 L60 52 L75 30 L100 12" fill="none" stroke="#16A34A" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`},
+ {g:'pro',n:'Acadêmico',u:'Artigos científicos, iniciação científica, banca de TCC.',f:'Títulos e texto: Cambria',p:['#FFFFFF','#1E3A5F','#4A7FB5','#DCE6F0','#5B6B7B'],bg:'#FFFFFF',m:`
+  <div style="left:0;right:0;top:0;height:7cqw;background:#1E3A5F"></div>
+  <div style="left:5cqw;top:2.3cqw;font:600 1.5cqw Cambria,Georgia,serif;color:#DCE6F0">Universidade · Departamento de Computação</div>
+  <div style="left:5cqw;top:11cqw;font:700 4cqw/1.1 Cambria,Georgia,serif;color:#1E3A5F">Redes neurais na<br>detecção de fraudes</div>
+  ${['Introdução','Método','Resultados'].map((t,k)=>`<div style="left:${5+k*31.5}cqw;top:28cqw;width:27cqw;height:18cqw;border-top:.4cqw solid #4A7FB5;padding-top:1cqw;font:700 1.6cqw Cambria,serif;color:#1E3A5F;background:linear-gradient(#DCE6F0,#DCE6F0) 0 5cqw/92% .8cqw no-repeat,linear-gradient(#DCE6F0,#DCE6F0) 0 8cqw/80% .8cqw no-repeat,linear-gradient(#DCE6F0,#DCE6F0) 0 11cqw/86% .8cqw no-repeat">${t}</div>`).join('')}
+  <div style="left:5cqw;bottom:3cqw;font:400 1.3cqw Cambria,serif;color:#5B6B7B">Autor, A. · Orientador, B. · 2026</div>`},
+ {g:'pro',n:'Monocromático',u:'Qualquer tema. A forma mais segura de ficar bonito: uma cor só.',f:'Títulos: Segoe UI Bold · Texto: Segoe UI',p:['#EFF6FF','#BFDBFE','#3B82F6','#1D4ED8','#172554'],bg:'#EFF6FF',m:`
+  ${['#BFDBFE','#3B82F6','#1D4ED8','#172554'].map((c,k)=>`<div style="right:${(3-k)*12}cqw;top:0;width:12cqw;height:100%;background:${c}"></div>`).join('')}
+  <div style="left:7cqw;top:15cqw;font:700 5cqw/1.05 'Segoe UI',sans-serif;color:#172554">Uma cor,<br>vários tons</div>
+  <div style="left:7cqw;top:32cqw;width:36cqw;font:400 1.9cqw 'Segoe UI',sans-serif;color:#1D4ED8">Clareie e escureça a mesma cor</div>`},
+ {g:'pro',n:'Consultoria',u:'Planos de ação, estratégia, projetos de empreendedorismo.',f:'Títulos: Franklin Gothic · Texto: Segoe UI',p:['#F5F5F4','#292524','#EA580C','#A8A29E','#FFFFFF'],bg:'#F5F5F4',m:`
+  <div style="left:0;top:0;width:1.6cqw;height:100%;background:#EA580C"></div>
+  <div style="left:8cqw;top:9cqw;font:600 1.6cqw 'Franklin Gothic Medium','Segoe UI',sans-serif;color:#EA580C;letter-spacing:.12em">ESTRATÉGIA</div>
+  <div style="left:8cqw;top:14cqw;width:42cqw;font:700 4.4cqw/1.08 'Franklin Gothic Medium','Segoe UI',sans-serif;color:#292524">3 passos para crescer em 2026</div>
+  <div style="right:7cqw;top:11cqw;width:34cqw;display:grid;gap:2cqw">${['Diagnóstico','Plano de ação','Resultados'].map((t,k)=>`<div style="display:flex;gap:1.4cqw;align-items:center;font:600 2cqw 'Segoe UI',sans-serif;color:#292524;background:#fff;padding:1.2cqw;border-radius:1cqw"><b style="width:4.4cqw;height:4.4cqw;border-radius:50%;background:${k===2?'#EA580C':'#292524'};color:#fff;display:grid;place-items:center;font-size:2cqw">${k+1}</b>${t}</div>`).join('')}</div>`},
+
+ // ---- criativos (novos) ----
+ {g:'cri',n:'Colagem',u:'Zines, projetos de arte, jornal da turma, moodboards.',f:'Títulos: Impact · Texto: Courier New',p:['#EDE6DA','#1C1C1C','#FF5A36','#2E6CF6','#FFD23F'],bg:'#EDE6DA',m:`
+  <div style="right:8cqw;top:7cqw;width:30cqw;height:26cqw;background:linear-gradient(160deg,#7d8a96,#2a3540);transform:rotate(4deg)"></div>
+  <div style="right:22cqw;top:4.5cqw;width:10cqw;height:3cqw;background:rgba(255,210,63,.85);transform:rotate(-8deg)"></div>
+  <div style="right:10cqw;bottom:6cqw;width:14cqw;height:14cqw;border-radius:50%;background:#FF5A36"></div>
+  <div style="left:6cqw;top:8cqw;width:44cqw;height:28cqw;background:#fff;transform:rotate(-3deg);box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.18);clip-path:polygon(0 3%,8% 0,20% 2%,35% 0,50% 3%,64% 0,80% 2%,100% 0,98% 50%,100% 100%,80% 97%,60% 100%,40% 97%,20% 100%,0 97%,2% 50%)"></div>
+  <div style="left:10cqw;top:13cqw;font:400 6cqw/1 Impact,'Arial Narrow',sans-serif;color:#1C1C1C;transform:rotate(-3deg)">ZINE DA<br>TURMA</div>
+  <div style="left:8cqw;bottom:7cqw;padding:.6cqw 1.4cqw;background:#2E6CF6;color:#fff;font:700 1.7cqw 'Courier New',monospace;transform:rotate(2deg)">edição nº 3</div>`},
+ {g:'cri',n:'Memphis',u:'Anos 80 e 90, cultura pop, eventos, apresentações animadas.',f:'Títulos: Arial Black · Texto: Century Gothic',p:['#FFF5F7','#FF6B9D','#00C2A8','#FFD166','#2B2D42'],bg:'#FFF5F7',m:`
+  <div style="left:7cqw;top:6cqw;width:18cqw;height:4cqw;background:linear-gradient(135deg,transparent 40%,#2B2D42 40% 55%,transparent 55%) 0 0/3cqw 4cqw repeat-x"></div>
+  <div style="right:8cqw;top:7cqw;width:14cqw;height:14cqw;border-radius:50%;background:#FFD166"></div>
+  <div style="right:24cqw;top:28cqw;width:12cqw;height:12cqw;background:#00C2A8;clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(15deg)"></div>
+  <div style="right:5cqw;bottom:5cqw;width:18cqw;height:13cqw;background:radial-gradient(#2B2D42 18%,transparent 20%) 0 0/2.5cqw 2.5cqw"></div>
+  <div style="left:7cqw;top:16cqw;font:900 6cqw/1 'Arial Black',sans-serif;color:#FF6B9D;text-shadow:.5cqw .5cqw 0 #2B2D42">ANOS 90</div>
+  <div style="left:7cqw;top:27cqw;font:700 2cqw 'Century Gothic',sans-serif;color:#2B2D42">cores, formas e muita energia</div>
+  <div style="left:7cqw;bottom:7cqw;width:20cqw;height:2.4cqw;border:.5cqw solid #00C2A8;border-radius:5cqw"></div>`},
+ {g:'cri',n:'Y2K holográfico',u:'Internet, música pop, moda, nostalgia dos anos 2000.',f:'Títulos: Segoe UI Black · Texto: Consolas',p:['#E0E7FF','#F0ABFC','#67E8F9','#A5B4FC','#1E1B4B'],bg:'linear-gradient(135deg,#E0E7FF,#FCE7F3 50%,#CFFAFE)',m:`
+  <div style="right:-4cqw;top:-8cqw;width:42cqw;height:42cqw;border-radius:50%;background:conic-gradient(from 90deg,#F0ABFC,#67E8F9,#A5B4FC,#F0ABFC);filter:blur(1.5cqw)"></div>
+  <div style="left:7cqw;top:12cqw;font:900 7cqw/1 'Segoe UI Black','Segoe UI',sans-serif;background:linear-gradient(180deg,#fff 10%,#A5B4FC 50%,#1E1B4B 52%,#A5B4FC 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.15cqw #1E1B4B">CYBER<br>2000</div>
+  <div style="left:7cqw;top:36cqw;padding:.6cqw 1.8cqw;border-radius:5cqw;border:.3cqw solid #1E1B4B;font:600 1.7cqw Consolas,monospace;color:#1E1B4B">www.futuro.net</div>
+  <div style="right:14cqw;bottom:8cqw;width:6cqw;height:6cqw;background:#1E1B4B;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)"></div>`},
+ {g:'cri',n:'Duotone vibrante',u:'Campanhas, cartazes, eventos. Duas cores fortes e mais nada.',f:'Títulos: Arial Black · Texto: Arial',p:['#FF4F00','#1400FF','#FFFFFF','#111111','#FFB199'],bg:'#FF4F00',m:`
+  <div style="right:0;top:0;width:46cqw;height:100%;background:#1400FF"></div>
+  <div style="right:8cqw;top:8cqw;width:30cqw;height:40cqw;background:linear-gradient(#1400FF,#1400FF),linear-gradient(160deg,#eee,#777 55%,#111);background-blend-mode:screen,normal"></div>
+  <div style="left:7cqw;top:12cqw;font:900 6.6cqw/.95 'Arial Black',sans-serif;color:#fff">DUAS<br>CORES</div>
+  <div style="left:7cqw;top:30cqw;width:36cqw;font:700 2cqw Arial,sans-serif;color:#111">contraste máximo, zero dúvida</div>
+  <div style="left:7cqw;bottom:7cqw;width:10cqw;height:1cqw;background:#111"></div>`},
+ {g:'cri',n:'Aquarela',u:'Artes, literatura, poesia, temas delicados.',f:'Títulos: Segoe Script · Texto: Segoe UI',p:['#FFFFFF','#F9A8D4','#93C5FD','#FDE68A','#374151'],bg:'#FFFFFF',m:`
+  <div style="left:-6cqw;top:-8cqw;width:40cqw;height:34cqw;border-radius:50%;background:radial-gradient(circle,rgba(249,168,212,.75),rgba(249,168,212,0) 70%)"></div>
+  <div style="right:-4cqw;bottom:-10cqw;width:46cqw;height:38cqw;border-radius:50%;background:radial-gradient(circle,rgba(147,197,253,.75),rgba(147,197,253,0) 70%)"></div>
+  <div style="right:22cqw;top:3cqw;width:22cqw;height:20cqw;border-radius:50%;background:radial-gradient(circle,rgba(253,230,138,.85),rgba(253,230,138,0) 70%)"></div>
+  <div style="left:0;right:0;top:16cqw;text-align:center;font:400 6.4cqw/1.1 'Segoe Script','Brush Script MT',cursive;color:#374151">Primavera</div>
+  <div style="left:0;right:0;top:31cqw;text-align:center;font:400 1.9cqw 'Segoe UI',sans-serif;color:#6B7280;letter-spacing:.2em">EXPOSIÇÃO DE ARTES</div>`},
+ {g:'cri',n:'Tipografia gigante',u:'Design, publicidade, aulas sobre fontes e comunicação.',f:'Títulos: Arial Black · Texto: Segoe UI',p:['#F5F5F5','#0A0A0A','#FF3D00','#BDBDBD','#FFFFFF'],bg:'#F5F5F5',m:`
+  <div style="left:-3cqw;top:-7cqw;font:900 36cqw/1 'Arial Black',sans-serif;color:#0A0A0A;letter-spacing:-.06em">Aa</div>
+  <div style="right:6cqw;top:10cqw;width:26cqw;font:700 2.6cqw/1.2 'Segoe UI',sans-serif;color:#0A0A0A">Tipografia é a voz do texto.</div>
+  <div style="right:6cqw;top:24cqw;width:26cqw;height:.8cqw;background:#FF3D00"></div>
+  <div style="right:6cqw;bottom:6cqw;font:600 1.6cqw 'Segoe UI',sans-serif;color:#757575">Aula 07 · Design</div>`},
+
+ // ---- temáticos (novos) ----
+ {g:'tem',n:'Espaço',u:'Astronomia, física, ciências, ficção científica.',f:'Títulos: Bahnschrift · Texto: Segoe UI',p:['#050816','#1B1F3B','#7C3AED','#F59E0B','#E5E7EB'],bg:'#050816',bgi:'radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px)',bgs:'9cqw 9cqw,5cqw 7cqw',m:`
+  <div style="right:10cqw;top:10cqw;width:24cqw;height:24cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#A78BFA,#7C3AED 50%,#1B1F3B 100%)"></div>
+  <div style="right:3cqw;top:19cqw;width:38cqw;height:6cqw;border-radius:50%;border:.6cqw solid #F59E0B;transform:rotate(-14deg)"></div>
+  <div style="left:7cqw;top:14cqw;font:700 5.6cqw/1.05 Bahnschrift,'Segoe UI',sans-serif;color:#E5E7EB">Sistema<br>Solar</div>
+  <div style="left:7cqw;top:31cqw;font:400 1.9cqw 'Segoe UI',sans-serif;color:#F59E0B;letter-spacing:.1em">8 PLANETAS · 1 ESTRELA</div>`},
+ {g:'tem',n:'Esportes',u:'Educação física, campeonatos, interclasse, e-sports.',f:'Títulos: Impact · Texto: Arial',p:['#0B0B0B','#FACC15','#EF4444','#FFFFFF','#262626'],bg:'#0B0B0B',m:`
+  <div style="right:-10cqw;top:0;width:50cqw;height:100%;background:repeating-linear-gradient(115deg,#FACC15 0 4cqw,transparent 4cqw 8cqw);opacity:.9"></div>
+  <div style="left:7cqw;top:12cqw;font:italic 400 8cqw/.92 Impact,'Arial Narrow',sans-serif;color:#fff;transform:skewX(-6deg)">GRANDE<br>FINAL</div>
+  <div style="left:7cqw;top:34cqw;padding:.6cqw 1.6cqw;background:#EF4444;color:#fff;font:700 1.8cqw Arial,sans-serif;transform:skewX(-10deg)">INTERCLASSE 2026</div>`},
+ {g:'tem',n:'Receitas',u:'Culinária, nutrição, feira de ciências, projetos de cozinha.',f:'Títulos: Georgia Itálico · Texto: Segoe UI',p:['#FFFBF5','#C2410C','#65A30D','#FCD34D','#3F2D20'],bg:'#FFFBF5',m:`
+  <div style="left:0;right:0;bottom:0;height:9cqw;background:repeating-conic-gradient(#C2410C 0 25%,#FFFBF5 0 50%) 0 0/4.5cqw 4.5cqw"></div>
+  <div style="right:8cqw;top:6cqw;width:30cqw;height:30cqw;border-radius:50%;background:radial-gradient(circle,#FCD34D 0 38%,#fff 39% 62%,#E7E5E4 63% 66%,transparent 67%)"></div>
+  <div style="right:20cqw;top:16cqw;width:5cqw;height:3cqw;border-radius:50%;background:#65A30D;transform:rotate(-20deg)"></div>
+  <div style="left:7cqw;top:11cqw;font:italic 700 5.4cqw/1.05 Georgia,serif;color:#3F2D20">Bolo de<br>cenoura</div>
+  <div style="left:7cqw;top:28cqw;font:600 1.8cqw 'Segoe UI',sans-serif;color:#C2410C">45 min · rende 12 fatias</div>`},
+ {g:'tem',n:'Viagem',u:'Geografia, turismo, roteiros, intercâmbio.',f:'Títulos: Segoe UI Black · Texto: Segoe UI',p:['#E0F7FA','#0284C7','#F97316','#FDE68A','#0C4A6E'],bg:'#E0F7FA',m:`
+  <div style="right:10cqw;top:6cqw;width:14cqw;height:14cqw;border-radius:50%;background:#FDE68A"></div>
+  <div style="left:0;right:0;bottom:0;height:16cqw;background:#0284C7;border-radius:50% 50% 0 0/4cqw 4cqw 0 0"></div>
+  <div style="left:-5cqw;right:-5cqw;bottom:0;height:9cqw;background:#0C4A6E;border-radius:50% 50% 0 0/3cqw 3cqw 0 0"></div>
+  <svg style="left:40cqw;top:10cqw;width:30cqw;height:18cqw" viewBox="0 0 100 60"><path d="M0 55 Q 50 0 100 20" fill="none" stroke="#F97316" stroke-width="1.6" stroke-dasharray="4 4"/></svg>
+  <div style="left:7cqw;top:11cqw;font:900 5.6cqw/1 'Segoe UI Black','Segoe UI',sans-serif;color:#0C4A6E">Bora<br>viajar!</div>
+  <div style="left:7cqw;top:26cqw;font:600 1.9cqw 'Segoe UI',sans-serif;color:#F97316">Roteiro: Nordeste em 7 dias</div>`},
+ {g:'tem',n:'Pergaminho histórico',u:'História, filosofia, mitologia, idade média.',f:'Títulos: Garamond · Texto: Georgia',p:['#EAD9B5','#B08D57','#8B5E34','#4A2E19','#2B1B10'],bg:'radial-gradient(circle,#F3E6C8 0%,#EAD9B5 60%,#C9A878 100%)',m:`
+  <div style="left:4cqw;top:4cqw;right:4cqw;bottom:4cqw;border:.6cqw double #8B5E34"></div>
+  <div style="left:6.5cqw;top:6.5cqw;right:6.5cqw;bottom:6.5cqw;border:1px solid #B08D57"></div>
+  <div style="left:0;right:0;top:12cqw;text-align:center;font:600 1.6cqw Georgia,serif;letter-spacing:.3em;color:#8B5E34">27 a.C. – 476 d.C.</div>
+  <div style="left:0;right:0;top:17cqw;text-align:center;font:700 6cqw/1.05 Garamond,'EB Garamond',Georgia,serif;color:#4A2E19">Império<br>Romano</div>
+  <div style="left:0;right:0;top:38cqw;text-align:center;font:italic 1.9cqw Georgia,serif;color:#2B1B10">ascensão e queda</div>`},
+ {g:'tem',n:'Circuito eletrônico',u:'Robótica, eletrônica, Arduino, hardware.',f:'Títulos: Bahnschrift · Texto: Consolas',p:['#0A1F14','#064E3B','#10B981','#34D399','#ECFDF5'],bg:'#0A1F14',m:`
+  <svg style="inset:0;width:100%;height:100%" viewBox="0 0 160 90"><g fill="none" stroke="#10B981" stroke-width="1" opacity=".6"><path d="M0 20 H40 L50 30 H90"/><path d="M160 15 H120 L110 25 V45 H150"/><path d="M0 70 H30 L40 60 H70"/><path d="M160 78 H125 L115 68 H95"/></g><g fill="#34D399"><circle cx="90" cy="30" r="2"/><circle cx="150" cy="45" r="2"/><circle cx="70" cy="60" r="2"/><circle cx="95" cy="68" r="2"/></g></svg>
+  <div style="right:12cqw;top:28cqw;width:18cqw;height:18cqw;border:.5cqw solid #34D399;border-radius:1cqw;background:#064E3B;display:grid;place-items:center;font:700 2.2cqw Consolas,monospace;color:#ECFDF5">CPU</div>
+  <div style="left:7cqw;top:9cqw;font:700 5.4cqw/1.05 Bahnschrift,'Segoe UI',sans-serif;color:#ECFDF5">Robótica<br>básica</div>
+  <div style="left:7cqw;top:26cqw;font:500 1.9cqw Consolas,monospace;color:#34D399">Arduino · sensores · motores</div>`},
+];
+
+// ---------- tutoriais: [Menu › Item] vira etiqueta, **x** vira negrito ----------
+const TG={btn:'Botões e interação',img:'Imagens',txt:'Texto',fx:'Formas e decoração',dat:'Dados e diagramas',ani:'Animação e transição'};
+const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ic=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const T=[
+ // botões
+ {g:'btn',n:'Botão arredondado clicável',lv:'Fácil',w:'Serve para menus, quizzes e apresentações interativas: o botão leva para outro slide.',pv:'<span class="pv-btn">Começar</span>',s:[
+  '[Inserir › Formas] e escolha **Retângulo: Cantos Arredondados**.',
+  'Desenhe arrastando o mouse. Puxe a **bolinha amarela** para mudar o arredondamento; até o fim vira uma pílula.',
+  'Botão direito › [Formatar Forma]. Em [Preenchimento e Linha] marque **Preenchimento sólido** com a cor de destaque e **Sem linha**.',
+  'Digite o texto direto na forma: 18 a 24 pt, negrito, centralizado.',
+  'Em [Efeitos › Sombra] escolha **Deslocamento: Inferior** e suba a transparência para uns 70%.',
+  'Para ficar clicável: selecione o botão › [Inserir › Link] (Ctrl+K) › **Colocar neste documento** e escolha o slide. Teste com F5.']},
+ {g:'btn',n:'Botão com ícone',lv:'Fácil',w:'Um ícone de seta indica ação. É o botão "Ver mais" de qualquer site.',pv:`<span class="pv-btn2">Ver mais ${arrow}</span>`,s:[
+  'Faça um botão pílula, mas com **Sem preenchimento** e linha de 2¼ pt na cor de destaque.',
+  '[Inserir › Ícones], pesquise "seta" e insira.',
+  'Pinte o ícone em [Formato de Gráficos › Preenchimento de Gráfico] com a mesma cor do texto.',
+  'Coloque o ícone à direita do texto, com o mesmo espaço em cima e embaixo.',
+  'Selecione botão e ícone (Shift + clique) e agrupe com **Ctrl+G**.']},
+ {g:'btn',n:'Botão 3D de jogo',lv:'Fácil',w:'Parece um botão de videogame que afunda. Ótimo para quizzes e menus de jogo.',pv:'<span class="pv-3d">JOGAR</span>',s:[
+  'Desenhe um **Retângulo: Cantos Arredondados** na cor de destaque, sem linha.',
+  'Ctrl+D para duplicar. Pinte a cópia com um tom **mais escuro** da mesma cor.',
+  'Mova a cópia escura uns 0,2 cm para baixo e mande para trás: botão direito › [Enviar para Trás].',
+  'Escreva o texto na forma clara, em negrito e caixa alta.',
+  'Selecione as duas formas e agrupe com **Ctrl+G**. Coloque o link no grupo (Ctrl+K).']},
+ {g:'btn',n:'Menu com Zoom de Resumo',lv:'Médio',w:'Cria um menu com miniaturas dos slides. Clicou, vai para a parte; terminou, volta ao menu.',pv:'<div class="pv-zoom"><i>1</i><i>2</i><i>3</i></div>',s:[
+  'Organize a apresentação em partes (cada parte começa num divisor de seção).',
+  '[Inserir › Zoom › Zoom de Resumo].',
+  'Marque o primeiro slide de cada parte e clique em **Inserir**.',
+  'O PowerPoint cria um slide novo com as miniaturas. Arrume as miniaturas como quiser.',
+  'No modo apresentação (F5), clique numa miniatura: ele vai até a parte e volta ao menu no fim.']},
+ {g:'btn',n:'Quiz com resposta certa',lv:'Médio',w:'Clicou na alternativa certa, aparece "Correto!". Transforma a aula em jogo.',pv:'<div class="pv-quiz"><span>A) 1990</span><span class="ok">B) 2007 ✓ Correto!</span><span>C) 2016</span></div>',s:[
+  'Faça a pergunta e 3 botões com as alternativas.',
+  'Dê nomes às formas: [Página Inicial › Organizar › Painel de Seleção] (Alt+F10) e renomeie cada botão (ex.: "Resposta B").',
+  'Crie uma forma verde escrita "Correto!" em cima da alternativa certa.',
+  'Selecione a forma "Correto!" › [Animações › Aparecer].',
+  '[Animações › Gatilho › Ao Clicar em] e escolha "Resposta B". Agora ela só aparece quando clicarem no botão certo.',
+  'Repita com uma forma vermelha "Tente de novo" para as alternativas erradas.']},
+
+ // imagens
+ {g:'img',n:'Foto em círculo',lv:'Fácil',w:'Fotos de pessoas ficam mais elegantes e uniformes em círculo.',pv:'<div class="pv-photo"></div>',s:[
+  'Insira a foto: [Inserir › Imagens].',
+  'Com a imagem selecionada: [Formato da Imagem › Cortar (setinha) › Taxa de Proporção › 1:1].',
+  'Arraste a imagem dentro da área de corte para centralizar o rosto e clique fora.',
+  'Agora: [Cortar (setinha) › Cortar para Forma] e escolha **Elipse**.',
+  'Opcional: [Borda da Imagem] branca de 6 pt e uma sombra suave.']},
+ {g:'img',n:'Sobreposição escura',lv:'Fácil',w:'O truque que deixa qualquer texto legível em cima de qualquer foto.',pv:'<div class="pv-ov">Texto legível</div>',s:[
+  'Coloque a foto ocupando o slide inteiro.',
+  'Desenhe um retângulo do tamanho do slide por cima.',
+  '[Formatar Forma › Preenchimento sólido] preto, **Transparência 45%**, Sem linha.',
+  'Escreva o texto em branco por cima do retângulo.',
+  'Variação: use [Preenchimento gradiente] de preto embaixo até 100% transparente em cima.']},
+ {g:'img',n:'Remover fundo da imagem',lv:'Fácil',w:'Tira o fundo de uma foto e deixa só a pessoa ou o objeto. Sem precisar de site externo.',pv:'<div class="pv-rmbg"></div>',s:[
+  'Selecione a imagem › [Formato da Imagem › Remover Plano de Fundo].',
+  'A parte roxa é o que será apagado.',
+  'Use [Marcar Áreas a Manter] e risque o que sumiu por engano.',
+  'Use [Marcar Áreas a Remover] e risque o que ainda sobrou de fundo.',
+  'Clique em [Manter Alterações]. Funciona melhor com fotos de fundo liso.']},
+ {g:'img',n:'Moldura Polaroid',lv:'Fácil',w:'Fotos com cara de lembrança. Ótimo para linha do tempo, viagem e projetos pessoais.',pv:'<div class="pv-pola"><i></i><span>Viagem 2026</span></div>',s:[
+  'Desenhe um retângulo branco, sem linha, um pouco maior que a foto.',
+  'Coloque a foto por cima, deixando a borda branca de baixo **3 vezes maior** que as outras.',
+  'Escreva uma legenda na borda de baixo com uma fonte manuscrita (ex.: Ink Free).',
+  'Adicione sombra suave no retângulo e agrupe tudo com Ctrl+G.',
+  'Gire um pouco pela seta circular em cima do grupo (entre 3° e 6°).']},
+ {g:'img',n:'Foto recolorida (duotone)',lv:'Fácil',w:'Deixa todas as fotos da apresentação na mesma cor. Combina fotos diferentes num visual só.',pv:'<div class="pv-duo"></div>',s:[
+  'Selecione a foto › [Formato da Imagem › Cor].',
+  'Em **Recolorir**, escolha uma opção na cor da sua paleta.',
+  'Em [Correções], ajuste brilho e contraste se a foto ficar escura.',
+  'Aplique a mesma opção em todas as fotos para dar unidade.']},
+ {g:'img',n:'Mockup de celular',lv:'Médio',w:'Coloca um print de app ou site dentro de um celular desenhado.',pv:'<div class="pv-phone"><i></i></div>',s:[
+  'Desenhe um **Retângulo: Cantos Arredondados** preto, em pé (ex.: 6 × 12 cm).',
+  'Ctrl+D e diminua a cópia uns 0,3 cm de cada lado. Centralize sobre o preto com [Alinhar no Centro] e [Alinhar no Meio].',
+  'Na cópia: botão direito › [Formatar Forma › Preenchimento › Preenchimento com imagem] › **Inserir** e escolha o print.',
+  'Desenhe uma pequena pílula preta no topo para simular a câmera.',
+  'Agrupe tudo com Ctrl+G.']},
+
+ // texto
+ {g:'txt',n:'Texto recortado com imagem',lv:'Médio',w:'A foto aparece só dentro das letras. Fica ótimo em capas com uma palavra.',pv:'<b class="pv-clip">FOTO</b>',s:[
+  'Insira a imagem e, por cima dela, uma caixa de texto com uma palavra curta em fonte bem grossa (ex.: Arial Black, 120 pt).',
+  'Clique **primeiro na imagem**, segure Shift e clique no texto.',
+  '[Formato da Forma › Mesclar Formas › Interseção].',
+  'A ordem importa: o primeiro item clicado define o preenchimento. Deu errado? Ctrl+Z e repita.']},
+ {g:'txt',n:'Número com contorno',lv:'Fácil',w:'Número vazado ao lado de um título cheio. Chama atenção em divisores de seção.',pv:'<div class="pv-out"><b>01</b><span>Introdução</span></div>',s:[
+  'Caixa de texto com o número em fonte grossa, 96 a 150 pt.',
+  'Selecione o texto › [Formato da Forma › Preenchimento do Texto › Sem Preenchimento].',
+  '[Contorno do Texto] na cor de destaque, com [Espessura] 2¼ pt.',
+  'Ao lado, o título com preenchimento normal.']},
+ {g:'txt',n:'Marca-texto',lv:'Fácil',w:'Destaca a palavra mais importante da frase, igual caneta marca-texto.',pv:'<p class="pv-hl">O processador é o <mark>cérebro</mark> do computador.</p>',s:[
+  'Selecione só a palavra que quer destacar.',
+  '[Página Inicial › Cor de Realce do Texto] e escolha amarelo (ou a cor clara da paleta).',
+  'Use em no máximo uma palavra por slide. Destacar tudo é o mesmo que não destacar nada.']},
+ {g:'txt',n:'Título com sombra dura',lv:'Fácil',w:'Sombra sem desfoque, deslocada. Dá um visual pop e moderno ao título.',pv:'<b class="pv-hs">IMPACTO</b>',s:[
+  'Escreva o título em fonte grossa.',
+  'Selecione o texto › botão direito › [Formatar Forma › Opções de Texto › Efeitos de Texto › Sombra].',
+  'Cor: a cor de destaque. Transparência **0%**, Desfoque **0 pt**, Distância **4 pt**, Ângulo 45°.',
+  'Pronto: uma "cópia" sólida aparece atrás do texto.']},
+ {g:'txt',n:'Aspas gigantes',lv:'Fácil',w:'As aspas viram elemento gráfico e mostram na hora que é uma citação.',pv:'<div class="pv-q"><b>“</b><span>A simplicidade é o último grau de sofisticação.</span></div>',s:[
+  'Crie uma caixa de texto só com o caractere “ (aspas).',
+  'Fonte Georgia, 200 pt ou mais, na cor de destaque.',
+  '[Formatar Forma › Opções de Texto › Preenchimento do Texto]: transparência de 30%.',
+  'Posicione no canto superior esquerdo da citação, um pouco atrás do texto.']},
+ {g:'txt',n:'Etiquetas (tags)',lv:'Fácil',w:'Pequenas pílulas com palavras-chave: habilidades, categorias, tecnologias.',pv:'<div class="pv-tags"><span>HTML</span><span>CSS</span><span>PYTHON</span><span>EXCEL</span></div>',s:[
+  'Desenhe uma pílula pequena (Retângulo: Cantos Arredondados, bolinha amarela até o fim).',
+  'Sem preenchimento, linha de 1½ pt na cor de destaque. Texto 12 a 14 pt, caixa alta.',
+  '[Formatar Forma › Opções de Texto › Caixa de Texto]: marque **Redimensionar forma para ajustar o texto**.',
+  'Ctrl+D para criar as outras. A forma cresce sozinha conforme o texto.',
+  'Deixe uma etiqueta preenchida para mostrar a principal.']},
+
+ // formas
+ {g:'fx',n:'Card com sombra suave',lv:'Fácil',w:'Cards organizam informação em blocos iguais. A sombra "levanta" o card do fundo.',pv:'<div class="pv-card"><i></i><b>Título do card</b><span></span><span></span></div>',s:[
+  '[Inserir › Formas › Retângulo: Cantos Arredondados], com canto bem sutil.',
+  'Preenchimento branco, **Sem linha**.',
+  '[Formatar Forma › Efeitos › Sombra]: preta, Transparência 85%, Desfoque 20 pt, Distância 6 pt, Ângulo 90°.',
+  'Use um fundo levemente cinza (ex.: #F3F4F6). Em branco puro a sombra quase não aparece.',
+  'Dentro: ícone, título em negrito e 2 ou 3 linhas de texto. Ctrl+G e Ctrl+D para repetir.']},
+ {g:'fx',n:'Efeito vidro',lv:'Médio',w:'Card translúcido sobre fundo colorido, o visual de aplicativos modernos.',pv:'<div class="pv-glassbg"><div class="pv-glass">Efeito vidro</div></div>',s:[
+  'Use um fundo colorido: gradiente ou foto.',
+  'Desenhe um retângulo de cantos arredondados por cima.',
+  'Preenchimento branco com **Transparência 75%**.',
+  'Linha branca de 1 pt com **Transparência 40%**.',
+  'Sombra suave (Desfoque 25 pt, Transparência 80%). Texto branco por cima.']},
+ {g:'fx',n:'Formas orgânicas (blob)',lv:'Médio',w:'Manchas suaves que decoram o fundo sem disputar atenção com o conteúdo.',pv:'<div class="pv-blob"></div><div class="pv-blob"></div><span class="pv-blobt">Decoração leve</span>',s:[
+  '[Inserir › Formas › Elipse] e desenhe um círculo.',
+  'Botão direito › [Editar Pontos].',
+  'Arraste pontos para fora e para dentro. Puxe as alças brancas para suavizar as curvas.',
+  'Cor clara da paleta, transparência de 20 a 40%, e botão direito › [Enviar para Trás].',
+  'Use 2 ou 3 blobs saindo pelas bordas do slide.']},
+ {g:'fx',n:'Faixa diagonal',lv:'Médio',w:'Corta o slide em diagonal e dá movimento. Muito usada em capas.',pv:'<div class="pv-diag"><b>Capa<br>dinâmica</b></div>',s:[
+  '[Inserir › Formas › Formas Básicas] e escolha **Triângulo Retângulo** (ou **Paralelogramo**).',
+  'Desenhe grande, maior que o slide.',
+  'Se precisar virar: [Formato da Forma › Girar › Inverter Horizontalmente].',
+  'Deixe as pontas saírem pelas bordas do slide.',
+  'Pinte com a cor de destaque e coloque o texto no espaço livre.']},
+ {g:'fx',n:'Padrão de pontos',lv:'Fácil',w:'Uma grade de pontinhos no canto dá textura e acabamento profissional.',pv:'<div class="pv-dots"></div><span class="pv-dotst">Textura</span>',s:[
+  'Desenhe um círculo pequeno (Elipse + Shift) de 0,2 cm, na cor de destaque.',
+  'Ctrl+D e arraste a cópia para o lado (uns 0,6 cm).',
+  'Aperte **Ctrl+D de novo**: o PowerPoint repete a mesma distância sozinho. Faça uma linha de 8 pontos.',
+  'Selecione a linha, Ctrl+G, e repita o truque do Ctrl+D para baixo.',
+  'Agrupe tudo e coloque num canto, com transparência de 50%.']},
+ {g:'fx',n:'Onda no rodapé',lv:'Fácil',w:'Uma onda colorida na base do slide deixa o layout mais leve.',pv:'<svg class="pv-wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 80 0, 160 60, 240 30 S 360 0, 400 25 V70 H0Z" fill="currentColor"/></svg><span class="pv-wavet">Leveza</span>',s:[
+  '[Inserir › Formas › Estrelas e Faixas] e escolha **Onda**.',
+  'Desenhe bem larga, maior que o slide, encostada na parte de baixo.',
+  'Use a bolinha amarela para deixar a onda mais ou menos ondulada.',
+  'Pinte com a cor de destaque. Uma segunda onda mais clara atrás dá profundidade.']},
+ {g:'fx',n:'Cantos de moldura',lv:'Fácil',w:'Dois cantos em "L" emolduram um título sem fechar a caixa.',pv:'<div class="pv-frame">Título</div>',s:[
+  '[Inserir › Formas › Formas Básicas] e escolha **Meia Moldura**.',
+  'Desenhe no canto superior esquerdo do título. Use as bolinhas amarelas para afinar as hastes.',
+  'Ctrl+D e gire a cópia 180°: [Formato da Forma › Girar › Girar 90° para a Direita] duas vezes.',
+  'Coloque a cópia no canto inferior direito.']},
+ {g:'fx',n:'Anéis decorativos',lv:'Fácil',w:'Círculos vazados saindo pelo canto do slide. Decoram sem pesar.',pv:'<div class="pv-rings"></div><span class="pv-ringst">Anéis</span>',s:[
+  '[Inserir › Formas › Formas Básicas] e escolha a **Rosca** (no Microsoft 365 aparece como **Círculo: Vazio**).',
+  'Segure Shift para desenhar um anel perfeito. A bolinha amarela muda a espessura.',
+  'Ctrl+D, diminua a cópia e use uma cor mais clara.',
+  'Centralize os dois com [Alinhar no Centro] e [Alinhar no Meio] e deixe sair pelo canto do slide.']},
+
+ // dados
+ {g:'dat',n:'Etapas com setas encaixadas',lv:'Fácil',w:'Mostra um processo em sequência. Ideal para metodologias e passo a passo.',pv:'<div class="pv-chev"><i style="background:color-mix(in srgb,var(--accent) 45%,var(--paper))">1</i><i style="background:color-mix(in srgb,var(--accent) 65%,var(--paper))">2</i><i style="background:color-mix(in srgb,var(--accent) 82%,var(--paper))">3</i><i style="background:var(--accent)">4</i></div>',s:[
+  '[Inserir › Formas › Setas Largas] e escolha **Seta: Pentágono** para a primeira etapa.',
+  'Para as próximas, use **Seta: Divisa** (a que tem o encaixe atrás).',
+  'Faça uma e duplique com **Ctrl+D**. Encaixe uma na outra.',
+  'Selecione todas › [Formato da Forma › Alinhar › Alinhar no Meio] e [Distribuir Horizontalmente].',
+  'Use tons da mesma cor, do mais claro ao mais escuro.']},
+ {g:'dat',n:'Linha do tempo',lv:'Médio',w:'Organiza datas e acontecimentos: história, cronograma, evolução de tecnologias.',pv:'<div class="pv-tl"><div style="left:8%"><b>1990</b><i></i><span>Web</span></div><div style="left:36%"><b>2007</b><i></i><span>Celular</span></div><div style="left:64%"><b>2016</b><i></i><span>Nuvem</span></div><div class="now" style="left:92%"><b>2026</b><i></i><span>IA</span></div></div>',s:[
+  '[Inserir › Formas › Linha] e desenhe segurando **Shift**. Espessura 3 pt.',
+  'Desenhe um círculo com **Elipse + Shift**, de 0,8 cm, sobre a linha.',
+  'Ctrl+D três vezes. Selecione os círculos › [Alinhar › Distribuir Horizontalmente] e [Alinhar no Meio].',
+  'Acima de cada círculo, o ano em negrito. Abaixo, 1 ou 2 linhas de texto.',
+  'Destaque o momento atual com um círculo maior ou preenchido.']},
+ {g:'dat',n:'Barra de progresso',lv:'Fácil',w:'Porcentagens e metas de um jeito visual: habilidades, pesquisa, andamento.',pv:'<div class="pv-prog"><div><p><span>Pesquisa</span><span>100%</span></p><s style="--v:100%"></s></div><div><p><span>Protótipo</span><span>70%</span></p><s style="--v:70%"></s></div><div><p><span>Testes</span><span>35%</span></p><s style="--v:35%"></s></div></div>',s:[
+  'Desenhe um **Retângulo: Cantos Arredondados** longo e fino (12 × 0,6 cm), cinza claro, sem linha.',
+  'Ctrl+D, pinte com a cor de destaque e diminua a largura (70% de 12 cm = 8,4 cm).',
+  'Selecione as duas › [Alinhar › Alinhar à Esquerda] e [Alinhar no Meio].',
+  'Rótulo em cima, à esquerda, e porcentagem à direita.',
+  'Bônus: anime a barra colorida com [Animações › Revelar] e [Opções de Efeito › Da Esquerda].']},
+ {g:'dat',n:'Gráfico de rosca com número',lv:'Médio',w:'Mostra uma porcentagem com o número grande no meio. Mais bonito que pizza para um dado só.',pv:'<div class="pv-donut"><b>75%</b></div>',s:[
+  '[Inserir › Gráfico › Pizza] e escolha **Rosca**.',
+  'Na planilha que abre, deixe só 2 valores: 75 e 25.',
+  'Clique na fatia de 25 e pinte de cinza claro. A de 75 fica na cor de destaque.',
+  'Apague título e legenda do gráfico (clique e Delete).',
+  'Botão direito na rosca › [Formatar Série de Dados] › aumente o **Tamanho do Orifício da Rosca**. Escreva "75%" numa caixa de texto no meio.']},
+ {g:'dat',n:'Ícones em círculos',lv:'Fácil',w:'Ícones dentro de círculos ficam uniformes, mesmo vindo de lugares diferentes.',pv:`<div class="pv-icons"><i>${ic('<path d="M5 12l5 5L20 7"/>')}</i><i>${ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>')}</i><i>${ic('<path d="M12 5v14M5 12h14"/>')}</i></div>`,s:[
+  'Desenhe um círculo (Elipse + Shift) de 2 cm na cor de destaque.',
+  '[Inserir › Ícones] e escolha o ícone. Deixe ele com metade do tamanho do círculo.',
+  'Pinte o ícone de branco em [Formato de Gráficos › Preenchimento de Gráfico].',
+  'Selecione os dois › [Alinhar no Centro] e [Alinhar no Meio] › Ctrl+G.',
+  'Faça todos os ícones da apresentação com o mesmo tamanho de círculo.']},
+ {g:'dat',n:'SmartArt personalizado',lv:'Médio',w:'O SmartArt cria diagramas prontos. Convertendo em formas, você personaliza tudo.',pv:'<div class="pv-sa"><i style="--o:.55"></i><s></s><i style="--o:.78"></i><s></s><i></i></div>',s:[
+  '[Inserir › SmartArt] e escolha um modelo (Processo, Ciclo, Hierarquia...).',
+  'Digite os textos no painel que aparece ao lado.',
+  '[Design do SmartArt › Converter › Converter em Formas].',
+  'Agora cada caixa é uma forma comum: mude cor, tamanho e cantos à vontade.',
+  'Desagrupe com Ctrl+Shift+G se quiser mover as peças separadamente.']},
+ {g:'dat',n:'Setas curvas que conectam',lv:'Fácil',w:'Conectores ficam presos às formas: se você move a forma, a seta acompanha.',pv:'<svg class="pv-curve" viewBox="0 0 300 130" aria-hidden="true"><rect x="10" y="12" width="90" height="44" rx="8" fill="var(--accent)"/><rect x="200" y="74" width="90" height="44" rx="8" fill="var(--wf-strong)"/><path d="M100 34 C 170 34, 140 96, 196 96" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M188 89 L198 96 L188 103" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',s:[
+  '[Inserir › Formas › Linhas] e escolha **Conector: Curvo com Seta**.',
+  'Passe o mouse sobre a primeira forma: aparecem pontinhos cinza (pontos de conexão).',
+  'Comece a linha num pontinho e termine num pontinho da outra forma.',
+  'Mova as formas: a seta se ajusta sozinha. Use a bolinha amarela para mudar a curva.']},
+
+ // animação
+ {g:'ani',n:'Transição Transformar',lv:'Médio',w:'Os objetos deslizam e mudam de tamanho de um slide para o outro, como num vídeo.',pv:'<div class="pv-morph"><div><i></i></div><span>→</span><div><i></i></div></div>',s:[
+  'Monte o slide 1 com um círculo pequeno no canto.',
+  'Clique no slide na lista da esquerda e duplique com **Ctrl+D**.',
+  'No slide 2, mova e aumente o círculo (sem apagar e criar outro).',
+  'Selecione o slide 2 › [Transições › Transformar].',
+  'Aperte F5: o círculo "viaja" de um lugar para o outro. Funciona com textos, fotos e formas.']},
+ {g:'ani',n:'Revelar tópicos um por um',lv:'Fácil',w:'Cada tópico aparece quando você clica. O público presta atenção no que você está falando.',pv:'<ul class="pv-rev"><li>Primeiro tópico</li><li>Segundo tópico</li><li style="opacity:.25">Terceiro tópico</li></ul>',s:[
+  'Selecione a caixa de texto com os tópicos.',
+  '[Animações] e escolha **Aparecer** ou **Esmaecer**.',
+  '[Opções de Efeito › Por Parágrafo].',
+  'Em **Iniciar**, deixe "Ao Clicar". Cada clique mostra o próximo tópico.',
+  'Use animações rápidas (0,5 s). Animação lenta cansa o público.']},
+];
+
+// ---------- render ----------
+const $=s=>document.querySelector(s);
+const fmt=s=>s.replace(/\[([^\]]+)\]/g,'<span class="menu">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+const row=(id,title,count,items,cls='')=>`<div class="row" id="${id}">
+  <div class="row-head"><h3>${title}</h3><span class="count">${count}</span>
+  <div class="ctrl"><button class="car-btn" data-dir="-1" aria-label="Voltar em ${title}">←</button><button class="car-btn" data-dir="1" aria-label="Avançar em ${title}">→</button></div></div>
+  <div class="track ${cls}" tabindex="0" role="region" aria-label="${title}">${items}</div></div>`;
+const groupBy=(arr,keys)=>Object.keys(keys).map(k=>[k,arr.map((x,i)=>[x,i]).filter(([x])=>(x.c??x.g)===k)]);
+
+$('#stats').innerHTML=`<span><b>${L.length}</b> estruturas</span><span><b>${S.length}</b> estilos</span><span><b>${T.length}</b> tutoriais</span>`;
+$('#heroSlide').innerHTML=slide(L.find(l=>l.n==='Texto + imagem'),'<span class="dim" style="left:.6%;top:48%">≈2 cm</span><span class="dim" style="left:62%;top:1%">≈1,7 cm</span><span class="dim" style="left:44%;top:48%">calha</span>');
+
+// estruturas
+const LG=groupBy(L,CATS);
+$('#jump').insertAdjacentHTML('afterbegin',LG.map(([k,a])=>`<a class="chip" href="#cat-${k}">${CATS[k]}<small>${a.length}</small></a>`).join(''));
+$('#layouts').innerHTML=LG.map(([k,a])=>row('cat-'+k,CATS[k],`${a.length} modelos`,a.map(([l,i])=>
+  `<button class="lcard" data-i="${i}" aria-label="Abrir estrutura ${l.n}">${slide(l)}<h4>${l.n}</h4><p>${l.u}</p></button>`).join(''))).join('');
+$('#layouts').addEventListener('click',e=>{const b=e.target.closest('.lcard'); if(b) openLayout(+b.dataset.i);});
+$('#safeToggle').addEventListener('change',e=>document.body.classList.toggle('show-safe',e.target.checked));
+
+// detalhe
+const dlg=$('#dlg'); let cur=0;
+const cm=(v,vert)=>(v*(vert?19.05:33.867)/100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+function openLayout(i){
+  cur=(i+L.length)%L.length; const l=L[cur];
+  const rows=l.e.map(([t,x,y,w,h,lab])=>`<tr><td>${NAME[t]}${lab&&lab!==DEF[t]?` <span style="color:var(--muted)">(${lab})</span>`:''}</td><td class="num">${cm(x)}</td><td class="num">${cm(y,1)}</td><td class="num">${cm(w)}</td><td class="num">${cm(h,1)}</td></tr>`).join('');
+  $('#dlgBody').innerHTML=`<div class="dlg">
+    <div class="dlg-left">
+      <span class="eyebrow">${CATS[l.c]} · ${cur+1} de ${L.length}</span>
+      <h2 id="dlgTitle">${l.n}</h2>
+      <div class="show-safe">${slide(l)}</div>
+      <div class="dlg-nav"><button class="btn" data-go="-1">← Anterior</button><button class="btn" data-go="1">Próxima →</button></div>
+    </div>
+    <div class="dlg-right">
+      <div><h5>Quando usar</h5><p>${l.u}</p></div>
+      <div class="tip"><strong>Dica de design:</strong> ${l.d}</div>
+      <h5>Medidas (cm)</h5>
+      <div class="tbl"><table><thead><tr><th>Elemento</th><th>X</th><th>Y</th><th>Largura</th><th>Altura</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h5>Como montar</h5>
+      <ol>
+        <li>${fmt('[Design › Tamanho do Slide] › **Widescreen (16:9)**.')}</li>
+        <li>${fmt('[Página Inicial › Layout] › **Em Branco**.')}</li>
+        <li>${fmt('Para cada área, [Inserir › Formas › Retângulo] e desenhe.')}</li>
+        <li>${fmt('Botão direito › [Formatar Forma › Tamanho e Propriedades]: digite Largura e Altura. Em **Posição**, digite X (horizontal) e Y (vertical), a partir do canto superior esquerdo.')}</li>
+        <li>${fmt('Troque cada IMG pela imagem real: insira a foto e use [Cortar › Preencher] para encaixar no espaço.')}</li>
+      </ol>
+    </div></div>`;
+  if(!dlg.open) dlg.showModal();
+}
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); const g=e.target.closest('[data-go]'); if(g) openLayout(cur+ +g.dataset.go); });
+$('#dlgClose').addEventListener('click',()=>dlg.close());
+document.addEventListener('keydown',e=>{ if(!dlg.open) return; if(e.key==='ArrowRight') openLayout(cur+1); if(e.key==='ArrowLeft') openLayout(cur-1); });
+
+// estilos
+const lum=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+$('#styles').innerHTML=groupBy(S,SG).map(([k,a])=>row('sty-'+k,'Estilos '+SG[k].toLowerCase(),`${a.length} estilos`,a.map(([s])=>`<article class="style">
+  <div class="mock" style="background:${s.bg};${s.bgi?`background-image:${s.bgi};background-size:${s.bgs};`:''}">${s.m}</div>
+  <h4>${s.n}</h4><p>${s.u}</p><div class="fonts">${s.f}</div>
+  <div class="sw">${s.p.map(h=>`<button style="background:${h};color:${lum(h)>.6?'#111':'#fff'}" data-hex="${h}" aria-label="Copiar cor ${h}">${h}</button>`).join('')}</div>
+</article>`).join(''),'three')).join('');
+const toast=t=>{const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1800);};
+$('#styles').addEventListener('click',e=>{const b=e.target.closest('[data-hex]'); if(!b) return; const h=b.dataset.hex;
+  try{ navigator.clipboard.writeText(h).then(()=>toast('Copiado '+h),()=>toast(h+' · copie manualmente')); }catch{ toast(h+' · copie manualmente'); }});
+
+// tutoriais
+const TGr=groupBy(T,TG);
+$('#jumpT').innerHTML=TGr.map(([k,a])=>`<a class="chip" href="#tut-${k}">${TG[k]}<small>${a.length}</small></a>`).join('');
+$('#tuts').innerHTML=TGr.map(([k,a])=>row('tut-'+k,TG[k],`${a.length} tutoriais`,a.map(([t])=>`<article class="tcard">
+  <div class="pv">${t.pv}</div>
+  <header><h4>${t.n}</h4><span class="lvl">${t.lv}</span></header>
+  <p class="why">${t.w}</p>
+  <ol class="steps">${t.s.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>
+</article>`).join(''),'three')).join('');
+
+// carrosséis
+const upd=t=>{const r=t.closest('.row'),[p,n]=r.querySelectorAll('.car-btn'); p.disabled=t.scrollLeft<=2; n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2;};
+document.querySelectorAll('.track').forEach(t=>{t.addEventListener('scroll',()=>upd(t),{passive:true}); upd(t);});
+addEventListener('resize',()=>document.querySelectorAll('.track').forEach(upd));
+document.addEventListener('click',e=>{const b=e.target.closest('.car-btn'); if(!b) return; const t=b.closest('.row').querySelector('.track'); t.scrollBy({left:+b.dataset.dir*t.clientWidth*.9});});
+</script>
+
+</body>
+</html>
