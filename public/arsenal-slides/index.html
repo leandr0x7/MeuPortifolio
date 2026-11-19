@@ -604,7 +604,7 @@ function el([t,x,y,w,h,lab]){
 const slide=(l,extra='')=>`<div class="slide">${l.e.map(el).join('')}<div class="safe"></div>${extra}</div>`;
 
 // ---------- estilos ----------
-const SG={pro:'Profissionais',cri:'Criativos',tem:'Temáticos'};
+const SG={pro:'Profissionais',cri:'Criativos',tem:'Temáticos',trab:'Para temas de trabalho'};
 const S=[
  {g:'pro',n:'Minimalista',u:'TCC, trabalhos acadêmicos e apresentações sérias.',f:'Títulos: Segoe UI Light · Texto: Segoe UI',p:['#FFFFFF','#111111','#6B7280','#E5E7EB','#E11D48'],bg:'#FFFFFF',m:`
   <div style="left:8cqw;top:15cqw;font:300 7.5cqw/1.02 'Segoe UI Light','Segoe UI',system-ui,sans-serif;color:#111;letter-spacing:-.02em">Menos é<br>mais.</div>
@@ -818,6 +818,108 @@ const S=[
   <div style="right:12cqw;top:28cqw;width:18cqw;height:18cqw;border:.5cqw solid #34D399;border-radius:1cqw;background:#064E3B;display:grid;place-items:center;font:700 2.2cqw Consolas,monospace;color:#ECFDF5">CPU</div>
   <div style="left:7cqw;top:9cqw;font:700 5.4cqw/1.05 Bahnschrift,'Segoe UI',sans-serif;color:#ECFDF5">Robótica<br>básica</div>
   <div style="left:7cqw;top:26cqw;font:500 1.9cqw Consolas,monospace;color:#34D399">Arduino · sensores · motores</div>`},
+
+ // ---- para temas de trabalho ----
+ {g:'trab',n:'A Ciência por Trás do Sono',u:'Noite, calma e tons de azul. O gráfico de fases do sono vira decoração.',f:'Títulos: Segoe UI Light · Texto: Segoe UI',p:['#0B1033','#1E2A6B','#8B9CFF','#F5E7A1','#E6E9FF'],bg:'linear-gradient(180deg,#0B1033,#1E2A6B)',m:`
+  <div style="right:12cqw;top:7cqw;width:15cqw;height:15cqw;border-radius:50%;box-shadow:-3cqw 2cqw 0 0 #F5E7A1;transform:rotate(-15deg)"></div>
+  <div style="right:9cqw;top:24cqw;font:300 2.6cqw 'Segoe UI',sans-serif;color:#8B9CFF;letter-spacing:.2em">z z Z</div>
+  <div style="left:7cqw;top:11cqw;font:300 5.2cqw/1.08 'Segoe UI Light','Segoe UI',sans-serif;color:#E6E9FF">A Ciência por<br>Trás do <b style="font-weight:700;color:#F5E7A1">Sono</b></div>
+  <div style="left:7cqw;top:28cqw;font:400 1.8cqw 'Segoe UI',sans-serif;color:#8B9CFF">REM · sono leve · sono profundo</div>
+  <svg style="left:7cqw;right:7cqw;bottom:5cqw;width:86cqw;height:12cqw" viewBox="0 0 172 24" preserveAspectRatio="none"><path d="M0 4 H18 V12 H30 V20 H48 V12 H60 V4 H76 V14 H90 V22 H108 V12 H122 V4 H140 V16 H156 V6 H172" fill="none" stroke="#8B9CFF" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`},
+ {g:'trab',n:'Primeiros Socorros Básicos',u:'Visual de sinalização: claro, direto e com cor de alerta.',f:'Títulos: Segoe UI Black · Texto: Segoe UI',p:['#FFFFFF','#16A34A','#DC2626','#FEE2E2','#1F2937'],bg:'#FFFFFF',m:`
+  <div style="right:8cqw;top:8cqw;width:18cqw;height:18cqw;border-radius:2cqw;background:#16A34A"></div>
+  <div style="right:14.5cqw;top:11cqw;width:5cqw;height:12cqw;background:#fff"></div>
+  <div style="right:11cqw;top:14.5cqw;width:12cqw;height:5cqw;background:#fff"></div>
+  <div style="left:7cqw;top:10cqw;font:900 5cqw/1.05 'Segoe UI Black','Segoe UI',sans-serif;color:#1F2937">Primeiros<br>Socorros Básicos</div>
+  <div style="left:7cqw;top:26cqw;padding:.7cqw 1.8cqw;border-radius:1cqw;background:#DC2626;color:#fff;font:800 2.2cqw 'Segoe UI',sans-serif">LIGUE 192</div>
+  <svg style="left:0;bottom:5cqw;width:100cqw;height:14cqw" viewBox="0 0 200 28" preserveAspectRatio="none"><path d="M0 18 H70 L78 18 L84 4 L92 26 L98 10 L104 18 H200" fill="none" stroke="#DC2626" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`},
+ {g:'trab',n:'A Evolução dos Celulares',u:'Linha do tempo visual: cada aparelho mostra uma época.',f:'Títulos: Bahnschrift · Texto: Segoe UI',p:['#F4F4F5','#18181B','#71717A','#22C55E','#3B82F6'],bg:'#F4F4F5',m:`
+  <div style="left:7cqw;top:7cqw;font:700 4.6cqw/1.05 Bahnschrift,'Segoe UI',sans-serif;color:#18181B">A Evolução<br>dos Celulares</div>
+  ${[[1985,5,20,'#3f3f46'],[1997,6,16,'#52525b'],[2007,9,17,'#18181B'],[2026,10,20,'#18181B']].map(([a,w,h,c],k)=>`<div style="left:${12+k*22}cqw;bottom:${11}cqw;width:${w}cqw;height:${h}cqw;border-radius:${k<2?.8:1.6}cqw;background:${c};border:${k>1?'.5cqw solid #18181B':'0'};box-shadow:inset 0 0 0 ${k>1?'.4cqw #18181B':'0 transparent'}">${k>1?`<i style="display:block;height:100%;border-radius:1.1cqw;background:linear-gradient(160deg,#3B82F6,#22C55E)"></i>`:`<i style="display:block;margin:1.6cqw auto 0;width:70%;height:30%;background:#a1a1aa;border-radius:.3cqw"></i>`}</div><div style="left:${12+k*22}cqw;bottom:6cqw;font:700 1.8cqw Bahnschrift,sans-serif;color:#71717A">${a}</div>`).join('')}
+  <div style="left:13.8cqw;bottom:31cqw;width:.8cqw;height:5cqw;background:#3f3f46;border-radius:.4cqw"></div>`},
+ {g:'trab',n:'As 7 Maravilhas do Mundo Moderno',u:'Tons de pôr do sol e pedra, com silhuetas de monumentos.',f:'Títulos: Georgia Bold · Texto: Segoe UI',p:['#FFF4E0','#F59E0B','#D97706','#7C2D12','#1C1917'],bg:'linear-gradient(180deg,#FDE68A,#F59E0B 70%,#D97706)',m:`
+  <div style="right:22cqw;top:8cqw;width:14cqw;height:14cqw;border-radius:50%;background:#FFF4E0;opacity:.85"></div>
+  <div style="right:4cqw;bottom:0;width:40cqw;height:22cqw;background:#7C2D12;clip-path:polygon(0 100%,8% 100%,8% 80%,16% 80%,16% 60%,24% 60%,24% 40%,32% 40%,32% 22%,44% 22%,44% 0,56% 0,56% 22%,68% 22%,68% 40%,76% 40%,76% 60%,84% 60%,84% 80%,92% 80%,92% 100%,100% 100%)"></div>
+  <div style="left:62cqw;bottom:0;width:20cqw;height:7cqw;border-radius:50% 50% 0 0;background:#1C1917"></div>
+  <div style="left:71.2cqw;bottom:6cqw;width:1.6cqw;height:12cqw;background:#1C1917"></div>
+  <div style="left:67.5cqw;bottom:14cqw;width:9cqw;height:1.4cqw;background:#1C1917"></div>
+  <div style="left:7cqw;top:6cqw;font:700 13cqw/1 Georgia,serif;color:#7C2D12;opacity:.9">7</div>
+  <div style="left:7cqw;top:22cqw;font:700 4cqw/1.08 Georgia,serif;color:#1C1917">Maravilhas do<br>Mundo Moderno</div>`},
+ {g:'trab',n:'Mitos e Verdades da Ciência',u:'Dois lados com cores opostas. O público entende o formato na hora.',f:'Títulos: Arial Black · Texto: Segoe UI',p:['#FFFFFF','#EF4444','#22C55E','#FEE2E2','#111827'],bg:'#FFFFFF',m:`
+  <div style="left:0;top:0;width:50%;height:100%;background:#FEE2E2"></div>
+  <div style="right:0;top:0;width:50%;height:100%;background:#DCFCE7"></div>
+  <div style="left:8cqw;top:7cqw;font:900 3cqw 'Arial Black',sans-serif;color:#EF4444">✗ MITO</div>
+  <div style="right:8cqw;top:7cqw;font:900 3cqw 'Arial Black',sans-serif;color:#16A34A">VERDADE ✓</div>
+  <div style="left:20cqw;right:20cqw;top:17cqw;padding:2.4cqw;border-radius:1.6cqw;background:#fff;box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.12);text-align:center;font:900 4.4cqw/1.05 'Arial Black',sans-serif;color:#111827">Mitos e Verdades<br>da Ciência</div>
+  <div style="left:0;right:0;bottom:6cqw;text-align:center;font:600 1.9cqw 'Segoe UI',sans-serif;color:#111827">Raio cai duas vezes no mesmo lugar?</div>`},
+ {g:'trab',n:'Redes Sociais e Saúde Mental',u:'Linguagem de app: notificações, balões e curtidas, em tons de roxo.',f:'Títulos: Segoe UI Bold · Texto: Segoe UI',p:['#F5F3FF','#7C3AED','#F472B6','#FBBF24','#1E1B4B'],bg:'#F5F3FF',m:`
+  <div style="right:12cqw;top:6cqw;width:20cqw;height:40cqw;border-radius:3cqw;border:.8cqw solid #1E1B4B;background:#fff"></div>
+  <div style="right:9cqw;top:4cqw;padding:.5cqw 1.2cqw;border-radius:5cqw;background:#EF4444;color:#fff;font:800 1.8cqw 'Segoe UI',sans-serif">99+</div>
+  <div style="right:15cqw;top:13cqw;width:14cqw;height:5cqw;border-radius:2.5cqw 2.5cqw 2.5cqw .4cqw;background:#7C3AED"></div>
+  <div style="right:15cqw;top:20cqw;width:10cqw;height:5cqw;border-radius:2.5cqw 2.5cqw .4cqw 2.5cqw;background:#F472B6"></div>
+  <div style="right:15cqw;top:28cqw;padding:.6cqw 1.4cqw;border-radius:5cqw;background:#FBBF24;color:#1E1B4B;font:700 1.6cqw 'Segoe UI',sans-serif">♥ 1,2 mil</div>
+  <div style="left:7cqw;top:12cqw;font:700 4.8cqw/1.08 'Segoe UI',sans-serif;color:#1E1B4B">Redes Sociais<br>e <span style="color:#7C3AED">Saúde Mental</span></div>
+  <div style="left:7cqw;top:29cqw;width:44cqw;font:400 1.9cqw 'Segoe UI',sans-serif;color:#4C1D95">Quanto tempo você passa na tela por dia?</div>`},
+ {g:'trab',n:'Grandes Momentos das Olimpíadas',u:'Ouro, prata e bronze sobre fundo escuro, com pódio.',f:'Títulos: Impact · Texto: Segoe UI',p:['#0F172A','#D4AF37','#C0C0C0','#CD7F32','#F8FAFC'],bg:'#0F172A',m:`
+  <div style="left:7cqw;top:8cqw;font:400 6.4cqw/.95 Impact,'Arial Narrow',sans-serif;color:#F8FAFC">GRANDES<br>MOMENTOS</div>
+  <div style="left:7cqw;top:23cqw;font:600 2cqw 'Segoe UI',sans-serif;color:#D4AF37;letter-spacing:.2em">DAS OLIMPÍADAS</div>
+  ${[['2',54,14,'#C0C0C0'],['1',67,20,'#D4AF37'],['3',80,10,'#CD7F32']].map(([n,x,h,c])=>`<div style="left:${x}cqw;bottom:0;width:13cqw;height:${h}cqw;background:${c};display:grid;place-items:start center;padding-top:1cqw;font:400 4cqw Impact,sans-serif;color:#0F172A">${n}</div>`).join('')}
+  <div style="left:70.5cqw;top:12cqw;width:6cqw;height:6cqw;border-radius:50%;background:#D4AF37;border:.5cqw solid #F8FAFC"></div>
+  <div style="left:72.6cqw;top:5cqw;width:1.8cqw;height:7.5cqw;background:#2563EB"></div>`},
+ {g:'trab',n:'Curiosidades do Universo',u:'Buraco negro com disco de luz, preto profundo e laranja.',f:'Títulos: Bahnschrift Light · Texto: Segoe UI',p:['#000000','#FF8A00','#FFD166','#3A86FF','#F1F5F9'],bg:'#000000',bgi:'radial-gradient(rgba(255,255,255,.8) 1px,transparent 1.5px)',bgs:'7cqw 6cqw',m:`
+  <div style="right:6cqw;top:6cqw;width:38cqw;height:38cqw;border-radius:50%;background:radial-gradient(circle,#000 0 28%,#FFD166 31%,#FF8A00 38%,rgba(255,138,0,.25) 54%,transparent 70%)"></div>
+  <div style="right:0;top:22cqw;width:50cqw;height:7cqw;border-radius:50%;border:.7cqw solid rgba(255,209,102,.85);transform:rotate(-8deg)"></div>
+  <div style="left:40cqw;bottom:7cqw;width:5cqw;height:5cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#93C5FD,#3A86FF 60%,#1E3A8A)"></div>
+  <div style="left:7cqw;top:12cqw;font:300 5.4cqw/1.05 'Bahnschrift Light',Bahnschrift,'Segoe UI',sans-serif;color:#F1F5F9">Curiosidades<br><b style="font-weight:700">do Universo</b></div>
+  <div style="left:7cqw;top:29cqw;width:36cqw;font:400 1.7cqw/1.5 'Segoe UI',sans-serif;color:#FF8A00">buracos negros · exoplanetas<br>corrida espacial moderna</div>`},
+ {g:'trab',n:'Alimentação Saudável vs. Ultraprocessados',u:'Lado verde com alimentos, lado vermelho com o selo de alerta das embalagens.',f:'Títulos: Segoe UI Black · Texto: Segoe UI',p:['#DCFCE7','#16A34A','#FEE2E2','#B91C1C','#1F2937'],bg:'#DCFCE7',m:`
+  <div style="right:0;top:0;width:50%;height:100%;background:#FEE2E2"></div>
+  ${[[8,30,'#EF4444'],[16,34,'#F97316'],[11,40,'#84CC16']].map(([x,y,c])=>`<div style="left:${x}cqw;top:${y}cqw;width:8cqw;height:8cqw;border-radius:50%;background:${c}"></div>`).join('')}
+  <div style="left:12cqw;top:28.5cqw;width:2cqw;height:2cqw;border-radius:0 2cqw;background:#16A34A"></div>
+  <div style="right:14cqw;top:26cqw;width:12cqw;height:20cqw;border-radius:1cqw;background:#B91C1C"></div>
+  <div style="right:9cqw;top:30cqw;padding:.6cqw 1cqw;background:#000;color:#fff;font:800 1.4cqw/1.1 'Segoe UI',sans-serif;border:.3cqw solid #fff">ALTO EM<br>AÇÚCAR</div>
+  <div style="left:0;right:0;top:8cqw;text-align:center;font:900 4.4cqw/1.05 'Segoe UI Black','Segoe UI',sans-serif;color:#1F2937"><span style="color:#16A34A">Saudável</span> vs. <span style="color:#B91C1C">Ultraprocessado</span></div>
+  <div style="left:0;right:0;top:17cqw;text-align:center;font:500 1.8cqw 'Segoe UI',sans-serif;color:#1F2937">o que tem de verdade no seu prato?</div>`},
+ {g:'trab',n:'Guia de Sobrevivência ao Apocalipse Zumbi',u:'Clima de filme de terror: faixa de perigo, verde tóxico e checklist.',f:'Títulos: Impact · Texto: Courier New',p:['#1A1A14','#3F4A1E','#9ACD32','#B91C1C','#E8E4D0'],bg:'#1A1A14',m:`
+  <div style="left:0;right:0;top:0;height:4cqw;background:repeating-linear-gradient(45deg,#9ACD32 0 3cqw,#1A1A14 3cqw 6cqw)"></div>
+  <div style="left:0;right:0;bottom:0;height:4cqw;background:repeating-linear-gradient(45deg,#9ACD32 0 3cqw,#1A1A14 3cqw 6cqw)"></div>
+  <div style="right:6cqw;top:8cqw;width:26cqw;height:22cqw;background:#B91C1C;opacity:.85;border-radius:62% 38% 55% 45%/48% 60% 40% 52%"></div>
+  <div style="left:7cqw;top:9cqw;font:400 7cqw/.92 Impact,'Arial Narrow',sans-serif;color:#E8E4D0">GUIA DE<br>SOBREVIVÊNCIA</div>
+  <div style="left:7cqw;top:26cqw;font:700 1.9cqw 'Courier New',monospace;color:#9ACD32">APOCALIPSE ZUMBI · DIA 01</div>
+  <div style="right:8cqw;top:33cqw;width:28cqw;font:700 1.8cqw/1.7 'Courier New',monospace;color:#E8E4D0">☐ água<br>☐ lanterna<br>☐ rádio</div>`},
+ {g:'trab',n:'A Psicologia das Cores nas Marcas',u:'O próprio círculo cromático é a ilustração. Cada cor com a emoção que transmite.',f:'Títulos: Segoe UI Black · Texto: Segoe UI',p:['#EF4444','#F59E0B','#22C55E','#3B82F6','#8B5CF6'],bg:'#FFFFFF',m:`
+  <div style="right:6cqw;top:7cqw;width:30cqw;height:30cqw;border-radius:50%;background:conic-gradient(#EF4444,#F59E0B,#FACC15,#22C55E,#3B82F6,#8B5CF6,#EC4899,#EF4444)"></div>
+  <div style="right:14cqw;top:15cqw;width:14cqw;height:14cqw;border-radius:50%;background:#fff"></div>
+  <div style="left:7cqw;top:9cqw;font:900 4.8cqw/1.05 'Segoe UI Black','Segoe UI',sans-serif;color:#111827">A Psicologia<br>das Cores</div>
+  <div style="left:7cqw;top:22cqw;font:500 1.8cqw 'Segoe UI',sans-serif;color:#6B7280">por que as marcas escolhem cada cor</div>
+  ${[['#EF4444','energia'],['#3B82F6','confiança'],['#22C55E','saúde']].map(([c,t],k)=>`<div style="left:${7+k*15}cqw;top:31cqw;display:flex;align-items:center;gap:.8cqw;font:600 1.6cqw 'Segoe UI',sans-serif;color:#111827"><i style="width:3cqw;height:3cqw;border-radius:50%;background:${c}"></i>${t}</div>`).join('')}`},
+ {g:'trab',n:'Os Maiores Mistérios Não Resolvidos da História',u:'Pasta de investigação: arquivo confidencial, carimbo e linha vermelha.',f:'Títulos: Georgia Bold · Texto: Courier New',p:['#121212','#2B2620','#C9A66B','#8C1C13','#EDE0C8'],bg:'#2B2620',m:`
+  <div style="left:6cqw;top:8cqw;width:46cqw;height:40cqw;background:#C9A66B;transform:rotate(-2deg);box-shadow:0 1cqw 2cqw rgba(0,0,0,.5)"></div>
+  <div style="left:9cqw;top:13cqw;font:700 4.4cqw/1.08 Georgia,serif;color:#121212;transform:rotate(-2deg)">Mistérios<br>Não Resolvidos</div>
+  <div style="left:9cqw;top:30cqw;font:700 1.7cqw 'Courier New',monospace;color:#2B2620;transform:rotate(-2deg)">CASO Nº 1937 · ARQUIVO 04</div>
+  <div style="left:26cqw;top:36cqw;padding:.4cqw 1.4cqw;border:.4cqw solid #8C1C13;color:#8C1C13;font:700 2cqw 'Courier New',monospace;transform:rotate(-12deg)">CONFIDENCIAL</div>
+  <svg style="right:4cqw;top:6cqw;width:40cqw;height:44cqw" viewBox="0 0 80 88"><path d="M10 10 L60 30 L25 70 L70 78" fill="none" stroke="#8C1C13" stroke-width="1.2"/><g fill="#EDE0C8"><circle cx="10" cy="10" r="3"/><circle cx="60" cy="30" r="3"/><circle cx="25" cy="70" r="3"/><circle cx="70" cy="78" r="3"/></g></svg>
+  <div style="right:10cqw;top:18cqw;font:700 9cqw Georgia,serif;color:#EDE0C8;opacity:.3">?</div>`},
+ {g:'trab',n:'Os Animais Mais Extremos do Planeta',u:'Selvagem e forte: laranja, verde-mata e marcas de garra.',f:'Títulos: Impact · Texto: Segoe UI',p:['#FFF7ED','#EA580C','#365314','#FACC15','#1C1917'],bg:'#365314',m:`
+  ${[0,1,2].map(k=>`<div style="right:${10+k*5}cqw;top:${6+k*2}cqw;width:2.2cqw;height:30cqw;background:#EA580C;border-radius:2cqw;transform:rotate(18deg)"></div>`).join('')}
+  <div style="left:7cqw;top:9cqw;font:400 3cqw Impact,'Arial Narrow',sans-serif;color:#FACC15;letter-spacing:.06em">OS ANIMAIS MAIS</div>
+  <div style="left:7cqw;top:13cqw;font:400 10cqw/1 Impact,'Arial Narrow',sans-serif;color:#FFF7ED">EXTREMOS</div>
+  <div style="left:7cqw;top:28cqw;font:400 2.6cqw Impact,sans-serif;color:#FACC15">DO PLANETA</div>
+  <div style="left:7cqw;bottom:6cqw;padding:1cqw 1.8cqw;border-radius:1cqw;background:#FFF7ED;color:#1C1917;font:700 1.8cqw 'Segoe UI',sans-serif"><b style="color:#EA580C;font-size:2.6cqw">110 km/h</b> · guepardo</div>`},
+ {g:'trab',n:'Ilusões de Ótica e Como o Cérebro nos Engana',u:'Preto e branco com padrões que "mexem". Um toque de cor para o título.',f:'Títulos: Arial Black · Texto: Segoe UI',p:['#FFFFFF','#000000','#E11D48','#FACC15','#6B7280'],bg:'#FFFFFF',m:`
+  <div style="right:6cqw;top:6cqw;width:34cqw;height:34cqw;border-radius:50%;background:repeating-radial-gradient(circle,#000 0 1.2cqw,#fff 1.2cqw 2.4cqw)"></div>
+  <div style="right:16cqw;top:16cqw;width:14cqw;height:14cqw;border-radius:50%;background:repeating-conic-gradient(#000 0 15deg,#fff 15deg 30deg)"></div>
+  <div style="left:7cqw;top:9cqw;font:900 5cqw/1 'Arial Black',sans-serif;color:#000">Ilusões<br>de <span style="color:#E11D48">Ótica</span></div>
+  <div style="left:7cqw;top:23cqw;width:40cqw;font:500 1.8cqw 'Segoe UI',sans-serif;color:#6B7280">como o cérebro nos engana</div>
+  <svg style="left:7cqw;top:31cqw;width:40cqw;height:16cqw" viewBox="0 0 80 32"><g fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"><path d="M10 8 H60 M10 8 L4 2 M10 8 L4 14 M60 8 L66 2 M60 8 L66 14"/><path d="M10 26 H60 M10 26 L16 20 M10 26 L16 32 M60 26 L54 20 M60 26 L54 32"/></g></svg>
+  <div style="left:42cqw;top:35cqw;font:700 1.5cqw 'Segoe UI',sans-serif;color:#E11D48">mesmo<br>tamanho?</div>`},
+ {g:'trab',n:'A História da Aviação',u:'Visual vintage de céu, com rota tracejada e avião.',f:'Títulos: Franklin Gothic · Texto: Georgia',p:['#F1E9DA','#2F4858','#B23A48','#E9B44C','#FFFFFF'],bg:'#F1E9DA',m:`
+  <div style="right:24cqw;top:30cqw;width:16cqw;height:5cqw;border-radius:5cqw;background:#fff"></div>
+  <div style="right:6cqw;top:10cqw;width:12cqw;height:4cqw;border-radius:5cqw;background:#fff"></div>
+  <svg style="left:30cqw;top:10cqw;width:50cqw;height:34cqw" viewBox="0 0 100 68"><path d="M0 64 Q 40 60 60 30 T 96 6" fill="none" stroke="#2F4858" stroke-width="1.2" stroke-dasharray="3 3"/></svg>
+  <div style="right:7cqw;top:4cqw;width:12cqw;height:12cqw;background:#B23A48;transform:rotate(-30deg);clip-path:polygon(0 46%,36% 46%,44% 6%,54% 6%,52% 46%,86% 46%,100% 50%,86% 54%,52% 54%,54% 94%,44% 94%,36% 54%,0 54%,0 54%,4% 50%)"></div>
+  <div style="left:7cqw;top:11cqw;font:700 5cqw/1.05 'Franklin Gothic Medium','Segoe UI',sans-serif;color:#2F4858">A História<br>da Aviação</div>
+  <div style="left:7cqw;top:27cqw;padding:.5cqw 1.4cqw;background:#E9B44C;color:#2F4858;font:italic 700 1.8cqw Georgia,serif">1906 · 14-Bis</div>`},
 ];
 
 // ---------- tutoriais: [Menu › Item] vira etiqueta, **x** vira negrito ----------
