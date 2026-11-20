@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rede de Partículas Interativa (Canvas)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#050816; --text:#eef3ff; --muted:#8ea0c8; --dot:138,180,255; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 120%,#13204a,var(--bg) 60%);color:var(--text);font-family:'Inter Tight',system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.content{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none}
+.content>*{pointer-events:auto}
+small{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--dot))}
+h1{font-size:clamp(2.6rem,7vw,5.6rem);letter-spacing:-.045em;line-height:1;font-weight:700;margin:16px 0}
+p{color:var(--muted);max-width:44ch;line-height:1.6}
+a{margin-top:28px;color:#050816;background:var(--text);padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="content">
+  <small>Plataforma de dados</small>
+  <h1>Conectando ideias</h1>
+  <p>Mova o mouse: as partículas fogem do cursor e se ligam a ele.</p>
+  <a href="#">Conhecer a plataforma</a>
+</div>
+
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+const LINK = 130, MOUSE_R = 170;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w, h, pts = [];
+const mouse = { x: -1e4, y: -1e4 };
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);        // limita DPR: nitidez sem pesar
+  w = c.clientWidth; h = c.clientHeight;
+  c.width = w * dpr; c.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.min(140, Math.floor(w * h / 9000));      // densidade proporcional à área
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
+}
+
+function frame() {
+  ctx.clearRect(0, 0, w, h);
+  for (const p of pts) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > w) p.vx *= -1;
+    if (p.y < 0 || p.y > h) p.vy *= -1;
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+    if (d < MOUSE_R && d > 0) { p.x += dx / d * 1.4; p.y += dy / d * 1.4; } // empurra pra longe do cursor
+  }
+  // ponytail: O(n²) nas ligações — ok até ~300 partículas; acima disso use um grid espacial.
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    for (let j = i + 1; j < pts.length; j++) {
+      const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < LINK) {
+        ctx.strokeStyle = `rgba(138,180,255,${(1 - d / LINK) * .45})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+    if (dm < MOUSE_R + 40) {
+      ctx.strokeStyle = `rgba(190,215,255,${(1 - dm / (MOUSE_R + 40)) * .8})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(190,215,255,.9)';
+    ctx.beginPath(); ctx.arc(a.x, a.y, 1.7, 0, Math.PI * 2); ctx.fill();
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+
+addEventListener('resize', resize);
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+resize();
+frame();
+</script>
+</body>
+</html>

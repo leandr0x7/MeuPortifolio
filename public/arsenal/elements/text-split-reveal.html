@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Text Reveal — 3 variações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0d; --text:#f2f2f2; --muted:#6f6f73; --acc:#ff5c35;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,70px);padding:60px clamp(20px,6vw,90px)}
+.label{font:500 12px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.06em;margin-bottom:14px;display:flex;gap:10px}
+.label b{color:var(--acc);font-weight:500}
+.t{font-size:clamp(2.2rem,6vw,5rem);line-height:1.02;letter-spacing:-.04em;font-weight:700}
+.serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--acc)}
+
+/* 01 — LETRAS: cada palavra é uma máscara; letras sobem com leve rotação */
+.chars .word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.chars .c{display:inline-block;transform:translateY(110%) rotate(8deg);transform-origin:left bottom}
+.play .chars .c{animation:charUp .9s var(--ease) forwards;animation-delay:calc(var(--i) * 28ms)}
+@keyframes charUp{to{transform:none}}
+
+/* 02 — PALAVRAS: entram desfocadas (blur) e sobem um pouco */
+.words .w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.25em)}
+.play .words .w{animation:blurIn 1s var(--ease) forwards;animation-delay:calc(.7s + var(--i) * 90ms)}
+@keyframes blurIn{to{opacity:1;filter:none;transform:none}}
+
+/* 03 — LINHAS: cada linha é uma máscara e desliza de baixo */
+.lines>span{display:block;overflow:hidden}
+.lines>span>span{display:block;transform:translateY(100%)}
+.play .lines>span>span{animation:lineUp 1.1s var(--ease) forwards;animation-delay:calc(1.4s + var(--i) * 120ms)}
+@keyframes lineUp{to{transform:none}}
+
+.replay{position:fixed;right:22px;bottom:22px;font:500 13px 'JetBrains Mono',monospace;color:var(--text);background:#1a1a1c;border:1px solid #2a2a2e;border-radius:999px;padding:10px 16px;cursor:pointer;transition:.2s}
+.replay:hover{border-color:var(--acc);color:var(--acc)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section>
+  <p class="label"><b>01</b> Letras com máscara · stagger 28ms</p>
+  <h2 class="t chars" data-split="chars">Movimento que prende o olhar</h2>
+</section>
+<section>
+  <p class="label"><b>02</b> Palavras com blur · stagger 90ms</p>
+  <h2 class="t words" data-split="words">Cada palavra chega <span class="serif">no tempo certo</span></h2>
+</section>
+<section>
+  <p class="label"><b>03</b> Linhas deslizando · stagger 120ms</p>
+  <h2 class="t lines" aria-label="Design que conta uma história.">
+    <span aria-hidden="true"><span style="--i:0">Design que conta</span></span>
+    <span aria-hidden="true"><span style="--i:1">uma <span class="serif">história.</span></span></span>
+  </h2>
+</section>
+<button class="replay" id="replay">↻ Repetir</button>
+
+<script>
+// SPLIT: transforma texto em spans com índice --i (usado no animation-delay).
+function split(el, mode) {
+  let i = 0;
+  el.setAttribute('aria-label', el.textContent.trim());
+  el.innerHTML = [...el.childNodes].map(node => {
+    const cls = node.nodeType === 1 ? node.className : '';
+    return node.textContent.trim().split(/\s+/).filter(Boolean).map(word => mode === 'words'
+      ? `<span class="w ${cls}" aria-hidden="true" style="--i:${i++}">${word}</span>`
+      : `<span class="word ${cls}" aria-hidden="true">${[...word].map(c => `<span class="c" style="--i:${i++}">${c}</span>`).join('')}</span>`
+    ).join(' ');
+  }).join(' ');
+}
+document.querySelectorAll('[data-split]').forEach(el => split(el, el.dataset.split));
+
+// Só anima depois que as fontes carregam (evita "pulo" quando a fonte troca no meio da animação).
+const play = () => { document.body.classList.remove('play'); void document.body.offsetWidth; document.body.classList.add('play'); };
+document.fonts.ready.then(play);
+document.getElementById('replay').addEventListener('click', play);
+</script>
+</body>
+</html>

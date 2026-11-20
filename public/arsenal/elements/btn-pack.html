@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack de Botões Animados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0e10; --cell:#141417; --line:#232328; --text:#f4f4f5; --muted:#6e6e76; --acc:#ff5c35;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1); /* easeOutBack: passa do ponto e volta */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;display:grid;place-items:center;padding:40px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;width:min(1100px,100%)}
+.cell{background:var(--cell);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px}
+.cap{font:500 11px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.04em}
+.cap b{color:var(--acc);font-weight:500}
+button{font:600 15px 'Inter',sans-serif;color:var(--text);border:0;cursor:pointer;border-radius:12px;padding:14px 24px;position:relative;background:#1f1f24}
+
+/* 01 SHINE — faixa de luz atravessa em loop (e no hover) */
+.b-shine{overflow:hidden;background:#1f1f24;border:1px solid #2e2e35}
+.b-shine::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3s var(--ease) infinite}
+@keyframes shine{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+
+/* 02 BORDA GRADIENTE GIRANDO — @property permite animar o ângulo do conic-gradient */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.b-border{border:2px solid transparent;background:linear-gradient(#141417,#141417) padding-box,conic-gradient(from var(--a),#ff5c35,#ffd23f,#3dffa2,#3da5ff,#b15cff,#ff5c35) border-box;animation:spin 3s linear infinite}
+@keyframes spin{to{--a:360deg}}
+
+/* 03 FILL SLIDE — fundo entra pela esquerda e sai pela direita (troca do transform-origin) */
+.b-fill{background:transparent;border:1px solid var(--text);overflow:hidden;isolation:isolate;transition:color .4s var(--ease)}
+.b-fill::before{content:'';position:absolute;inset:0;background:var(--text);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);z-index:-1}
+.b-fill:hover{color:var(--bg)}
+.b-fill:hover::before{transform:scaleX(1);transform-origin:left}
+
+/* 04 ARROW SWAP — seta sai pela direita e outra entra pela esquerda */
+.b-arrow{display:inline-flex;align-items:center;gap:12px;background:var(--acc);padding:8px 8px 8px 22px;border-radius:999px}
+.b-arrow .ic{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--acc);display:grid;overflow:hidden}
+.b-arrow .ic span{grid-area:1/1;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.b-arrow .ic span+span{transform:translateX(-120%)}
+.b-arrow:hover .ic span:first-child{transform:translateX(120%)}
+.b-arrow:hover .ic span+span{transform:none}
+
+/* 05 MAGNÉTICO — JS puxa o botão em direção ao cursor; volta com mola */
+.b-mag{background:var(--text);color:var(--bg);border-radius:999px;padding:18px 30px;transition:transform .6s var(--spring)}
+.b-mag span{display:inline-block;transition:transform .6s var(--spring);pointer-events:none}
+.b-mag.active,.b-mag.active span{transition:transform .15s linear}
+
+/* 06 RIPPLE — círculo nasce no ponto do clique e expande */
+.b-ripple{overflow:hidden;background:#3da5ff;color:#06121f}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;animation:ripple .7s var(--ease) forwards}
+@keyframes ripple{from{transform:scale(0);opacity:.8}to{transform:scale(18);opacity:0}}
+
+/* 07 GLOW PULSE — anel de box-shadow expandindo e sumindo */
+.b-glow{background:#3dffa2;color:#05170e;animation:glow 1.8s ease-out infinite}
+@keyframes glow{from{box-shadow:0 0 0 0 rgba(61,255,162,.55)}to{box-shadow:0 0 0 16px rgba(61,255,162,0)}}
+
+/* 08 TEXT ROLL — cada letra rola pra cima revelando a cópia de baixo (stagger 25ms) */
+.b-roll{background:#1f1f24;border:1px solid #2e2e35}
+.b-roll .txt{display:inline-block;overflow:hidden;vertical-align:top;line-height:1.25} /* máscara só da altura do texto */
+.b-roll .l{display:inline-block;position:relative;transition:transform .5s var(--ease);transition-delay:calc(var(--i) * 25ms);white-space:pre}
+.b-roll .l::after{content:attr(data-c);position:absolute;left:0;top:100%;color:var(--acc)}
+.b-roll:hover .l{transform:translateY(-100%)}
+
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="cell"><button class="b-shine">Comprar agora</button><p class="cap"><b>01</b> shine sweep</p></div>
+  <div class="cell"><button class="b-border">Explorar planos</button><p class="cap"><b>02</b> borda conic girando</p></div>
+  <div class="cell"><button class="b-fill">Ver portfólio</button><p class="cap"><b>03</b> fill slide</p></div>
+  <div class="cell"><button class="b-arrow">Fale conosco <span class="ic"><span>→</span><span>→</span></span></button><p class="cap"><b>04</b> arrow swap</p></div>
+  <div class="cell" data-mag-area><button class="b-mag"><span>Botão magnético</span></button><p class="cap"><b>05</b> magnetic (JS)</p></div>
+  <div class="cell"><button class="b-ripple">Clique aqui</button><p class="cap"><b>06</b> ripple no clique (JS)</p></div>
+  <div class="cell"><button class="b-glow">Garantir vaga</button><p class="cap"><b>07</b> glow pulse</p></div>
+  <div class="cell"><button class="b-roll" data-roll>Começar agora</button><p class="cap"><b>08</b> text roll por letra</p></div>
+</div>
+
+<script>
+// 05 MAGNÉTICO: deslocamento proporcional à distância do centro (botão 35%, texto +15%)
+document.querySelectorAll('[data-mag-area]').forEach(area => {
+  const btn = area.querySelector('.b-mag'), label = btn.querySelector('span');
+  area.addEventListener('pointermove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+    btn.classList.add('active');
+    btn.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px)`;
+    label.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+  });
+  area.addEventListener('pointerleave', () => {
+    btn.classList.remove('active');
+    btn.style.transform = label.style.transform = '';
+  });
+});
+
+// 06 RIPPLE: cria um span na posição do clique e remove quando a animação termina
+document.querySelectorAll('.b-ripple').forEach(btn => btn.addEventListener('click', e => {
+  const r = btn.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.left = e.clientX - r.left + 'px';
+  s.style.top = e.clientY - r.top + 'px';
+  btn.append(s);
+  s.addEventListener('animationend', () => s.remove());
+}));
+
+// 08 TEXT ROLL: quebra em letras com data-c (copiado no ::after)
+document.querySelectorAll('[data-roll]').forEach(btn => {
+  btn.setAttribute('aria-label', btn.textContent);
+  btn.innerHTML = `<span class="txt" aria-hidden="true">${[...btn.textContent].map((c, i) => `<span class="l" data-c="${c}" style="--i:${i}">${c}</span>`).join('')}</span>`;
+});
+</script>
+</body>
+</html>

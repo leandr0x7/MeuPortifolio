@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll-Driven Animations — 100% CSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#f2f0eb; --ink:#121212; --muted:#7d7a72; --acc:#ff3d00; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;overflow-x:hidden}
+.mono{font:500 12px 'JetBrains Mono',monospace;color:var(--acc)}
+
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--acc);transform-origin:left;z-index:10}
+.warn{display:none;position:fixed;bottom:16px;left:16px;right:16px;z-index:10;background:var(--ink);color:#fff;font:500 13px 'JetBrains Mono',monospace;padding:12px 16px;border-radius:12px;text-align:center}
+
+.hero{height:100vh;display:grid;place-items:center;text-align:center;position:sticky;top:0;z-index:0}
+.hero h1{font-size:clamp(3.4rem,12vw,10rem);font-weight:800;letter-spacing:-.06em;line-height:.85}
+.hero p{margin-top:18px;color:var(--muted)}
+main{position:relative;z-index:1;background:var(--bg);border-radius:32px 32px 0 0;box-shadow:0 -30px 60px -30px rgba(0,0,0,.25)}
+section{max-width:1100px;margin:0 auto;padding:16vh 20px}
+h2{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.05em;line-height:1;margin:12px 0 40px;font-weight:800}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:22px;padding:28px;min-height:220px;border:1px solid #e3e0d8}
+.card b{font-size:48px;letter-spacing:-.05em;color:var(--acc)}
+.card p{color:var(--muted);margin-top:10px;line-height:1.55}
+
+.img{height:70vh;border-radius:28px;overflow:hidden;position:relative}
+.img div{position:absolute;inset:-20% 0;background:radial-gradient(circle at 30% 40%,#ffb86b,transparent 40%),radial-gradient(circle at 70% 60%,var(--acc),transparent 50%),#2a1208}
+
+.big{font-size:clamp(4rem,16vw,14rem);font-weight:800;letter-spacing:-.06em;white-space:nowrap;line-height:1;padding:8vh 0;overflow:hidden}
+.big span{display:inline-block}
+
+/* ====== ANIMAÇÕES LIGADAS AO SCROLL (sem JS) ======================
+   animation-timeline: scroll() → progresso da página inteira
+   animation-timeline: view()   → progresso do elemento atravessando a tela
+   animation-range → em que trecho desse progresso a animação acontece */
+@supports (animation-timeline: view()) {
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+  @keyframes grow{from{transform:scaleX(0)}}
+
+  .hero h1,.hero p{animation:shrink linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  @keyframes shrink{to{transform:scale(.7);opacity:0;filter:blur(6px)}}
+
+  .card{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  @keyframes reveal{from{opacity:0;transform:translateY(80px) scale(.92)}}
+
+  .img div{animation:parallax linear both;animation-timeline:view()}
+  @keyframes parallax{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
+  .img{animation:clip linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  @keyframes clip{from{clip-path:inset(0 18% round 28px)}to{clip-path:inset(0 0 round 28px)}}
+
+  .big span{animation:slide linear both;animation-timeline:view()}
+  @keyframes slide{from{transform:translateX(30%)}to{transform:translateX(-60%)}}
+}
+@supports not (animation-timeline: view()) { .warn{display:block} }
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<p class="warn">Seu navegador ainda não suporta scroll-driven animations (use Chrome/Edge 115+ ou Safari 26+). O conteúdo aparece sem animação.</p>
+
+<header class="hero">
+  <div>
+    <p class="mono">0 linhas de JavaScript</p>
+    <h1>Role.<br>Tudo é CSS.</h1>
+    <p>animation-timeline: scroll() e view()</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <p class="mono">view() + animation-range: entry 0% cover 35%</p>
+    <h2>Cards que montam conforme você rola</h2>
+    <div class="cards">
+      <div class="card"><b>01</b><p>A animação avança e volta junto com o scroll — é "scrubbed", não disparada.</p></div>
+      <div class="card"><b>02</b><p>Roda na thread do compositor: mais suave que listeners de scroll.</p></div>
+      <div class="card"><b>03</b><p>Sem bibliotecas, sem IntersectionObserver.</p></div>
+    </div>
+  </section>
+  <section>
+    <p class="mono">clip-path + parallax interno com view()</p>
+    <h2>Imagem que abre e desliza</h2>
+    <div class="img" aria-hidden="true"><div></div></div>
+  </section>
+  <div class="big" aria-hidden="true"><span>Motion design ✦ Motion design ✦</span></div>
+  <section><h2>Fim. Role pra cima — tudo rebobina.</h2></section>
+</main>
+</body>
+</html>

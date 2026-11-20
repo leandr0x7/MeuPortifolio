@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Motion — Arsenal</title>
+<meta name="description" content="Tudo que um web designer precisa saber sobre animação: princípios, easing, duração, performance, técnicas, acessibilidade e como pedir animações para IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 120px}
+.toc{position:sticky;top:84px;align-self:start;padding-top:56px;display:grid;gap:2px;font-size:13.5px}
+.toc a{color:var(--muted);padding:6px 10px;border-radius:8px;border-left:2px solid transparent;transition:.2s}
+.toc a:hover{color:var(--text);background:var(--bg2)}
+.toc a.on{color:var(--text);border-left-color:var(--acc);background:var(--bg2)}
+article{max-width:820px;padding-top:56px}
+.hero-g h1{font:300 clamp(2.8rem,7vw,5.2rem)/.95 var(--display);letter-spacing:-.05em;margin:18px 0 16px}
+.hero-g h1 em{font-style:normal;color:var(--acc);font-weight:650}
+section{padding:64px 0 8px;scroll-margin-top:70px}
+h2{font:500 clamp(1.8rem,3.4vw,2.5rem)/1.05 var(--display);letter-spacing:-.035em;margin-bottom:14px;display:flex;gap:14px;align-items:baseline}
+h2 small{font:500 13px var(--mono);color:var(--acc)}
+h3{font:600 17px var(--display);letter-spacing:-.01em;margin:26px 0 8px}
+p,li{color:#c9c6be;line-height:1.7}
+p+p{margin-top:12px}
+ul.list{padding-left:18px;display:grid;gap:6px;margin-top:10px}
+b,strong{color:var(--text);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.c{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg2)}
+.c b{display:block;margin-bottom:4px}
+.c p{font-size:14px;line-height:1.6}
+.note{border-left:3px solid var(--acc);background:var(--bg2);padding:14px 18px;border-radius:0 12px 12px 0;margin-top:18px}
+.note p{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#c9c6be}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td a{color:var(--acc)}
+td a:hover{text-decoration:underline}
+.cheap{color:#7cf5c8}.mid{color:#ffd23f}.exp{color:#ff6b5c}
+pre.snip{position:relative;background:#0d0d0f;border:1px solid var(--line);border-radius:12px;padding:16px;font:12.5px/1.65 var(--mono);color:#d6d3cb;overflow:auto;margin-top:14px;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;font:500 11px var(--mono);border:1px solid var(--line2);border-radius:7px;padding:4px 9px;color:var(--muted);background:var(--bg2)}
+.copy:hover{color:var(--acc)}
+
+/* ---- demos ---- */
+.demo{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:18px;margin-top:18px}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.demo-bar span{font:500 12px var(--mono);color:var(--muted)}
+.play{background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px}
+.lanes{display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.lane code{font-size:11.5px;background:none;border:0;padding:0;color:#c9c6be}
+.track{position:relative;height:26px;border-radius:999px;background:#0d0d0f;container-type:inline-size}
+.dot{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--acc)}
+.run .dot{transform:translateX(calc(100cqw - 26px))}
+.stagger-row{display:flex;gap:8px;flex-wrap:wrap}
+.stagger-row i{width:44px;height:44px;border-radius:10px;background:var(--acc);opacity:0;transform:translateY(24px)}
+.stagger-row.run i{animation:sIn .7s var(--ease) forwards;animation-delay:calc(var(--i) * var(--st))}
+@keyframes sIn{to{opacity:1;transform:none}}
+input[type=range]{accent-color:var(--acc);width:180px}
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;margin-top:14px}
+.gloss div{padding:10px 0;border-bottom:1px solid var(--line)}
+.gloss b{font-family:var(--mono);font-size:13px;color:var(--acc);font-weight:500}
+.gloss p{font-size:14px;line-height:1.55;margin-top:2px}
+.check{list-style:none;display:grid;gap:8px;margin-top:14px}
+.check label{display:flex;gap:12px;align-items:flex-start;color:#c9c6be;line-height:1.55;cursor:pointer}
+.check input{accent-color:var(--acc);margin-top:5px;flex:none}
+.formula{counter-reset:f;display:grid;gap:10px;margin-top:16px;list-style:none}
+.formula li{counter-increment:f;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative;background:var(--bg2)}
+.formula li::before{content:counter(f);position:absolute;left:14px;top:11px;width:26px;height:26px;border-radius:8px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:600 13px var(--mono)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.vs div{border-radius:12px;padding:14px;font-size:14px;line-height:1.6}
+.vs .bad{border:1px solid rgba(255,107,92,.35);background:rgba(255,107,92,.06)}
+.vs .good{border:1px solid rgba(212,255,61,.35);background:rgba(212,255,61,.05)}
+.vs b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}.cards,.gloss,.vs{grid-template-columns:1fr}.lane{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="logo-mark"></span>Arsenal</a>
+  <nav class="top-nav"><a href="./">Biblioteca</a><a href="guia.html" aria-current="page">Guia de estudo</a></nav>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc">
+    <a href="#fundamentos">01 Por que animar</a>
+    <a href="#principios">02 Princípios</a>
+    <a href="#duracao">03 Duração</a>
+    <a href="#easing">04 Easing</a>
+    <a href="#coreografia">05 Coreografia</a>
+    <a href="#performance">06 Performance</a>
+    <a href="#tecnicas">07 Técnicas</a>
+    <a href="#acessibilidade">08 Acessibilidade</a>
+    <a href="#prompts">09 Prompts para IA</a>
+    <a href="#glossario">10 Glossário</a>
+    <a href="#checklist">11 Checklist</a>
+  </nav>
+
+  <article>
+    <div class="hero-g">
+      <p class="eyebrow"><span class="dot"></span>Material de estudo</p>
+      <h1>Guia de <em>motion</em> para web</h1>
+      <p class="lead">O que todo web designer precisa saber para criar, ajustar e pedir animações para IA. Cada conceito aponta para um elemento do arsenal onde você pode ver e destrinchar o código.</p>
+    </div>
+
+    <!-- 01 -->
+    <section id="fundamentos">
+      <h2><small>01</small>Por que animar</h2>
+      <p>Animação na web não é enfeite: é <b>comunicação</b>. Toda animação deve responder "o que isso ajuda o usuário a entender?". Se a resposta for "nada", corte.</p>
+      <div class="cards">
+        <div class="c"><b>Feedback</b><p>Confirma que algo aconteceu: botão pressionado, item copiado, formulário enviado.</p></div>
+        <div class="c"><b>Foco e hierarquia</b><p>Movimento atrai o olho. Use para guiar a leitura (título → subtítulo → CTA) e destacar o que vende.</p></div>
+        <div class="c"><b>Continuidade espacial</b><p>Mostra de onde algo veio e para onde foi: menu que nasce do botão, modal que sai do card.</p></div>
+        <div class="c"><b>Personalidade</b><p>O ritmo e o easing são parte da marca: advocacia é lenta e precisa; academia é rápida e seca.</p></div>
+      </div>
+      <div class="note"><p><b>Regra de ouro:</b> menos animações, mais intencionais. Um site com 1 momento memorável por seção parece premium; um site onde tudo se mexe parece amador.</p></div>
+    </section>
+
+    <!-- 02 -->
+    <section id="principios">
+      <h2><small>02</small>Princípios da animação aplicados à UI</h2>
+      <p>Os 12 princípios da Disney, traduzidos para interface — os que mais importam no dia a dia:</p>
+      <table>
+        <tr><th>Princípio</th><th>Na web</th></tr>
+        <tr><td><b>Timing</b></td><td>Duração certa para a distância e o tamanho. Elementos grandes e longas distâncias pedem mais tempo.</td></tr>
+        <tr><td><b>Slow in / slow out</b></td><td>Nada no mundo real começa ou para instantaneamente → use easing, quase nunca <code>linear</code>.</td></tr>
+        <tr><td><b>Antecipação</b></td><td>Um pequeno movimento antes da ação (botão afunda antes de "explodir", seta recua antes de avançar).</td></tr>
+        <tr><td><b>Follow-through / overlap</b></td><td>Partes não param juntas: <b>stagger</b> entre itens e o filho chegando um pouco depois do pai.</td></tr>
+        <tr><td><b>Staging</b></td><td>Um foco por vez. Se o título está entrando, o resto espera.</td></tr>
+        <tr><td><b>Arcos</b></td><td>Movimentos naturais são curvos. Combine X e Y com easings diferentes para trajetórias em arco.</td></tr>
+        <tr><td><b>Squash &amp; stretch</b></td><td>Em UI, bem sutil: um botão que achata 3% ao clicar, um ícone que estica ao pular.</td></tr>
+        <tr><td><b>Exagero</b></td><td>Overshoot (easeOutBack) dá vida — use em elementos pequenos (badges, toggles), nunca em blocos de texto.</td></tr>
+      </table>
+    </section>
+
+    <!-- 03 -->
+    <section id="duracao">
+      <h2><small>03</small>Duração</h2>
+      <p>A mesma distância, quatro durações. Note como 150ms parece "instantâneo", 300ms "responsivo", 600ms "elegante" e 1200ms "cinematográfico" (ou lento demais, dependendo do contexto).</p>
+      <div class="demo" id="durDemo">
+        <div class="demo-bar"><span>easing: cubic-bezier(.16,1,.3,1)</span><button class="play" data-run="durDemo">▶ Play</button></div>
+        <div class="lanes">
+          <div class="lane"><code>150ms</code><div class="track"><i class="dot" style="transition:transform 150ms var(--ease)"></i></div></div>
+          <div class="lane"><code>300ms</code><div class="track"><i class="dot" style="transition:transform 300ms var(--ease)"></i></div></div>
+          <div class="lane"><code>600ms</code><div class="track"><i class="dot" style="transition:transform 600ms var(--ease)"></i></div></div>
+          <div class="lane"><code>1200ms</code><div class="track"><i class="dot" style="transition:transform 1200ms var(--ease)"></i></div></div>
+        </div>
+      </div>
+      <table>
+        <tr><th>Tipo</th><th>Duração</th><th>Exemplo</th></tr>
+        <tr><td>Micro-interação</td><td>100–200ms</td><td>hover, toggle, checkbox</td></tr>
+        <tr><td>Componente entrando</td><td>300–600ms</td><td>dropdown, toast, card revelado</td></tr>
+        <tr><td>Painel / modal</td><td>250–450ms</td><td>modal, drawer, menu mobile</td></tr>
+        <tr><td>Hero / headline</td><td>800–1400ms (total)</td><td>split text + CTA + visual em sequência</td></tr>
+        <tr><td>Transição de página</td><td>600–1200ms</td><td>cortinas, colunas, máscaras</td></tr>
+        <tr><td>Loop ambiente</td><td>6–30s</td><td>aurora, blob, mesh gradient</td></tr>
+      </table>
+      <div class="note"><p><b>Saídas mais rápidas que entradas</b> (~70% do tempo): o usuário já decidiu sair, não faça ele esperar.</p></div>
+    </section>
+
+    <!-- 04 -->
+    <section id="easing">
+      <h2><small>04</small>Easing — a alma do movimento</h2>
+      <p>Easing é a curva de aceleração. É o que separa um site "ok" de um site "caro". Aperte play e compare: mesma duração (1s), curvas diferentes.</p>
+      <div class="demo" id="easeDemo">
+        <div class="demo-bar"><span>duração: 1000ms</span><button class="play" data-run="easeDemo">▶ Play</button></div>
+        <div class="lanes" id="easeLanes"></div>
+      </div>
+      <table id="easeTable">
+        <tr><th>Nome</th><th>Valor</th><th>Quando usar</th></tr>
+      </table>
+      <div class="note"><p>No arsenal, o padrão é <code>cubic-bezier(.16,1,.3,1)</code> (easeOutExpo): rápido no começo e pousa macio. Se você usar só uma curva no site, use essa.</p></div>
+    </section>
+
+    <!-- 05 -->
+    <section id="coreografia">
+      <h2><small>05</small>Coreografia</h2>
+      <p>Animar um elemento é fácil; o difícil é fazer vários se moverem juntos com sentido. Isso é coreografia.</p>
+      <h3>Stagger (escalonamento)</h3>
+      <p>Itens irmãos entram com um pequeno atraso entre eles. Arraste para sentir a diferença: 0ms parece um bloco, 40–90ms parece natural, 200ms parece lento.</p>
+      <div class="demo" id="stDemo">
+        <div class="demo-bar"><span>stagger: <b id="stVal">80</b>ms</span><input type="range" id="stRange" min="0" max="200" value="80" aria-label="Stagger em milissegundos"><button class="play" data-run="stDemo">▶ Play</button></div>
+        <div class="stagger-row" id="stRow" style="--st:80ms"></div>
+      </div>
+      <h3>Ordem de entrada de um hero</h3>
+      <ul class="list">
+        <li><b>Fundo / ambiente</b> (aurora, gradiente) — já presente ou com fade longo</li>
+        <li><b>Navbar</b> — fade discreto</li>
+        <li><b>Título</b> — o momento principal (split text, máscara)</li>
+        <li><b>Subtítulo e CTA</b> — fade-up curto logo depois</li>
+        <li><b>Visual</b> (mockup, imagem, blob) — por último, para não competir com o título</li>
+      </ul>
+      <h3>Overlap</h3>
+      <p>Comece a próxima animação quando a anterior estiver em 30–50%. Sequências "uma termina, a outra começa" parecem robóticas.</p>
+      <p>Veja na prática: <a href="index.html#el/hero-aurora" style="color:var(--acc)">Hero Aurora</a>, <a href="index.html#el/hero-advocacia" style="color:var(--acc)">Hero Advocacia</a>, <a href="index.html#el/page-transition" style="color:var(--acc)">Transição em escada</a>.</p>
+    </section>
+
+    <!-- 06 -->
+    <section id="performance">
+      <h2><small>06</small>Performance: o que animar</h2>
+      <p>O navegador desenha cada frame em etapas: <b>Style → Layout → Paint → Composite</b>. Quanto mais cedo no pipeline a propriedade mexe, mais caro. A meta é 60fps (16ms por frame).</p>
+      <table>
+        <tr><th>Custo</th><th>Propriedades</th><th>Por quê</th></tr>
+        <tr><td class="cheap">Barato</td><td><code>transform</code>, <code>opacity</code></td><td>Só composição, roda na GPU. Use para 90% das animações.</td></tr>
+        <tr><td class="mid">Médio</td><td><code>filter</code>, <code>clip-path</code>, <code>background-position</code>, <code>box-shadow</code>, cores</td><td>Repinta (paint). Ok em poucos elementos.</td></tr>
+        <tr><td class="exp">Caro</td><td><code>width</code>, <code>height</code>, <code>top/left</code>, <code>margin</code>, <code>padding</code>, <code>font-size</code></td><td>Recalcula o layout da página inteira. Evite em loops.</td></tr>
+      </table>
+      <ul class="list">
+        <li><b>Mover:</b> <code>translate</code> em vez de <code>left/top</code>. <b>Crescer:</b> <code>scale</code> em vez de width/height.</li>
+        <li><b>requestAnimationFrame</b> para animações em JS — nunca <code>setInterval</code>.</li>
+        <li><b>IntersectionObserver</b> em vez de calcular posição a cada evento de scroll.</li>
+        <li>Listeners de scroll/touch com <code>{ passive: true }</code> e "throttle" por rAF.</li>
+        <li><code>will-change: transform</code> só em quem vai animar em breve — usado em tudo, gasta memória.</li>
+        <li>Canvas/WebGL: limite o <code>devicePixelRatio</code> (1.5–2) e pause quando sair da tela.</li>
+      </ul>
+    </section>
+
+    <!-- 07 -->
+    <section id="tecnicas">
+      <h2><small>07</small>Mapa de técnicas</h2>
+      <p>Qual ferramenta para qual trabalho — e onde ver cada uma funcionando no arsenal.</p>
+      <table>
+        <tr><th>Técnica</th><th>Quando usar</th><th>No arsenal</th></tr>
+        <tr><td><b>CSS transition</b></td><td>Mudança entre dois estados (hover, aberto/fechado)</td><td><a href="index.html#el/btn-pack">Botões</a>, <a href="index.html#el/faq-accordion">FAQ</a></td></tr>
+        <tr><td><b>@keyframes</b></td><td>Entradas, loops, sequências fixas</td><td><a href="index.html#el/loaders-pack">Loaders</a>, <a href="index.html#el/hero-clinica">Clínica</a></td></tr>
+        <tr><td><b>@property</b></td><td>Animar variáveis (ângulos, posições de gradiente, %)</td><td><a href="index.html#el/bg-mesh-grain">Mesh</a>, <a href="index.html#el/lp-clinica">Antes/depois</a></td></tr>
+        <tr><td><b>Split text</b></td><td>Títulos letra/palavra/linha</td><td><a href="index.html#el/text-split-reveal">Split reveal</a></td></tr>
+        <tr><td><b>SVG stroke</b></td><td>Linhas e ícones que se desenham</td><td><a href="index.html#el/hero-advocacia">Advocacia</a></td></tr>
+        <tr><td><b>clip-path / mask</b></td><td>Revelações, recortes, bordas especiais</td><td><a href="index.html#el/hero-restaurante">Restaurante</a>, <a href="index.html#el/card-spotlight">Spotlight</a></td></tr>
+        <tr><td><b>Web Animations API</b></td><td>Coreografia em JS com Promises</td><td><a href="index.html#el/page-transition">Transição</a>, <a href="index.html#el/preloader-counter">Preloader</a></td></tr>
+        <tr><td><b>FLIP</b></td><td>Animar mudanças de layout (filtrar, reordenar)</td><td><a href="index.html#el/menu-restaurante">Cardápio</a></td></tr>
+        <tr><td><b>View Transitions API</b></td><td>Elemento que "voa" entre estados/páginas</td><td><a href="index.html#el/view-transitions">Perfumaria</a></td></tr>
+        <tr><td><b>Transforms individuais</b></td><td><code>translate</code>/<code>scale</code>/<code>rotate</code> que se somam sem conflito</td><td><a href="index.html#el/micro-interactions">Micro-interações</a>, <a href="index.html#el/hero-imobiliaria">Imobiliária</a></td></tr>
+        <tr><td><b>rAF + lerp</b></td><td>Seguir o mouse, física simples</td><td><a href="index.html#el/card-tilt-3d">Tilt 3D</a>, <a href="index.html#el/cursor-follower">Cursor</a>, <a href="index.html#el/dock-magnify">Dock</a>, <a href="index.html#el/cursor-reveal">Lanterna</a></td></tr>
+        <tr><td><b>Tween de dados</b></td><td>Gráficos que "morpham", números que contam</td><td><a href="index.html#el/dashboard-metric">Dashboard</a>, <a href="index.html#el/pricing-toggle">Pricing</a></td></tr>
+        <tr><td><b>IntersectionObserver</b></td><td>Revelar ao rolar, contadores</td><td><a href="index.html#el/scroll-reveal">Scroll reveal</a></td></tr>
+        <tr><td><b>Sticky + progresso</b></td><td>Seções "pinadas", scroll horizontal</td><td><a href="index.html#el/scroll-horizontal">Galeria</a></td></tr>
+        <tr><td><b>Scroll-driven CSS</b></td><td>Animação ligada ao scroll sem JS</td><td><a href="index.html#el/scroll-driven-css">CSS puro</a></td></tr>
+        <tr><td><b>Canvas 2D</b></td><td>Centenas de objetos simples</td><td><a href="index.html#el/bg-particles">Partículas</a></td></tr>
+        <tr><td><b>WebGL / shader</b></td><td>Fundos generativos, efeitos por pixel</td><td><a href="index.html#el/bg-shader">Shader</a></td></tr>
+      </table>
+      <h3>Próximos passos (bibliotecas para estudar)</h3>
+      <ul class="list">
+        <li><b>GSAP + ScrollTrigger</b> — padrão do mercado para timelines complexas e animações scrubbed.</li>
+        <li><b>Lenis</b> — smooth scroll (rolagem suave) que combina com GSAP.</li>
+        <li><b>Motion</b> (ex-Framer Motion) — animações em React.</li>
+        <li><b>Three.js</b> — 3D real no navegador.</li>
+        <li><b>Lottie</b> — animações exportadas do After Effects.</li>
+        <li><b>View Transitions API</b> — transições nativas entre páginas e estados.</li>
+      </ul>
+    </section>
+
+    <!-- 08 -->
+    <section id="acessibilidade">
+      <h2><small>08</small>Acessibilidade</h2>
+      <p>Movimento pode causar enjoo e tontura (distúrbios vestibulares), principalmente parallax, zoom e rotações grandes. Respeite quem pede menos movimento no sistema:</p>
+      <pre class="snip"><button class="copy" data-copy>copiar</button>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</pre>
+      <pre class="snip"><button class="copy" data-copy>copiar</button>// no JavaScript
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) startAnimation();</pre>
+      <ul class="list">
+        <li><b>WCAG 2.2.2</b> — animação automática com mais de 5s precisa poder ser pausada (ex.: pausar marquee no hover).</li>
+        <li><b>WCAG 2.3.1</b> — nada piscando mais de 3 vezes por segundo.</li>
+        <li><b>Conteúdo visível sem JS</b> — o estado "escondido" de um reveal só deve existir se o JS rodar.</li>
+        <li><b>Texto dividido</b> — use <code>aria-label</code> no pai e <code>aria-hidden</code> nos pedaços.</li>
+        <li><b>Foco visível</b> — animações de hover também devem acontecer no <code>:focus-visible</code>.</li>
+      </ul>
+    </section>
+
+    <!-- 09 -->
+    <section id="prompts">
+      <h2><small>09</small>Como pedir animações para IA</h2>
+      <p>A IA entrega exatamente o nível de detalhe que você pede. Prompts vagos geram resultados genéricos. Use esta fórmula (é a mesma usada nos prompts do arsenal):</p>
+      <ol class="formula">
+        <li><b>Contexto</b> — o que é, para quem, qual nicho e objetivo.</li>
+        <li><b>Estrutura</b> — seções, ordem e os textos exatos.</li>
+        <li><b>Visual</b> — cores em hex, fontes (Google Fonts), raios, espaçamentos.</li>
+        <li><b>Coreografia</b> — o que anima, em que ordem, duração em ms, easing (cubic-bezier) e stagger.</li>
+        <li><b>Interações</b> — hover, clique, scroll, mouse: o que acontece em cada um.</li>
+        <li><b>Responsivo</b> — o que muda em cada breakpoint.</li>
+        <li><b>Regras técnicas</b> — arquivo único, só transform/opacity, prefers-reduced-motion, acessibilidade.</li>
+      </ol>
+      <div class="vs">
+        <div class="bad"><b>❌ Vago</b>"Faz uma hero bonita e animada para uma clínica."</div>
+        <div class="good"><b>✓ Preciso</b>"H1 em Cormorant Garamond, 3 linhas, cada linha sobe de translateY(110%) dentro de uma máscara, 1.2s cubic-bezier(.16,1,.3,1), delays .2s/.32s/.44s. Fundo #f5efe6..."</div>
+      </div>
+      <h3>Vocabulário que a IA entende</h3>
+      <ul class="list">
+        <li><b>"stagger de 60ms"</b> — atraso entre itens irmãos.</li>
+        <li><b>"dentro de uma máscara / overflow hidden"</b> — texto que nasce de uma linha invisível.</li>
+        <li><b>"easeOutExpo / cubic-bezier(.16,1,.3,1)"</b> — saída suave premium.</li>
+        <li><b>"lerp de 10% por frame"</b> — seguir algo com atraso suave.</li>
+        <li><b>"scrubbed / ligado ao scroll"</b> — anima conforme rola, vai e volta.</li>
+        <li><b>"pinado / sticky"</b> — seção que fica presa enquanto anima.</li>
+        <li><b>"loop perfeito com conteúdo duplicado e translateX(-50%)"</b> — marquee sem emenda.</li>
+        <li><b>"split por palavra preservando aria-label"</b> — animação de texto acessível.</li>
+      </ul>
+      <div class="note"><p><b>Dica:</b> peça um elemento por vez. Depois, peça para "combinar o elemento X com a seção Y mantendo o mesmo easing e paleta". É assim que se monta um template inteiro com qualidade.</p></div>
+    </section>
+
+    <!-- 10 -->
+    <section id="glossario">
+      <h2><small>10</small>Glossário</h2>
+      <div class="gloss" id="gloss"></div>
+    </section>
+
+    <!-- 11 -->
+    <section id="checklist">
+      <h2><small>11</small>Checklist antes de entregar</h2>
+      <p>Marque conforme revisa (fica salvo neste navegador).</p>
+      <ul class="check" id="check"></ul>
+    </section>
+  </article>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const EASINGS = [
+  ['linear', 'linear', 'Rotações contínuas, marquees, progresso e tudo ligado ao scroll'],
+  ['ease (padrão)', 'ease', 'Genérico. Melhor que linear, pior que uma curva escolhida'],
+  ['ease-in', 'cubic-bezier(.4,0,1,1)', 'Saídas: o elemento acelera para fora da tela'],
+  ['ease-out', 'cubic-bezier(0,0,.2,1)', 'Entradas: chega rápido e desacelera'],
+  ['ease-in-out', 'cubic-bezier(.4,0,.2,1)', 'Ir de A para B dentro da tela'],
+  ['easeOutExpo ★', 'cubic-bezier(.16,1,.3,1)', 'O "premium": reveals, títulos, modais'],
+  ['easeInOutQuart', 'cubic-bezier(.76,0,.24,1)', 'Cortinas, transições de página, sliders'],
+  ['easeOutBack', 'cubic-bezier(.34,1.56,.64,1)', 'Pop com overshoot: badges, toggles, magnético'],
+  ['spring (linear())', 'linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1)', 'Mola real em CSS puro (navegadores modernos)'],
+  ['steps(6)', 'steps(6)', 'Quadro a quadro: sprites, grão de filme, relógios'],
+];
+$('#easeLanes').innerHTML = EASINGS.map(([n, v]) =>
+  `<div class="lane"><code>${n}</code><div class="track"><i class="dot" style="transition:transform 1s ${v}"></i></div></div>`).join('');
+$('#easeTable').insertAdjacentHTML('beforeend', EASINGS.map(([n, v, u]) =>
+  `<tr><td><b>${n}</b></td><td><code>${v.length > 40 ? 'linear(…)' : v}</code></td><td>${u}</td></tr>`).join(''));
+
+// Play: alterna a classe .run (vai e volta)
+document.querySelectorAll('[data-run]').forEach(b => b.addEventListener('click', () => {
+  const box = document.getElementById(b.dataset.run);
+  const target = box.querySelector('.lanes') || box.querySelector('.stagger-row');
+  if (target.classList.contains('stagger-row')) { target.classList.remove('run'); void target.offsetWidth; target.classList.add('run'); return; }
+  target.classList.toggle('run');
+  b.textContent = target.classList.contains('run') ? '◀ Voltar' : '▶ Play';
+}));
+
+// Stagger
+const row = $('#stRow');
+row.innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
+$('#stRange').addEventListener('input', e => {
+  $('#stVal').textContent = e.target.value;
+  row.style.setProperty('--st', e.target.value + 'ms');
+  row.classList.remove('run'); void row.offsetWidth; row.classList.add('run');
+});
+row.classList.add('run');
+
+// Copiar snippets
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1600); }
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const text = b.parentElement.textContent.replace(b.textContent, '').trim();
+  try { await navigator.clipboard.writeText(text); toast('Copiado'); } catch { toast('Selecione e copie manualmente'); }
+}));
+
+// Glossário
+const GLOSS = [
+  ['keyframe', 'Um "quadro-chave": o estado em um ponto da animação. O navegador calcula o meio-termo.'],
+  ['easing', 'Curva de aceleração da animação (como a velocidade muda no tempo).'],
+  ['duration / delay', 'Quanto dura / quanto espera para começar.'],
+  ['stagger', 'Atraso escalonado entre itens irmãos para criar uma onda.'],
+  ['fill-mode', 'O que vale antes/depois da animação (forwards mantém o estado final).'],
+  ['lerp', 'Interpolação linear: andar uma fração do caminho até o alvo a cada frame.'],
+  ['tween', 'Animação calculada entre dois valores (de → para).'],
+  ['spring', 'Movimento de mola: passa do ponto e volta, como física real.'],
+  ['overshoot', 'Quando a animação ultrapassa o destino antes de assentar.'],
+  ['split text', 'Dividir texto em letras/palavras/linhas para animar cada pedaço.'],
+  ['mask / clip-path', 'Recorte que esconde parte do elemento; animar o recorte cria revelações.'],
+  ['parallax', 'Camadas se movendo em velocidades diferentes para dar profundidade.'],
+  ['scrub', 'Animação controlada pelo scroll: avança e volta junto com a rolagem.'],
+  ['pin / sticky', 'Elemento preso na tela enquanto a página rola.'],
+  ['marquee', 'Faixa de conteúdo rolando infinitamente.'],
+  ['reveal', 'Elemento que aparece quando entra na tela.'],
+  ['morph', 'Uma forma se transformando em outra.'],
+  ['kinetic typography', 'Tipografia em movimento como protagonista visual.'],
+  ['glassmorphism', 'Painéis translúcidos com backdrop-filter: blur.'],
+  ['bento grid', 'Grade de cards de tamanhos variados, estilo marmita japonesa.'],
+  ['blend mode', 'Como as cores de uma camada se misturam com as de baixo (screen, difference...).'],
+  ['grain / noise', 'Textura de ruído que dá aspecto analógico e reduz banding de gradientes.'],
+  ['shader', 'Programa que roda na GPU para calcular a cor de cada pixel.'],
+  ['compositing', 'Etapa final do desenho na GPU; transform e opacity só usam ela.'],
+  ['reflow / layout', 'Recalcular tamanho e posição dos elementos — a etapa mais cara.'],
+  ['FLIP', 'First, Last, Invert, Play: técnica para animar mudanças de layout com transform.'],
+  ['micro-interação', 'Pequena animação de feedback (like, toggle, copiar).'],
+  ['scroll-jacking', 'Sequestrar a rolagem natural. Use com muito cuidado.'],
+  ['idle animation', 'Animação que roda sozinha quando ninguém interage (vitrines).'],
+  ['progressive enhancement', 'Funciona sem o recurso; fica melhor com ele.'],
+];
+$('#gloss').innerHTML = GLOSS.map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join('');
+
+// Checklist (salvo no localStorage)
+const CHECK = [
+  'Cada animação tem um propósito (feedback, foco, continuidade ou marca)',
+  'Uma única curva de easing principal no site inteiro',
+  'Só transform e opacity em loops e animações frequentes',
+  'Testei no celular de verdade (não só no DevTools)',
+  'prefers-reduced-motion desliga ou reduz o movimento',
+  'Conteúdo aparece mesmo se o JavaScript falhar',
+  'Autoplay longo pode ser pausado (marquee, carrossel)',
+  'Nada pisca mais de 3 vezes por segundo',
+  'Fontes carregadas antes de animar texto (sem "pulo")',
+  'Hover também funciona com :focus-visible no teclado',
+  'Canvas/WebGL pausam fora da tela e limitam o DPR',
+  'Lighthouse sem CLS (layout não pula durante animações)',
+];
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem('arsenal-check') || '[]'); } catch {}
+$('#check').innerHTML = CHECK.map((c, i) => `<li><label><input type="checkbox" data-i="${i}" ${saved.includes(i) ? 'checked' : ''}>${c}</label></li>`).join('');
+$('#check').addEventListener('change', () => {
+  const on = [...document.querySelectorAll('#check input:checked')].map(x => +x.dataset.i);
+  try { localStorage.setItem('arsenal-check', JSON.stringify(on)); } catch {}
+});
+
+// Sumário ativo conforme a seção visível
+const links = [...document.querySelectorAll('#toc a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('article section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

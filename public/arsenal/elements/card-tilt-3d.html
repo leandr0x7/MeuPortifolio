@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 3D Holográfico com Tilt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#07070c; --text:#f2f2f7; --muted:#7c7c8a; --max:22deg; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 45%,#1a1730,var(--bg) 65%);color:var(--text);font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:42px;padding:40px 20px;overflow:hidden}
+.stage{perspective:1000px;padding:40px 0}
+
+/* O card gira em X/Y via variáveis --rx/--ry atualizadas pelo JS */
+.card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;width:min(400px,84vw);aspect-ratio:1.586;border-radius:20px;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));
+  background:linear-gradient(135deg,#1b1b24,#0d0d12 60%,#191926);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+/* HOLOGRAMA: gradiente arco-íris cuja posição acompanha o mouse (color-dodge "acende" sobre o escuro) */
+.holo{position:absolute;inset:0;border-radius:inherit;overflow:hidden;mix-blend-mode:color-dodge;opacity:.55;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,0,153,.55) 36%,rgba(0,255,255,.55) 50%,rgba(255,255,0,.45) 64%,transparent 80%);background-size:250% 250%;background-position:var(--mx) var(--my)}
+/* GLARE: brilho radial que segue o cursor */
+.glare{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.35),transparent 50%);mix-blend-mode:overlay}
+/* CAMADAS em profundidade: translateZ cria parallax dentro do card */
+.layer{position:absolute}
+.logo{top:24px;left:26px;font:700 15px 'Space Mono',monospace;letter-spacing:.24em;transform:translateZ(50px)}
+.chip{top:70px;left:26px;width:50px;height:38px;border-radius:8px;background:linear-gradient(135deg,#e9c46a,#b88a2e 50%,#f1d384);transform:translateZ(35px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.chip::before{content:'';position:absolute;inset:9px 0;border-block:1px solid rgba(0,0,0,.3)}
+.num{bottom:58px;left:26px;font:400 clamp(15px,2.6vw,20px) 'Space Mono',monospace;letter-spacing:.14em;transform:translateZ(40px)}
+.name{bottom:24px;left:26px;font:500 12px 'Inter';letter-spacing:.2em;color:var(--muted);transform:translateZ(30px)}
+.tier{bottom:22px;right:24px;font:700 12px 'Space Mono',monospace;letter-spacing:.2em;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.08);transform:translateZ(45px)}
+/* SOMBRA no chão: se move ao contrário da inclinação */
+.shadow{width:70%;height:24px;margin:-10px auto 0;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(16px);transform:translateX(calc(var(--ry) * -1.2))}
+
+.hint{text-align:center}
+.hint b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.hint small{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="card" id="card">
+    <div class="holo"></div>
+    <div class="glare"></div>
+    <span class="layer logo">ARSENAL</span>
+    <span class="layer chip"></span>
+    <span class="layer num">5021 •••• •••• 2026</span>
+    <span class="layer name">SEU NOME AQUI</span>
+    <span class="layer tier">BLACK</span>
+  </div>
+  <div class="shadow" id="shadow"></div>
+</div>
+<p class="hint"><b>Passe o mouse no cartão</b><small>Tilt 3D com lerp, glare e holograma reagindo à posição do cursor</small></p>
+
+<script>
+const stage = document.getElementById('stage'), card = document.getElementById('card'), shadow = document.getElementById('shadow');
+const MAX = 22;                       // inclinação máxima em graus
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, hovering = false;
+
+stage.addEventListener('pointermove', e => {
+  const r = card.getBoundingClientRect();
+  hovering = true;
+  target.x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 → 0.5
+  target.y = (e.clientY - r.top) / r.height - 0.5;
+});
+stage.addEventListener('pointerleave', () => { hovering = false; target.x = target.y = 0; });
+
+// LERP: a cada frame anda 10% do caminho até o alvo → movimento suave e "pesado"
+requestAnimationFrame(function loop(t) {
+  if (!hovering && !reduce) {            // sem mouse: flutua sozinho (bom para vitrines)
+    target.x = Math.sin(t / 1400) * 0.3;
+    target.y = Math.cos(t / 1800) * 0.25;
+  }
+  cur.x += (target.x - cur.x) * 0.1;
+  cur.y += (target.y - cur.y) * 0.1;
+  const s = card.style;
+  s.setProperty('--ry', `${cur.x * MAX}deg`);
+  s.setProperty('--rx', `${-cur.y * MAX}deg`);
+  s.setProperty('--mx', `${50 + cur.x * 100}%`);
+  s.setProperty('--my', `${50 + cur.y * 100}%`);
+  shadow.style.setProperty('--ry', `${cur.x * MAX}px`);
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

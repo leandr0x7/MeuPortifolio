@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal — Biblioteca de Motion</title>
+<meta name="description" content="Hero sections, componentes, backgrounds e animações com prompt fiel, código pronto e raio-x de cada técnica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="logo-mark"></span>Arsenal</a>
+  <nav class="top-nav">
+    <a href="./" aria-current="page">Biblioteca</a>
+    <a href="guia.html">Guia de estudo</a>
+  </nav>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar nome, técnica ou nicho" aria-label="Buscar">
+    <kbd>/</kbd>
+  </label>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow"><span class="dot"></span><b id="count">0</b> elementos prontos pra copiar</p>
+    <h1>Arsenal de <em>motion</em></h1>
+    <p class="lead">Hero sections, componentes, backgrounds e animações para todo nicho — com <b>prompt fiel</b> pra IA recriar, <b>código pronto</b> pra colar e o <b>raio-x</b> de cada técnica pra você estudar.</p>
+  </section>
+
+  <div class="filters">
+    <div class="tabs" id="types" aria-label="Tipo"></div>
+    <div class="chips" id="niches" aria-label="Nicho"></div>
+  </div>
+  <p class="result-info" id="info"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nada encontrado. Tente outro termo ou limpe os filtros.</p>
+</main>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <div class="m-stage">
+    <div class="m-bar">
+      <div class="seg" id="devices">
+        <button data-w="100%" class="on">Desktop</button>
+        <button data-w="820px">Tablet</button>
+        <button data-w="390px">Mobile</button>
+      </div>
+      <div class="m-bar-r">
+        <button class="ghost" id="replay">↻ Replay</button>
+        <a class="ghost" id="newtab" target="_blank" rel="noopener">Abrir ↗</a>
+      </div>
+    </div>
+    <div class="m-frame"><iframe id="m-iframe" title="Preview do elemento"></iframe></div>
+  </div>
+  <aside class="m-side">
+    <button class="m-close" id="close" aria-label="Fechar">✕</button>
+    <p class="crumb" id="m-crumb"></p>
+    <h2 id="m-title"></h2>
+    <p class="m-desc" id="m-desc"></p>
+    <div class="tags" id="m-tags"></div>
+    <div class="actions">
+      <button class="btn primary" data-act="prompt">✦ Copiar prompt</button>
+      <button class="btn" data-act="code">&lt;/&gt; Copiar código</button>
+      <button class="btn" data-act="download">↓ .html</button>
+    </div>
+    <div class="m-tabs" role="tablist">
+      <button role="tab" data-tab="study">Estudo</button>
+      <button role="tab" data-tab="prompt">Prompt</button>
+      <button role="tab" data-tab="code">Código</button>
+    </div>
+    <div class="m-panel" id="m-panel" role="tabpanel"></div>
+  </aside>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

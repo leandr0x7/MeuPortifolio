@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card de Métrica com Gráfico Animado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0a0b0e; --card:#111318; --line:#1f232b; --text:#eef1f6; --muted:#7d8594; --acc:#4ade80; --acc2:#22d3ee; --ease:cubic-bezier(.16,1,.3,1); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;display:grid;place-items:center;padding:40px 20px}
+.wrap{width:min(1000px,100%);display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;animation:in .8s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes in{from{opacity:0;translate:0 16px}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.label{font-size:13px;color:var(--muted)}
+.value{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:4px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--acc);background:rgba(74,222,128,.1);padding:4px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.periods{display:flex;background:#0c0e12;border:1px solid var(--line);border-radius:10px;padding:3px}
+.periods button{border:0;background:none;color:var(--muted);font:500 12px 'Inter';padding:6px 11px;border-radius:7px;cursor:pointer}
+.periods button[aria-pressed=true]{background:#232833;color:var(--text)}
+
+/* GRÁFICO: SVG esticado (preserveAspectRatio none) + ponto/tooltip em HTML por cima */
+.chart{position:relative;height:230px;margin-top:20px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gridline{stroke:var(--line);stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+#line{fill:none;stroke:url(#lg);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cross{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(74,222,128,.2);opacity:0;transition:opacity .2s;pointer-events:none}
+.tip{position:absolute;top:-6px;translate:-50% -100%;background:#1b1f27;border:1px solid #2a303a;border-radius:10px;padding:7px 10px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.tip b{display:block;font-size:14px}
+.chart.hover .cross,.chart.hover .dot,.chart.hover .tip{opacity:1}
+.xaxis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+
+.side{display:grid;gap:14px}
+.mini{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mini .value{font-size:24px}
+.mini svg{width:110px;height:44px;overflow:visible}
+.spark{fill:none;stroke:var(--acc2);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* ANEL de progresso: dashoffset proporcional à porcentagem */
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:#1d222a}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <div class="top">
+      <div><p class="label">Receita total</p><p class="value"><span id="total">R$ 0</span><span class="delta" id="delta">▲ 18,2%</span></p></div>
+      <div class="periods" id="periods" role="group" aria-label="Período">
+        <button data-p="7">7 dias</button><button data-p="30" aria-pressed="true">30 dias</button><button data-p="90">90 dias</button>
+      </div>
+    </div>
+    <div class="chart" id="chart">
+      <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+          <linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".28"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></linearGradient>
+        </defs>
+        <line class="gridline" x1="0" x2="600" y1="55" y2="55"/><line class="gridline" x1="0" x2="600" y1="110" y2="110"/><line class="gridline" x1="0" x2="600" y1="165" y2="165"/>
+        <path id="area" fill="url(#ag)"/>
+        <path id="line"/>
+      </svg>
+      <span class="cross" id="cross"></span><span class="dot" id="dot"></span>
+      <div class="tip" id="tip"><b id="tipV"></b><span id="tipD"></span></div>
+    </div>
+    <div class="xaxis" id="xaxis"></div>
+  </section>
+
+  <div class="side">
+    <section class="card" style="--d:.1s"><div class="mini"><div><p class="label">Pedidos</p><p class="value" data-count="1284">0</p></div>
+      <svg viewBox="0 0 110 44" aria-hidden="true"><path class="spark" pathLength="1" style="--d:.5s" d="M0 34 L14 30 L26 36 L40 22 L54 26 L68 14 L82 18 L96 8 L110 10"/></svg></div></section>
+    <section class="card" style="--d:.2s"><div class="mini"><div><p class="label">Ticket médio</p><p class="value" data-count="221" data-prefix="R$ ">0</p></div>
+      <svg viewBox="0 0 110 44" aria-hidden="true"><path class="spark" pathLength="1" style="--d:.7s" d="M0 20 L14 24 L26 18 L40 28 L54 20 L68 22 L82 12 L96 16 L110 6"/></svg></div></section>
+    <section class="card ring" style="--d:.3s">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ring" cx="50" cy="50" r="42" pathLength="1"/></svg>
+      <div><p class="label">Meta mensal</p><p class="value" data-count="72" data-suffix="%">0</p></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = t => 1 - Math.pow(1 - t, 3);
+const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+const N = 24, W = 600, H = 220;
+
+// Dados determinísticos por período (sempre 24 pontos para poder interpolar)
+function series(seed, base, trend) {
+  let s = seed;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  return Array.from({ length: N }, (_, i) => base + trend * i + (rnd() - .5) * base * .45);
+}
+const DATA = { 7: series(7, 9000, 120), 30: series(30, 8000, 160), 90: series(90, 7000, 230) };
+const LABELS = { 7: ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'], 30: ['1 out', '8 out', '15 out', '22 out', '31 out'], 90: ['ago', 'set', 'out'] };
+
+// Catmull-Rom → Bézier: curva suave passando por todos os pontos
+function toPath(pts) {
+  let d = `M${pts[0]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1} ${c2} ${p2}`;
+  }
+  return d;
+}
+let cur = DATA[30].map(() => 0), period = 30, totalNow = 0;
+const MAX = 16000;
+const pts = vals => vals.map((v, i) => [i / (N - 1) * W, H - 12 - v / MAX * (H - 30)].map(n => +n.toFixed(1)));
+function draw(vals) {
+  const p = pts(vals);
+  $('line').setAttribute('d', toPath(p));
+  $('area').setAttribute('d', toPath(p) + ` L${W},${H} L0,${H} Z`);
+}
+
+// TWEEN entre a série atual e a nova (morph do gráfico) + contador do total
+function show(p) {
+  period = p;
+  const from = cur.slice(), to = DATA[p], t0 = performance.now();
+  const totalFrom = totalNow, totalTo = to.reduce((a, b) => a + b, 0) * (p / 24) * 1.0;
+  $('xaxis').innerHTML = LABELS[p].map(l => `<span>${l}</span>`).join('');
+  requestAnimationFrame(function step(now) {
+    const k = reduce ? 1 : EASE(Math.min((now - t0) / 900, 1));
+    cur = from.map((v, i) => v + (to[i] - v) * k);
+    totalNow = totalFrom + (totalTo - totalFrom) * k;
+    draw(cur);
+    $('total').textContent = brl(totalNow);
+    if (k < 1) requestAnimationFrame(step);
+  });
+}
+$('periods').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('periods').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  show(+b.dataset.p);
+});
+
+// TOOLTIP: ponto mais próximo do mouse no eixo X
+const chart = $('chart');
+chart.addEventListener('pointermove', e => {
+  const r = chart.getBoundingClientRect();
+  const i = Math.round(Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * (N - 1));
+  const [x, y] = pts(cur)[i];
+  const left = x / W * 100 + '%', top = y / H * 100 + '%';
+  chart.classList.add('hover');
+  $('cross').style.left = left;
+  $('dot').style.left = left; $('dot').style.top = top;
+  $('tip').style.left = left; $('tip').style.top = top;
+  $('tipV').textContent = brl(cur[i]);
+  $('tipD').textContent = `ponto ${i + 1} de ${N}`;
+});
+chart.addEventListener('pointerleave', () => chart.classList.remove('hover'));
+
+// Contadores e anel
+document.querySelectorAll('[data-count]').forEach(el => {
+  const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = performance.now();
+  requestAnimationFrame(function tick(now) {
+    const k = reduce ? 1 : EASE(Math.min((now - t0 - 300) / 1400, 1));
+    el.textContent = pre + Math.round(end * Math.max(k, 0)).toLocaleString('pt-BR') + suf;
+    if (k < 1) requestAnimationFrame(tick);
+  });
+});
+requestAnimationFrame(() => requestAnimationFrame(() => $('ring').style.strokeDashoffset = 1 - .72)); // 2 frames: garante a transição
+
+show(30);
+</script>
+</body>
+</html>

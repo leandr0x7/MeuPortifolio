@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Restaurante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15100b; --cream:#f3e7d3; --muted:#b9a68b; --saffron:#e9a23b; --wine:#7a2e2a;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+
+.nav{width:100%;max-width:1240px;margin:0 auto;padding:24px clamp(20px,4vw,40px);display:flex;justify-content:space-between;align-items:center;animation:fade 1s ease both}
+.logo{font-family:var(--serif);font-style:italic;font-size:26px}
+.links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--cream)}
+.nav-cta{border:1px solid rgba(243,231,211,.3);padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s}
+.nav-cta:hover{background:var(--cream);color:var(--bg)}
+@keyframes fade{from{opacity:0}}
+
+.hero{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(20px,5vh,60px) clamp(20px,4vw,40px) 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--saffron);animation:rise 1s var(--ease) .1s both}
+
+/* HEADLINE letra por letra: cada caractere sobe girando levemente (stagger 22ms) */
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,7.6vw,6.8rem);line-height:.95;letter-spacing:-.03em;margin:22px 0 28px;font-variation-settings:'opsz' 144}
+h1 .word{display:inline-block;white-space:nowrap}
+h1 .em{font-style:italic;color:var(--saffron);font-weight:400}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(.45em) rotate(8deg);animation:ch .9s var(--ease) forwards;animation-delay:calc(.2s + var(--i) * 22ms)}
+@keyframes ch{to{opacity:1;transform:none}}
+
+.lead{color:var(--muted);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.7;max-width:46ch;animation:rise 1s var(--ease) 1s both}
+.ctas{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:32px;animation:rise 1s var(--ease) 1.15s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.btn{background:var(--saffron);color:var(--bg);font-weight:700;padding:16px 28px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(233,162,59,.6)}
+.rating{font-size:14px;color:var(--muted)}
+.rating b{color:var(--cream)}
+
+/* ARCO: janela em arco revelada de baixo pra cima (clip-path inset) */
+.visual{position:relative;justify-self:center;width:min(420px,100%)}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 26px 26px;overflow:hidden;background:radial-gradient(circle at 50% 82%,#f6c46b 0,var(--saffron) 14%,#b5562c 38%,#4a2216 70%,#24120b 100%);
+  animation:arch 1.6s var(--ease) .3s both;box-shadow:0 40px 90px -30px rgba(233,162,59,.45)}
+@keyframes arch{from{clip-path:inset(100% 0 0 0 round 999px 999px 26px 26px)}to{clip-path:inset(0 0 0 0 round 999px 999px 26px 26px)}}
+.arch svg{position:absolute;inset:auto 0 0 0;width:100%}
+/* VAPOR: traço curto (dasharray) percorrendo o path de baixo pra cima, em loop */
+.steam path{fill:none;stroke:var(--cream);stroke-width:3;stroke-linecap:round;stroke-dasharray:.35 .65;stroke-dashoffset:1;opacity:0;animation:steam 3.4s linear infinite}
+.steam path:nth-child(2){animation-delay:1.1s}
+.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%{stroke-dashoffset:1;opacity:0}25%{opacity:.75}100%{stroke-dashoffset:0;opacity:0}}
+
+/* SELO GIRATÓRIO: texto em círculo (SVG textPath) rodando infinito */
+.badge{position:absolute;left:-46px;bottom:56px;width:132px;height:132px;display:grid;place-items:center;animation:rise 1s var(--ease) 1.4s both}
+.badge svg{position:absolute;inset:0;animation:rotate 14s linear infinite}
+.badge text{font:600 11.5px var(--sans);letter-spacing:.32em;fill:var(--cream);text-transform:uppercase}
+.badge a{width:60px;height:60px;border-radius:50%;background:var(--saffron);color:var(--bg);display:grid;place-items:center;font-size:22px;transition:transform .4s var(--ease)}
+.badge:hover a{transform:rotate(45deg) scale(1.08)}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* MARQUEE infinito: o conteúdo é duplicado e o trilho anda -50% */
+.marquee{border-block:1px solid rgba(243,231,211,.14);overflow:hidden;padding:18px 0;animation:fade 1s ease 1.4s both}
+.track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.track span{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.8rem);padding-right:42px;white-space:nowrap}
+.track span::after{content:'✦';font-style:normal;color:var(--saffron);margin-left:42px;font-size:.7em;vertical-align:middle}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+@media (max-width:860px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr}
+  .badge{left:-10px;width:110px;height:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="#">Osteria Nonna</a>
+  <div class="links"><a href="#">Cardápio</a><a href="#">Nossa história</a><a href="#">Eventos</a><a href="#">Contato</a></div>
+  <a class="nav-cta" href="#">Reservar</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Cozinha italiana · desde 1987</p>
+    <h1 data-chars>Sabor que <em>atravessa</em> gerações</h1>
+    <p class="lead">Massas frescas feitas à mão, molhos de cozimento lento e uma carta de vinhos escolhida a dedo. Uma mesa italiana no coração da cidade.</p>
+    <div class="ctas">
+      <a class="btn" href="#">Ver cardápio</a>
+      <p class="rating"><b>★ 4,8</b> no Google · 3.400 avaliações</p>
+    </div>
+  </div>
+
+  <div class="visual">
+    <div class="arch" aria-hidden="true">
+      <svg viewBox="0 0 300 260">
+        <g class="steam">
+          <path pathLength="1" d="M120 150 C105 125 135 110 120 85 S135 50 120 25"/>
+          <path pathLength="1" d="M150 145 C135 118 165 104 150 78 S165 42 150 15"/>
+          <path pathLength="1" d="M180 150 C165 125 195 110 180 85 S195 50 180 25"/>
+        </g>
+        <ellipse cx="150" cy="168" rx="98" ry="14" fill="#3a1d12"/>
+        <path d="M52 168 Q150 270 248 168 Z" fill="#1c0f09"/>
+        <ellipse cx="150" cy="168" rx="98" ry="14" fill="none" stroke="#f3e7d3" stroke-opacity=".25"/>
+        <rect x="0" y="236" width="300" height="24" fill="#1c0f09"/>
+      </svg>
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 132 132" aria-hidden="true">
+        <defs><path id="circle" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs>
+        <text><textPath href="#circle">Reserve sua mesa • Reserve sua mesa •</textPath></text>
+      </svg>
+      <a href="#" aria-label="Reservar mesa">↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Risoto de funghi</span><span>Massa fresca artesanal</span><span>Vinhos selecionados</span><span>Tiramisù da casa</span><span>Burrata com pesto</span>
+    <span>Risoto de funghi</span><span>Massa fresca artesanal</span><span>Vinhos selecionados</span><span>Tiramisù da casa</span><span>Burrata com pesto</span>
+  </div>
+</div>
+
+<script>
+// SPLIT por letra mantendo as palavras inteiras (white-space:nowrap evita quebrar no meio).
+const h = document.querySelector('[data-chars]');
+let i = 0;
+h.setAttribute('aria-label', h.textContent.trim());
+h.innerHTML = [...h.childNodes].map(node => {
+  const em = node.nodeType === 1;
+  return node.textContent.split(/(\s+)/).map(w => (!w || /^\s+$/.test(w)) ? w :
+    `<span class="word${em ? ' em' : ''}" aria-hidden="true">${[...w].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`
+  ).join('');
+}).join('');
+</script>
+</body>
+</html>

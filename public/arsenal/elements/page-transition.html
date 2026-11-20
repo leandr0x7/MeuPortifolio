@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transição de Página em Escada (WAAPI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#efe9dc; --ink:#141414; --stair:#141414; --ease:cubic-bezier(.76,0,.24,1); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;transition:background .01s}
+a{color:inherit;text-decoration:none}
+nav{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,5vw,60px)}
+.logo{font-family:'Syne';font-weight:800;font-size:22px}
+.links{display:flex;gap:6px}
+.links a{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid transparent;transition:border-color .3s}
+.links a[aria-current=page]{border-color:currentColor}
+main{min-height:calc(100vh - 100px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,5vw,60px) 60px}
+main small{font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
+@media (max-width:520px){nav{gap:10px}.logo{font-size:18px}.links{gap:0}.links a{padding:6px 8px;font-size:13px}}
+main h1{font-family:'Syne';font-weight:800;font-size:clamp(2rem,8vw,10rem);line-height:.86;letter-spacing:-.04em;text-transform:uppercase;margin:14px 0 22px}
+main p{max-width:46ch;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.6;opacity:.8}
+/* elementos da página que entram em sequência depois da troca */
+[data-in]{opacity:0}
+
+/* ESCADA: 5 colunas fixas por cima de tudo */
+.stairs{position:fixed;inset:0;z-index:20;display:flex;pointer-events:none}
+.stairs i{flex:1;background:var(--stair);transform:scaleY(0)}
+.title{position:fixed;inset:0;z-index:21;display:grid;place-items:center;pointer-events:none;font-family:'Syne';font-weight:800;font-size:clamp(2rem,6vw,4.5rem);color:var(--bg);opacity:0;text-transform:uppercase;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#">Kinetic®</a>
+  <div class="links" id="links">
+    <a href="#inicio" aria-current="page">Início</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
+  </div>
+</nav>
+<main id="main"></main>
+<div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="title" id="title" aria-hidden="true"></div>
+
+<script>
+const PAGES = {
+  inicio:   { bg: '#efe9dc', ink: '#141414', tag: '01 — Estúdio', h: 'Ideias em<br>movimento', p: 'Criamos marcas e sites que se movem com intenção. Clique nos links do menu para ver a transição.' },
+  projetos: { bg: '#141414', ink: '#efe9dc', tag: '02 — Trabalhos', h: 'Projetos<br>recentes', p: 'Restaurantes, clínicas, escritórios e startups. Cada um com sua própria linguagem de movimento.' },
+  contato:  { bg: '#ff4f1f', ink: '#141414', tag: '03 — Fale com a gente', h: 'Vamos<br>conversar?', p: 'Conte sua ideia e retornamos em até 24 horas com uma proposta.' },
+};
+const main = document.getElementById('main'), title = document.getElementById('title');
+const cols = [...document.querySelectorAll('.stairs i')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(.76,0,.24,1)';   // easeInOutQuart: começa e termina devagar
+let busy = false;
+
+function render(key) {
+  const pg = PAGES[key];
+  document.body.style.background = pg.bg;
+  document.body.style.color = pg.ink;
+  document.documentElement.style.setProperty('--stair', pg.ink);
+  main.innerHTML = `<small data-in>${pg.tag}</small><h1 data-in>${pg.h}</h1><p data-in>${pg.p}</p>`;
+  document.querySelectorAll('#links a').forEach(a => a.hash === '#' + key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+
+// Conteúdo novo entra em stagger (Web Animations API: element.animate)
+function enter() {
+  return Promise.all([...main.querySelectorAll('[data-in]')].map((el, i) =>
+    el.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
+      { duration: reduce ? 1 : 900, delay: reduce ? 0 : i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' }).finished));
+}
+
+// Colunas: cobrem (scaleY 0→1, origem embaixo) → troca conteúdo → descobrem (1→0, origem em cima)
+const cover = () => Promise.all(cols.map((c, i) => c.animate(
+  [{ transform: 'scaleY(0)', transformOrigin: 'bottom' }, { transform: 'scaleY(1)', transformOrigin: 'bottom' }],
+  { duration: 550, delay: i * 60, easing: EASE, fill: 'forwards' }).finished));
+const uncover = () => Promise.all(cols.map((c, i) => c.animate(
+  [{ transform: 'scaleY(1)', transformOrigin: 'top' }, { transform: 'scaleY(0)', transformOrigin: 'top' }],
+  { duration: 550, delay: i * 60, easing: EASE, fill: 'forwards' }).finished));
+
+async function go(key) {
+  if (busy || !PAGES[key]) return;
+  busy = true;
+  if (!reduce) {
+    title.textContent = key;
+    title.style.color = PAGES[key].bg;
+    await cover();
+    title.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
+    await new Promise(r => setTimeout(r, 450));
+  }
+  render(key);
+  scrollTo(0, 0);
+  if (!reduce) await uncover();
+  await enter();
+  busy = false;
+}
+
+document.getElementById('links').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  e.preventDefault();
+  go(a.hash.slice(1));
+});
+
+// Primeira carga: página já coberta e descobre (efeito de "abrir cortina")
+render('inicio');
+if (reduce) enter();
+else { cols.forEach(c => c.style.transform = 'scaleY(1)'); uncover().then(enter); }
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Academia / Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --lime:#c6ff00; --white:#f5f5f5; --muted:#8a8a8a;
+  --display:'Anton',Impact,sans-serif; --sans:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --snap:cubic-bezier(.85,0,.15,1); /* easeInOutCirc: corte seco */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--white);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+
+.nav{width:100%;max-width:1280px;margin:0 auto;padding:24px clamp(20px,4vw,40px);display:flex;justify-content:space-between;align-items:center;animation:fade .8s ease both}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.02em}
+.logo span{color:var(--lime)}
+.links{display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.links a:hover{color:var(--lime)}
+@keyframes fade{from{opacity:0}}
+
+.wrap{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:clamp(10px,4vh,40px) clamp(20px,4vw,40px) 200px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.tag{font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--lime);animation:fade 1s ease .1s both}
+
+/* KINETIC TYPE: cada linha entra lateralmente com skew e "endireita" */
+h1{font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,14vw,11.5rem);line-height:.86;text-transform:uppercase;margin:18px 0 30px}
+h1>span{display:block;overflow:hidden}
+h1>span>span{display:block;animation:slideIn 1.1s var(--snap) both;animation-delay:var(--d)}
+h1>span:nth-child(odd)>span{--from:-110%}
+h1>span:nth-child(even)>span{--from:110%;color:var(--lime)}
+@keyframes slideIn{from{transform:translateX(var(--from)) skewX(-18deg)}}
+
+.cta{position:relative;display:inline-flex;align-items:center;gap:14px;background:var(--lime);color:#000;font-family:var(--display);font-size:clamp(1.1rem,1.6vw,1.35rem);letter-spacing:.04em;padding:18px 30px;transform:skewX(-10deg);transition:background .3s,transform .4s var(--ease);animation:pop .8s var(--ease) 1s both}
+.cta>span{display:inline-block;transform:skewX(10deg)}
+.cta .arr{transition:transform .35s var(--ease)}
+.cta:hover{background:var(--white);transform:skewX(-10deg) translateY(-3px)}
+.cta:hover .arr{transform:skewX(10deg) translateX(6px)}
+/* entrada usa a propriedade "translate" (separada de transform) para não brigar com o hover */
+@keyframes pop{from{opacity:0;translate:0 20px}}
+
+/* STATS laterais com count-up */
+.stats{display:grid;gap:20px;animation:fade 1s ease 1.2s both}
+.stat{border-left:3px solid var(--lime);padding:4px 0 4px 18px}
+.stat strong{font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;line-height:1}
+.stat small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+/* ECG: segmento de traço correndo pelo path em loop */
+.ecg{border:1px solid #222;border-radius:12px;padding:14px 16px;background:#111;width:220px}
+.ecg div{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.ecg b{color:var(--lime);font-family:var(--display);font-size:20px;font-weight:400;letter-spacing:0}
+.ecg svg{width:100%;height:46px;margin-top:6px}
+.ecg path{fill:none;stroke:var(--lime);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:.35 .65;animation:pulse 1.6s linear infinite;filter:drop-shadow(0 0 4px var(--lime))}
+@keyframes pulse{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* FAIXAS inclinadas com marquee em direções opostas */
+.bands{position:absolute;left:0;right:0;bottom:40px;height:170px;z-index:-1}
+.band{position:absolute;left:-10%;width:120%;overflow:hidden;padding:14px 0}
+.band-1{bottom:20px;background:var(--lime);color:#000;transform:rotate(-4deg)}
+.band-2{bottom:46px;transform:rotate(3deg);background:#141414;border-block:1px solid #262626}
+.track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.band-2 .track{animation-direction:reverse;animation-duration:32s}
+.track span{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2.2rem);text-transform:uppercase;padding-right:34px;white-space:nowrap}
+.band-2 span{color:transparent;-webkit-text-stroke:1px #5a5a5a}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+@media (max-width:860px){
+  .links{display:none}
+  .wrap{grid-template-columns:1fr;padding-bottom:210px}
+  .stats{grid-template-columns:1fr 1fr}
+  .ecg{width:auto;grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <nav class="nav">
+    <a class="logo" href="#">IRON<span>BOX</span></a>
+    <div class="links"><a href="#">Modalidades</a><a href="#">Planos</a><a href="#">Coaches</a><a href="#">Unidades</a></div>
+  </nav>
+
+  <div class="wrap">
+    <div>
+      <p class="tag">ACADEMIA • CROSS • FUNCIONAL</p>
+      <h1 aria-label="Supere seus limites">
+        <span aria-hidden="true"><span style="--d:.15s">Supere</span></span>
+        <span aria-hidden="true"><span style="--d:.3s">seus</span></span>
+        <span aria-hidden="true"><span style="--d:.45s">limites</span></span>
+      </h1>
+      <a class="cta" href="#"><span>AULA EXPERIMENTAL GRÁTIS</span><span class="arr">→</span></a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong data-count="1500" data-prefix="+">0</strong><small>alunos ativos</small></div>
+      <div class="stat"><strong data-count="24" data-suffix="h">0</strong><small>aberto todos os dias</small></div>
+      <div class="ecg" aria-hidden="true">
+        <div><span>FREQUÊNCIA</span><b>142 BPM</b></div>
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path pathLength="1" d="M0 30 H40 L48 30 L54 8 L62 52 L70 20 L76 30 H120 L128 30 L134 8 L142 52 L150 20 L156 30 H200"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="bands" aria-hidden="true">
+    <div class="band band-2"><div class="track" data-dup><span>Força ✕ Foco ✕ Disciplina ✕ Resultado ✕</span></div></div>
+    <div class="band band-1"><div class="track" data-dup><span>Treino ✕ Força ✕ Foco ✕ Disciplina ✕</span></div></div>
+  </div>
+</section>
+
+<script>
+// Duplica o conteúdo das faixas até cobrir 2x a tela (loop sem emenda com translateX(-50%)).
+document.querySelectorAll('[data-dup]').forEach(t => {
+  const html = t.innerHTML;
+  for (let k = 0; k < 8 && t.scrollWidth < innerWidth * 1.4; k++) t.innerHTML += html;
+  t.innerHTML += t.innerHTML;
+});
+// COUNT-UP
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-count]').forEach(el => {
+  const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  const fmt = n => pre + Math.round(n).toLocaleString('pt-BR') + suf;
+  if (reduce) return el.textContent = fmt(end);
+  setTimeout(() => {
+    const t0 = performance.now();
+    requestAnimationFrame(function tick(now) {
+      const p = Math.min((now - t0) / 1800, 1);
+      el.textContent = fmt(end * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(tick);
+    });
+  }, 1200);
+});
+</script>
+</body>
+</html>

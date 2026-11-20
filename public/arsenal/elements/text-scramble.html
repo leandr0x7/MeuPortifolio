@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Scramble / Decode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#070b0a; --text:#d7ffe9; --muted:#4f6b5e; --acc:#3dffa2; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(61,255,162,.08),transparent 70%),var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;display:flex;flex-direction:column}
+/* scanlines sutis por cima de tudo */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+a{color:inherit;text-decoration:none}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,5vw,60px);font-size:13px}
+.brand{color:var(--acc);font-weight:700}
+.links{display:flex;gap:28px}
+.links a{color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--acc)}
+
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,90px) 80px}
+.prompt{font-size:13px;color:var(--muted);margin-bottom:18px}
+.prompt span{color:var(--acc)}
+h1{font-size:clamp(2rem,6vw,4.8rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;min-height:2.3em}
+/* caracteres "embaralhados" ficam com a cor de destaque e mais apagados */
+h1 .g{color:var(--acc);opacity:.6}
+.caret{display:inline-block;width:.55em;height:.9em;background:var(--acc);vertical-align:-.08em;margin-left:.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.desc{color:var(--muted);font-size:14px;max-width:56ch;line-height:1.7;margin-top:22px}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">~/studio</span>
+  <div class="links">
+    <a href="#" data-scramble>projetos</a><a href="#" data-scramble>serviços</a><a href="#" data-scramble>sobre</a><a href="#" data-scramble>contato</a>
+  </div>
+</nav>
+<main>
+  <p class="prompt"><span>$</span> ./status --live</p>
+  <h1><span id="phrase">Design que converte.</span><span class="caret" aria-hidden="true"></span></h1>
+  <p class="desc">Passe o mouse nos links do menu. Cada letra "decodifica" em um tempo aleatório até chegar ao texto final.</p>
+</main>
+
+<script>
+// Sem < > & na lista (vão para innerHTML).
+const CHARS = '!#$%*+-=?@^_~/\\|[]{}01';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Cada caractere ganha um início (s) e fim (e) aleatórios. Entre s e e ele mostra um símbolo aleatório.
+function scramble(el, next, dur = 1000) {
+  if (reduce) { el.textContent = next; return Promise.resolve(); }
+  const from = el.textContent, len = Math.max(from.length, next.length);
+  const q = Array.from({ length: len }, (_, i) => {
+    const s = Math.random() * dur * 0.4;
+    return { a: from[i] || '', b: next[i] || '', s, e: s + dur * 0.3 + Math.random() * dur * 0.3 };
+  });
+  const t0 = performance.now();
+  return new Promise(done => {
+    requestAnimationFrame(function frame(now) {
+      const t = now - t0;
+      let out = '', finished = 0;
+      for (const c of q) {
+        if (t >= c.e || c.b === ' ') { out += c.b; finished++; } // espaços ficam fixos: a linha continua quebrando entre palavras
+        else if (t >= c.s) out += `<span class="g">${CHARS[Math.random() * CHARS.length | 0]}</span>`;
+        else out += c.a;
+      }
+      el.innerHTML = out;
+      finished === len ? done() : requestAnimationFrame(frame);
+    });
+  });
+}
+
+// Loop das frases
+const phrases = ['Design que converte.', 'Código que impressiona.', 'Motion que vende.', 'Sites que trabalham por você.'];
+const el = document.getElementById('phrase');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  for (let i = 1; ; i = (i + 1) % phrases.length) {
+    await wait(2200);
+    await scramble(el, phrases[i], 1100);
+  }
+})();
+
+// Hover nos links
+document.querySelectorAll('[data-scramble]').forEach(a => {
+  const text = a.textContent;
+  let busy = false;
+  a.addEventListener('mouseenter', async () => {
+    if (busy) return;
+    busy = true;
+    await scramble(a, text, 500);
+    busy = false;
+  });
+});
+</script>
+</body>
+</html>

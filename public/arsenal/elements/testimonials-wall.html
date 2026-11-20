@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural de Depoimentos em Colunas Infinitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#f6f5f1; --card:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e6df; --star:#f5a524; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 20px}
+.head{text-align:center;margin-bottom:36px}
+.head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.4rem,5.4vw,4.2rem);letter-spacing:-.02em;line-height:1}
+.head h2 em{color:#c2410c}
+.head p{color:var(--muted);margin-top:12px;font-size:15px}
+.head p b{color:var(--ink)}
+
+/* MURAL: colunas com altura fixa + máscara em cima/embaixo */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:min(1100px,100%);height:620px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+/* Cada coluna: cards duplicados + translateY(-50%) em loop. Velocidades diferentes dão profundidade. */
+.col{display:flex;flex-direction:column;animation:up var(--dur) linear infinite}
+.col.down{animation-direction:reverse}
+.wall:hover .col{animation-play-state:paused}
+@keyframes up{to{transform:translateY(-50%)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 8px 24px -18px rgba(0,0,0,.25)}
+.stars{color:var(--star);letter-spacing:2px;font-size:14px}
+.card p{font-size:14.5px;line-height:1.6;margin:10px 0 16px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff}
+.who b{display:block;font-size:14px;font-weight:600}
+.who small{color:var(--muted);font-size:12.5px}
+
+@media (max-width:900px){.wall{grid-template-columns:1fr 1fr}.col:nth-child(3){display:none}}
+@media (max-width:560px){.wall{grid-template-columns:1fr}.col:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){.col{animation:none}.wall{height:auto;-webkit-mask-image:none;mask-image:none}}
+</style>
+</head>
+<body>
+<div class="head">
+  <h2>Quem contratou, <em>recomenda</em></h2>
+  <p><b>★ 4,9/5</b> de média em 380 avaliações</p>
+</div>
+
+<div class="wall">
+  <div class="col" style="--dur:38s">
+    <article class="card"><div class="stars">★★★★★</div><p>O site novo dobrou os agendamentos pelo WhatsApp no primeiro mês. Atendimento impecável.</p><div class="who"><span class="av" style="background:#c2410c">CM</span><div><b>Dra. Camila Martins</b><small>Clínica de estética</small></div></div></article>
+    <article class="card"><div class="stars">★★★★★</div><p>Ficou exatamente com a cara do restaurante. Os clientes elogiam o cardápio online toda semana.</p><div class="who"><span class="av" style="background:#15803d">RF</span><div><b>Rafael Ferreira</b><small>Osteria Nonna</small></div></div></article>
+    <article class="card"><div class="stars">★★★★★</div><p>Profissionalismo do começo ao fim. Entregou antes do prazo e explicou tudo com paciência.</p><div class="who"><span class="av" style="background:#1d4ed8">AL</span><div><b>André Lima</b><small>Advogado tributarista</small></div></div></article>
+  </div>
+  <div class="col down" style="--dur:46s">
+    <article class="card"><div class="stars">★★★★★</div><p>As animações deixaram a página muito mais premium. Nossa taxa de conversão subiu 38%.</p><div class="who"><span class="av" style="background:#7c3aed">JS</span><div><b>Juliana Souza</b><small>Fundadora, Nexa</small></div></div></article>
+    <article class="card"><div class="stars">★★★★★</div><p>Recebo alunos novos toda semana vindos do Google. Melhor investimento que fiz na academia.</p><div class="who"><span class="av" style="background:#0f172a">TB</span><div><b>Thiago Barros</b><small>Iron Box</small></div></div></article>
+    <article class="card"><div class="stars">★★★★★</div><p>Rápido, bonito e funciona perfeito no celular. Recomendo de olhos fechados.</p><div class="who"><span class="av" style="background:#be185d">PM</span><div><b>Patrícia Moura</b><small>Loja de moda</small></div></div></article>
+  </div>
+  <div class="col" style="--dur:42s">
+    <article class="card"><div class="stars">★★★★★</div><p>Meu lançamento vendeu 3x mais com a página nova. O contador e o vídeo fizeram diferença.</p><div class="who"><span class="av" style="background:#ea580c">LC</span><div><b>Lucas Carvalho</b><small>Infoprodutor</small></div></div></article>
+    <article class="card"><div class="stars">★★★★★</div><p>O consultório ganhou outra imagem. Pacientes chegam dizendo que viram o site.</p><div class="who"><span class="av" style="background:#0891b2">BR</span><div><b>Dr. Bruno Rocha</b><small>Odontologia</small></div></div></article>
+    <article class="card"><div class="stars">★★★★★</div><p>Sabe o que faz. Sugeriu melhorias que eu nem tinha pensado e o resultado ficou incrível.</p><div class="who"><span class="av" style="background:#4d7c0f">MA</span><div><b>Marina Alves</b><small>Imobiliária Vértice</small></div></div></article>
+  </div>
+</div>
+
+<script>
+// 1) repete os cards até a coluna ser mais alta que o mural (máx. 4x, evita loop em coluna oculta)
+// 2) duplica tudo (cópia escondida dos leitores de tela) para o loop de -50% sem emenda.
+const wall = document.querySelector('.wall');
+document.querySelectorAll('.col').forEach(col => {
+  const items = [...col.children];
+  for (let k = 0; k < 4 && col.scrollHeight < wall.clientHeight; k++) items.forEach(n => col.append(n.cloneNode(true)));
+  [...col.children].forEach(card => {
+    const c = card.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    col.append(c);
+  });
+});
+</script>
+</body>
+</html>

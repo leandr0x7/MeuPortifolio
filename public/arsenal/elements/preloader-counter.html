@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preloader com Contador e Abertura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#efeae0; --ink:#121212; --acc:#ff5b2e; --ease:cubic-bezier(.76,0,.24,1); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow:hidden}
+/* SITE por baixo */
+.site{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,60px)}
+.site h1{font-family:'Syne';font-weight:800;font-size:clamp(3.4rem,12vw,10.5rem);line-height:.86;letter-spacing:-.04em;text-transform:uppercase}
+.site h1 span{display:block;overflow:hidden}
+.site h1 span span{display:block;transform:translateY(105%)}
+.site p{max-width:42ch;margin-top:22px;line-height:1.6;opacity:0}
+.replay{position:fixed;top:20px;right:20px;z-index:1;font-size:13px;border:1px solid rgba(0,0,0,.15);border-radius:999px;padding:8px 14px;background:transparent;cursor:pointer}
+
+/* PRELOADER: duas metades que se separam no final */
+.loader{position:fixed;inset:0;z-index:10;pointer-events:none}
+.half{position:absolute;left:0;right:0;height:50.5%;background:var(--ink)}
+.half.t{top:0}.half.b{bottom:0}
+.ui{position:absolute;inset:0;color:#f2efe8;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vw,60px)}
+.word{height:1.3em;overflow:hidden;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8b877f}
+.word span{display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.count{font-family:'Syne';font-weight:800;font-size:clamp(5rem,22vw,18rem);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums;align-self:flex-end;overflow:hidden}
+.count b{display:block;font-weight:inherit}
+.line{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+</style>
+</head>
+<body>
+<main class="site">
+  <h1><span><span>Estúdio</span></span><span><span>Kinetic</span></span></h1>
+  <p>Depois do preloader, o site entra em cena. Use um loader quando houver algo pesado para carregar — e mantenha-o curto.</p>
+</main>
+<button class="replay" id="replay">↻ Repetir</button>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="half t"></div><div class="half b"></div>
+  <div class="ui">
+    <div class="word"><span id="words"><span>Carregando ideias</span><span>Ajustando pixels</span><span>Afinando o motion</span><span>Quase lá</span></span></div>
+    <div class="count"><b id="num">0</b></div>
+  </div>
+  <i class="line" id="line"></i>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(.76,0,.24,1)', OUT = 'cubic-bezier(.16,1,.3,1)';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// Progresso SIMULADO em saltos irregulares (num site real, ligue ao carregamento das imagens/fontes)
+async function progress() {
+  let p = 0;
+  while (p < 100) {
+    p = Math.min(100, p + Math.ceil(Math.random() * 12));
+    $('num').textContent = p;
+    $('line').style.transform = `scaleX(${p / 100})`;
+    $('words').style.transform = `translateY(-${Math.min(3, Math.floor(p / 26)) * 1.3}em)`;
+    await wait(90 + Math.random() * 140);
+  }
+}
+
+async function run() {
+  if (run.busy) return;                       // ignora "Repetir" no meio da animação
+  run.busy = true;
+  try { await play(); } finally { run.busy = false; }
+}
+async function play() {
+  const loader = $('loader'), ui = loader.querySelector('.ui');
+  const heads = [...document.querySelectorAll('.site h1 span span')], para = document.querySelector('.site p');
+  loader.style.display = ''; ui.style.opacity = 1;
+  heads.forEach(h => h.style.transform = 'translateY(105%)'); para.style.opacity = 0;
+  $('num').textContent = 0; $('line').style.transform = 'scaleX(0)'; $('words').style.transform = '';
+  [...loader.querySelectorAll('.half'), ...heads, para].forEach(el => el.getAnimations().forEach(a => a.cancel())); // zera o replay
+  if (reduce) { loader.style.display = 'none'; heads.forEach(h => h.style.transform = 'none'); para.style.opacity = 1; return; }
+
+  await progress();
+  await wait(250);
+  // 1) número sai por cima  2) metades se abrem  3) título do site sobe
+  await $('num').animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 600, easing: EASE, fill: 'forwards' }).finished;
+  ui.style.opacity = 0;
+  const [t, b] = loader.querySelectorAll('.half');
+  const open = { duration: 1000, easing: EASE, fill: 'forwards' };
+  t.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], open);
+  const done = b.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], open).finished;
+  heads.forEach((h, i) => h.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1100, delay: 400 + i * 110, easing: OUT, fill: 'forwards' }));
+  para.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 800, easing: OUT, fill: 'forwards' });
+  await done;
+  $('num').getAnimations().forEach(a => a.cancel());
+  loader.style.display = 'none';
+}
+$('replay').addEventListener('click', run);
+run();
+</script>
+</body>
+</html>

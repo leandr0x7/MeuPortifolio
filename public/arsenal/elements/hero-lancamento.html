@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Lançamento — Infoproduto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0614; --text:#f6f2ff; --muted:#a69cbc; --a:#ff6a3d; --b:#ff2e88; --c:#8b5cf6;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(139,92,246,.28),transparent 70%),var(--bg);color:var(--text);font-family:'Sora',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* BARRA DE URGÊNCIA com contagem regressiva */
+.bar{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(90deg,var(--a),var(--b));font-size:13px;font-weight:600;animation:drop .8s var(--ease) both}
+@keyframes drop{from{transform:translateY(-100%)}}
+.timer{display:flex;gap:6px}
+.timer span{background:rgba(0,0,0,.25);border-radius:6px;padding:3px 8px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums;overflow:hidden}
+.timer b{display:inline-block}
+.timer b.tick{animation:tick .45s var(--ease)}
+@keyframes tick{from{transform:translateY(-70%);opacity:0}}
+
+.hero{max-width:1000px;margin:0 auto;padding:clamp(40px,7vh,80px) 20px 70px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a}
+
+h1{font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.06;letter-spacing:-.04em;font-weight:800;margin:24px 0 18px;max-width:18ch}
+/* TEXTO GRADIENTE ANIMADO: background 200% deslizando */
+.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:300% 0}}
+.sub{color:var(--muted);font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.65;max-width:56ch}
+.in{animation:rise 1s var(--ease) both;animation-delay:var(--d)}
+/* "translate" é independente de "transform": a entrada não trava o hover do botão */
+@keyframes rise{from{opacity:0;translate:0 22px}}
+
+/* VSL: player com anéis de "ripple" pulsando */
+.vsl{position:relative;width:min(760px,100%);aspect-ratio:16/9;margin:40px 0 34px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%,rgba(255,46,136,.35),transparent 50%),radial-gradient(circle at 75% 70%,rgba(139,92,246,.45),transparent 55%),#140b24;box-shadow:0 40px 100px -40px rgba(255,46,136,.6)}
+.vsl::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.vsl-label{position:absolute;top:16px;left:16px;font-size:12px;font-weight:600;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.play{position:relative;width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.play::before,.play::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ripple 2.4s var(--ease) infinite}
+.play::after{animation-delay:1.2s}
+@keyframes ripple{from{transform:scale(1);opacity:.7}to{transform:scale(1.9);opacity:0}}
+.play svg{margin-left:5px}
+.vsl:hover .play{transform:scale(1.08)}
+
+/* CTA com "glow" pulsando (box-shadow) */
+.cta{display:inline-flex;align-items:center;gap:12px;padding:20px 40px;border-radius:14px;font-weight:800;font-size:clamp(1rem,1.6vw,1.2rem);letter-spacing:.02em;background:linear-gradient(90deg,var(--a),var(--b));animation:glow 2s ease-in-out infinite;transition:transform .3s var(--ease)}
+.cta:hover{transform:translateY(-3px) scale(1.02)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,46,136,.55),0 18px 40px -14px rgba(255,46,136,.7)}50%{box-shadow:0 0 0 12px rgba(255,46,136,0),0 18px 50px -10px rgba(255,46,136,.9)}}
+.safe{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* AVATARES empilhados com pop escalonado */
+.proof{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:14px;color:var(--muted)}
+.proof b{color:var(--text)}
+.avatars{display:flex}
+.avatars span{width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;animation:pop .6s var(--ease) both;animation-delay:calc(1.4s + var(--i) * 90ms)}
+.avatars span:first-child{margin-left:0}
+@keyframes pop{from{transform:scale(0)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span>🔥 TURMA 07 · inscrições encerram em</span>
+  <div class="timer" aria-live="off">
+    <span><b data-u="d">00</b>d</span><span><b data-u="h">00</b>h</span><span><b data-u="m">00</b>m</span><span><b data-u="s">00</b>s</span>
+  </div>
+</div>
+
+<section class="hero">
+  <p class="pill in" style="--d:.2s"><i></i>Método validado por +2.300 alunos</p>
+  <h1 class="in" style="--d:.35s">Do zero ao seu <span class="grad">primeiro cliente</span> em 30 dias</h1>
+  <p class="sub in" style="--d:.5s">O passo a passo completo para criar, posicionar e vender seu serviço digital — mesmo sem audiência e sem experiência.</p>
+
+  <a class="vsl in" style="--d:.7s" href="#" aria-label="Assistir vídeo de apresentação">
+    <span class="vsl-label">▶ Assista antes que saia do ar</span>
+    <span class="play"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M26 15 0 30V0z" fill="#0b0614"/></svg></span>
+  </a>
+
+  <a class="cta in" style="--d:.9s" href="#">QUERO MINHA VAGA <span aria-hidden="true">→</span></a>
+  <p class="safe in" style="--d:1s">🔒 Pagamento seguro · Garantia incondicional de 7 dias</p>
+
+  <div class="proof in" style="--d:1.2s">
+    <div class="avatars" aria-hidden="true">
+      <span style="--i:0;background:linear-gradient(135deg,#ff6a3d,#ff2e88)">MA</span>
+      <span style="--i:1;background:linear-gradient(135deg,#8b5cf6,#22d3ee)">JP</span>
+      <span style="--i:2;background:linear-gradient(135deg,#3dff9a,#22d3ee);color:#0b0614">LC</span>
+      <span style="--i:3;background:linear-gradient(135deg,#ffd23f,#ff6a3d);color:#0b0614">RS</span>
+      <span style="--i:4;background:linear-gradient(135deg,#ff2e88,#8b5cf6)">+</span>
+    </div>
+    <p><b>+2.300 alunos</b> já começaram</p>
+  </div>
+</section>
+
+<script>
+// CONTAGEM REGRESSIVA: alvo fixo a partir do carregamento. Cada unidade que muda reinicia a animação "tick".
+const target = Date.now() + ((3 * 24 + 14) * 3600 + 22 * 60 + 9) * 1000;
+const els = Object.fromEntries([...document.querySelectorAll('[data-u]')].map(el => [el.dataset.u, el]));
+const pad = n => String(n).padStart(2, '0');
+function update() {
+  const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  const vals = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+  for (const u in vals) {
+    const el = els[u], v = pad(vals[u]);
+    if (el.textContent === v) continue;
+    el.textContent = v;
+    el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); // reflow força reiniciar a animação
+  }
+}
+update();
+setInterval(update, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar que vira Pílula + Menu Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#fbfbf9; --ink:#111; --muted:#76746e; --acc:#ff4f1f; --ease:cubic-bezier(.16,1,.3,1); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+
+/* NAV: fixa no topo. Ao rolar (.scrolled) encolhe para uma pílula flutuante com vidro fosco.
+   Ao rolar pra baixo rápido (.hide) some; ao subir, volta. */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 16px;transition:transform .5s var(--ease)}
+.nav.hide{transform:translateY(-120%)}
+.inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px 8px;border:1px solid transparent;border-radius:999px;
+  transition:max-width .7s var(--ease),margin-top .7s var(--ease),padding .7s var(--ease),background .5s,border-color .5s,box-shadow .5s}
+.nav.scrolled .inner{max-width:720px;margin-top:12px;padding:10px 10px 10px 22px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(160%);border-color:rgba(0,0,0,.08);box-shadow:0 12px 30px -16px rgba(0,0,0,.25)}
+/* a barra fica acima do menu aberto (para o X continuar clicável) e perde o vidro */
+.inner{position:relative;z-index:60}
+.nav.open .inner{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+.nav.open .logo{color:#fff}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;transition:color .4s}
+.logo i{width:18px;height:18px;border-radius:50%;background:var(--acc)}
+
+/* LINKS com "pílula" de hover que desliza entre eles (JS mede posição e largura) */
+.links{position:relative;display:flex}
+.links a{position:relative;z-index:1;padding:8px 14px;font-size:14.5px;font-weight:500;color:var(--muted);transition:color .3s}
+.links a:hover{color:var(--ink)}
+.hl{position:absolute;top:0;left:0;height:100%;border-radius:999px;background:rgba(0,0,0,.06);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+.links:hover .hl{opacity:1}
+.cta{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px}
+
+/* HAMBÚRGUER → X: duas barras que se encontram no centro e giram */
+.burger{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;position:relative;z-index:60}
+.burger span{position:absolute;left:13px;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .5s var(--ease)}
+.burger span:first-child{transform:translateY(-4px)}
+.burger span:last-child{transform:translateY(4px)}
+.open .burger span:first-child{transform:rotate(45deg)}
+.open .burger span:last-child{transform:rotate(-45deg)}
+
+/* MENU MOBILE: círculo que expande a partir do botão (clip-path) + links em stagger */
+.menu{position:fixed;inset:0;z-index:55;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;
+  clip-path:circle(0 at calc(100% - 46px) 46px);transition:clip-path .8s var(--ease);visibility:hidden}
+.open .menu{clip-path:circle(150% at calc(100% - 46px) 46px);visibility:visible}
+.menu a{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:700;letter-spacing:-.04em;overflow:hidden}
+.menu a span{display:block;transform:translateY(110%);transition:transform .7s var(--ease)}
+.open .menu a span{transform:none;transition-delay:calc(.2s + var(--i) * 70ms)}
+
+/* conteúdo de exemplo para ter scroll */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:0 20px}
+.hero h1{font-size:clamp(2.8rem,8vw,6.5rem);letter-spacing:-.055em;line-height:.95;font-weight:700}
+.hero p{color:var(--muted);margin-top:16px}
+.block{max-width:1100px;margin:0 auto 24px;height:60vh;border-radius:28px;background:linear-gradient(135deg,#efede7,#e4e1d8);display:grid;place-items:center;color:var(--muted);font-weight:500}
+
+@media (max-width:760px){.links,.cta{display:none}.burger{display:block}.nav.scrolled .inner{padding:8px 8px 8px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="inner">
+    <a class="logo" href="#"><i></i>Forma</a>
+    <nav class="links" id="links"><span class="hl" id="hl"></span><a href="#">Serviços</a><a href="#">Projetos</a><a href="#">Sobre</a><a href="#">Blog</a></nav>
+    <a class="cta" href="#">Orçamento</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu">
+    <a href="#" style="--i:0"><span>Serviços</span></a><a href="#" style="--i:1"><span>Projetos</span></a><a href="#" style="--i:2"><span>Sobre</span></a><a href="#" style="--i:3"><span>Contato</span></a>
+  </nav>
+</header>
+
+<section class="hero"><div><h1>Role a página<br>e veja a navbar</h1><p>Ela encolhe, flutua, some ao descer e volta ao subir.</p></div></section>
+<div class="block">Seção de exemplo</div>
+<div class="block">Seção de exemplo</div>
+<div class="block">Seção de exemplo</div>
+
+<script>
+const nav = document.getElementById('nav');
+// SCROLL: pílula depois de 40px; esconde ao descer (passado 400px) e mostra ao subir
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  nav.classList.toggle('scrolled', y > 40);
+  nav.classList.toggle('hide', y > 400 && y > lastY && !nav.classList.contains('open'));
+  lastY = y;
+}, { passive: true });
+
+// HOVER: a pílula cinza viaja até o link sob o mouse
+const links = document.getElementById('links'), hl = document.getElementById('hl');
+links.querySelectorAll('a').forEach(a => a.addEventListener('mouseenter', () => {
+  hl.style.width = a.offsetWidth + 'px';
+  hl.style.transform = `translateX(${a.offsetLeft}px)`;
+}));
+
+// MENU MOBILE
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+</script>
+</body>
+</html>

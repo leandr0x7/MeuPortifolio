@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack de 8 Micro-interações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#f3f2ee; --cell:#fff; --line:#e4e2db; --ink:#151515; --muted:#8a877f; --acc:#ff4f6d; --blue:#3b82f6; --green:#16a34a;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;display:grid;place-items:center;padding:40px 20px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;width:min(1100px,100%)}
+.cell{background:var(--cell);min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:22px;transition:background .5s}
+.cap{font:500 11px 'JetBrains Mono',monospace;color:var(--muted)}
+.cap b{color:var(--acc);font-weight:500}
+
+/* 01 LIKE: coração dá "pop", anel expande e 8 partículas explodem em círculo */
+.like{display:flex;align-items:center;gap:10px;font-weight:600}
+.heart{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.heart svg{width:30px;height:30px;transition:color .2s}
+.heart path{fill:transparent;stroke:#9a978f;stroke-width:2;transition:fill .2s,stroke .2s}
+.liked .heart path{fill:var(--acc);stroke:var(--acc)}
+.liked .heart svg{animation:hpop .5s var(--spring)}
+@keyframes hpop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.heart .ring{position:absolute;inset:4px;border-radius:50%;border:2px solid var(--acc);opacity:0}
+.liked.go .ring{animation:ring .5s ease-out}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+.heart i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--c);opacity:0}
+.liked.go .heart i{animation:burst .6s ease-out}
+@keyframes burst{from{transform:rotate(var(--a)) translateY(0) scale(1);opacity:1}to{transform:rotate(var(--a)) translateY(-30px) scale(0);opacity:0}}
+.count{font-variant-numeric:tabular-nums;min-width:30px}
+
+/* 02 TEMA: sol vira lua — máscara desliza para "morder" o círculo, raios giram e somem */
+.theme{width:64px;height:64px;border-radius:50%;background:#f6f5f1;display:grid;place-items:center;transition:background .5s}
+.theme svg{width:34px;height:34px;color:#f59e0b;transition:color .5s,transform .6s var(--ease)}
+.theme .body{transform-box:fill-box;transform-origin:center;transform:scale(.56);transition:transform .6s var(--ease)}
+.theme .mc{transform:translate(11px,-8px);transition:transform .6s var(--ease)}
+.theme .rays{transform-box:view-box;transform-origin:12px 12px;transition:transform .6s var(--ease),opacity .4s}
+.cell.dark{background:#15151a}
+.dark .theme{background:#26262e}
+.dark .theme svg{color:#c7d2fe;transform:rotate(-30deg)}
+.dark .theme .body{transform:scale(1)}
+.dark .theme .mc{transform:none}
+.dark .theme .rays{transform:rotate(90deg) scale(.4);opacity:0}
+.dark .cap{color:#8b8b95}
+
+/* 03 CHECKLIST: check se desenha e o texto é riscado por uma linha que cresce */
+.todo{list-style:none;display:grid;gap:10px;font-size:14px}
+.todo label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.todo input{position:absolute;opacity:0}
+.todo .box{width:20px;height:20px;border-radius:6px;border:1.5px solid #c9c6bd;display:grid;place-items:center;transition:background .25s,border-color .25s,transform .3s var(--spring)}
+.todo path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--ease) .08s}
+.todo .t{position:relative;transition:color .3s}
+.todo .t::after{content:'';position:absolute;left:0;right:0;top:52%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.todo input:checked+.box{background:var(--green);border-color:var(--green);transform:scale(1.1)}
+.todo input:checked+.box path{stroke-dashoffset:0}
+.todo input:checked~.t{color:var(--muted)}
+.todo input:checked~.t::after{transform:scaleX(1)}
+.todo input:focus-visible+.box{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 04 COPIAR: ícones empilhados trocam com escala/rotação + tooltip */
+.copy{position:relative;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);display:grid}
+.copy svg{grid-area:1/1;place-self:center;width:22px;height:22px;transition:transform .4s var(--spring),opacity .25s}
+.copy .ck{transform:scale(0) rotate(-45deg);opacity:0;color:var(--green)}
+.copy.done .cp{transform:scale(0) rotate(45deg);opacity:0}
+.copy.done .ck{transform:none;opacity:1}
+.copy .tip{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 6px;font-size:12px;font-weight:600;background:var(--ink);color:#fff;padding:5px 9px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .25s,translate .4s var(--spring);pointer-events:none}
+.copy.done .tip{opacity:1;translate:-50% 0}
+
+/* 05 SALVAR: bookmark enche de baixo pra cima (clip-path) e quica */
+.bm svg{width:40px;height:40px}
+.bm .fill{fill:var(--blue);clip-path:inset(100% 0 0 0);transition:clip-path .5s var(--ease)}
+.bm.on .fill{clip-path:inset(0)}
+.bm.on svg{animation:bounce .55s var(--spring)}
+@keyframes bounce{40%{transform:translateY(-8px) scaleY(1.08)}70%{transform:translateY(2px) scaleY(.95)}}
+
+/* 06 TOGGLE com squash: posição via "translate" (transition) e esticada via "scale" (keyframes) */
+.tg{width:68px;height:38px;border-radius:999px;background:#d9d6ce;padding:5px;transition:background .35s}
+.tg i{display:block;width:28px;height:28px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:translate .45s var(--spring)}
+.tg[aria-checked=true]{background:var(--green)}
+.tg[aria-checked=true] i{translate:30px 0}
+.tg.squash i{animation:squash .45s var(--ease)}
+@keyframes squash{40%{scale:1.4 .85}}
+
+/* 07 ENVIAR: aviãozinho decola, texto troca, avião volta pela esquerda */
+.send{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:600;padding:13px 22px;border-radius:999px;min-width:150px;justify-content:center}
+.send svg{width:18px;height:18px}
+.send.go svg{animation:plane 1.6s var(--ease) forwards}
+@keyframes plane{30%{transform:translate(90px,-40px) rotate(-20deg);opacity:0}31%{transform:translate(-90px,30px);opacity:0}100%{transform:none;opacity:1}}
+.send span{transition:opacity .2s}
+
+/* 08 DOWNLOAD: preenchimento proporcional ao progresso (--p) e estado final verde */
+.dl{position:relative;overflow:hidden;min-width:180px;padding:13px 20px;border-radius:14px;border:1.5px solid var(--ink);font-weight:600;font-variant-numeric:tabular-nums;transition:background .3s,border-color .3s}
+.dl .bar{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
+/* texto branco com "difference": fica preto sobre o branco e branco sobre a barra preta */
+.dl .lbl{position:relative;color:#fff;mix-blend-mode:difference}
+.dl.ok{background:var(--green);border-color:var(--green)}
+.dl.ok .bar{opacity:0}
+.dl.ok .lbl{mix-blend-mode:normal}
+
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="cell">
+    <button class="like" id="like" aria-pressed="false" aria-label="Curtir">
+      <span class="heart"><span class="ring"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-9C1.4 8 3.2 4.5 6.6 4.5c2 0 3.4 1.2 5.4 3.3 2-2.1 3.4-3.3 5.4-3.3 3.4 0 5.2 3.5 3.8 6.5C19 15.6 12 20 12 20z"/></svg></span>
+      <span class="count" id="likes">128</span>
+    </button>
+    <p class="cap"><b>01</b> like com explosão</p>
+  </div>
+  <div class="cell" id="themeCell">
+    <button class="theme" id="theme" aria-label="Alternar tema" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs><mask id="moon"><rect width="24" height="24" fill="#fff"/><circle class="mc" cx="17" cy="7" r="7" fill="#000"/></mask></defs>
+        <circle class="body" cx="12" cy="12" r="9" fill="currentColor" mask="url(#moon)"/>
+        <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g>
+      </svg>
+    </button>
+    <p class="cap"><b>02</b> sol ↔ lua</p>
+  </div>
+  <div class="cell">
+    <ul class="todo">
+      <li><label><input type="checkbox" checked><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path pathLength="1" d="M2 6.5 5 9l5-6"/></svg></span><span class="t">Criar o layout</span></label></li>
+      <li><label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path pathLength="1" d="M2 6.5 5 9l5-6"/></svg></span><span class="t">Animar o hero</span></label></li>
+      <li><label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path pathLength="1" d="M2 6.5 5 9l5-6"/></svg></span><span class="t">Publicar o site</span></label></li>
+    </ul>
+    <p class="cap"><b>03</b> checklist que risca</p>
+  </div>
+  <div class="cell">
+    <button class="copy" id="copy" aria-label="Copiar link">
+      <svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+      <svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>
+      <span class="tip" role="status">Copiado!</span>
+    </button>
+    <p class="cap"><b>04</b> copiar → check</p>
+  </div>
+  <div class="cell">
+    <button class="bm" id="bm" aria-label="Salvar" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6 3h12v18l-6-4-6 4z"/><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="cap"><b>05</b> salvar com fill</p>
+  </div>
+  <div class="cell">
+    <button class="tg" id="tg" role="switch" aria-checked="false" aria-label="Notificações"><i></i></button>
+    <p class="cap"><b>06</b> toggle com squash</p>
+  </div>
+  <div class="cell">
+    <button class="send" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span id="sendTxt">Enviar</span></button>
+    <p class="cap"><b>07</b> enviar com avião</p>
+  </div>
+  <div class="cell">
+    <button class="dl" id="dl"><span class="bar" aria-hidden="true"></span><span class="lbl" id="dlTxt">↓ Baixar arquivo</span></button>
+    <p class="cap"><b>08</b> download com progresso</p>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+// 01 like: partículas posicionadas por ângulo (--a)
+const heart = document.querySelector('.heart');
+const COLORS = ['#ff4f6d', '#ffb02e', '#3b82f6', '#16a34a'];
+for (let i = 0; i < 8; i++) heart.insertAdjacentHTML('beforeend', `<i style="--a:${i * 45}deg;--c:${COLORS[i % 4]}"></i>`);
+$('like').addEventListener('click', () => {
+  const on = !$('like').classList.contains('liked');
+  $('like').classList.toggle('liked', on);
+  $('like').setAttribute('aria-pressed', on);
+  $('likes').textContent = 128 + on;
+  if (on) restart($('like'), 'go'); else $('like').classList.remove('go');
+});
+// 02 tema
+$('theme').addEventListener('click', () => {
+  const dark = $('themeCell').classList.toggle('dark');
+  $('theme').setAttribute('aria-pressed', dark);
+});
+// 04 copiar
+$('copy').addEventListener('click', () => {
+  navigator.clipboard?.writeText(location.href).catch(() => {});
+  $('copy').classList.add('done');
+  clearTimeout($('copy').t); $('copy').t = setTimeout(() => $('copy').classList.remove('done'), 1500);
+});
+// 05 salvar
+$('bm').addEventListener('click', () => {
+  const on = $('bm').classList.toggle('on');
+  $('bm').setAttribute('aria-pressed', on);
+});
+// 06 toggle
+$('tg').addEventListener('click', () => {
+  $('tg').setAttribute('aria-checked', $('tg').getAttribute('aria-checked') !== 'true');
+  restart($('tg'), 'squash');
+});
+// 07 enviar
+$('send').addEventListener('click', () => {
+  if ($('send').classList.contains('go')) return;
+  restart($('send'), 'go');
+  setTimeout(() => $('sendTxt').textContent = 'Enviado ✓', 450);
+  setTimeout(() => { $('send').classList.remove('go'); $('sendTxt').textContent = 'Enviar'; }, 2400);
+});
+// 08 download: progresso simulado com rAF
+$('dl').addEventListener('click', () => {
+  const dl = $('dl'); if (dl.classList.contains('run')) return;
+  dl.classList.add('run'); const t0 = performance.now();
+  requestAnimationFrame(function tick(now) {
+    const p = Math.min((now - t0) / 1800, 1);
+    dl.style.setProperty('--p', p);
+    $('dlTxt').textContent = Math.round(p * 100) + '%';
+    if (p < 1) return requestAnimationFrame(tick);
+    dl.classList.add('ok'); $('dlTxt').textContent = '✓ Concluído';
+    setTimeout(() => { dl.classList.remove('run', 'ok'); dl.style.setProperty('--p', 0); $('dlTxt').textContent = '↓ Baixar arquivo'; }, 1600);
+  });
+});
+</script>
+</body>
+</html>

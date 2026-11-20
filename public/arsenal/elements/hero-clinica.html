@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Clínica Estética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5efe6; --ink:#2a211d; --muted:#7a6a60; --rose:#c98f7c; --peach:#f2c7b0; --sage:#a9b5a0;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.nav{max-width:1200px;margin:0 auto;padding:24px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;animation:fade 1s var(--ease) both}
+.logo{font-family:var(--serif);font-size:28px;font-style:italic;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.links{display:flex;gap:32px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.nav-cta{font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+.hero{max-width:1200px;margin:0 auto;padding:clamp(24px,6vh,70px) clamp(20px,4vw,40px) 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.eyebrow span{width:36px;height:1px;background:var(--rose);transform-origin:left;animation:line 1.2s var(--ease) .1s both}
+@keyframes line{from{transform:scaleX(0)}}
+
+/* HEADLINE por linhas: cada linha é uma máscara (overflow hidden) e o texto sobe de baixo */
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.6vw,5.8rem);line-height:.98;letter-spacing:-.02em;margin:22px 0 26px}
+h1 em{color:var(--rose)}
+h1>span{display:block;overflow:hidden;padding-bottom:.06em}
+h1>span>span{display:block;transform:translateY(110%);animation:up 1.2s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes up{to{transform:none}}
+
+.lead{font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.7;color:var(--muted);max-width:44ch}
+.reveal{opacity:0;transform:translateY(16px);animation:rise 1s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+
+.ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:34px}
+/* BOTÃO: fundo rosé sobe de baixo (scaleY) + seta desliza */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:17px 30px;border-radius:999px;font-weight:600;font-size:15px;isolation:isolate}
+.btn::before{content:'';position:absolute;inset:0;background:var(--rose);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::before{transform:scaleY(1)}
+.btn .arr{transition:transform .45s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.rating{font-size:14px;color:var(--muted)}
+.rating b{color:var(--ink)}
+
+/* VISUAL */
+.visual{position:relative;aspect-ratio:1/1.08;max-width:520px;width:100%;justify-self:center}
+/* BLOB: revela com clip-path circular e depois "respira" mudando o border-radius */
+.blob{position:absolute;inset:4%;background:radial-gradient(circle at 30% 25%,#fff6ee 0,transparent 40%),radial-gradient(circle at 70% 75%,var(--rose) 0,transparent 55%),linear-gradient(150deg,var(--peach),#e9b39d 60%,var(--rose));
+  animation:reveal 1.6s var(--ease) .3s both, morph 14s ease-in-out infinite;box-shadow:0 40px 80px -30px rgba(201,143,124,.6)}
+.blob-2{inset:auto -2% 6% auto;width:34%;aspect-ratio:1;background:linear-gradient(140deg,var(--sage),#d7dccf);opacity:.85;animation:reveal 1.4s var(--ease) .6s both, morph 11s ease-in-out -4s infinite;box-shadow:none}
+@keyframes reveal{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes morph{
+  0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}
+  33%{border-radius:63% 37% 45% 55% / 55% 38% 62% 45%}
+  66%{border-radius:38% 62% 34% 66% / 62% 58% 42% 38%}
+}
+/* ROSTO em line-art: o traço se desenha com stroke-dashoffset */
+.face{position:absolute;left:24%;top:12%;width:46%;height:76%;overflow:visible}
+.face path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s var(--ease) 1s forwards;opacity:.9}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* CARDS flutuantes: entram com "pop" e depois flutuam (bob) com delays diferentes */
+.float{position:absolute;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(42,33,29,.35);font-size:14px;
+  animation:pop .9s var(--ease) var(--d) both, bob 6s ease-in-out calc(var(--d) + .9s) infinite}
+.float b{display:block;font-weight:600}
+.float small{color:var(--muted);font-size:12px}
+.float .num{font-family:var(--serif);font-size:34px;line-height:1;color:var(--rose)}
+.f1{left:-6%;top:20%;--d:1.3s}
+.f2{right:-4%;top:46%;--d:1.5s}
+.f3{left:6%;bottom:4%;--d:1.7s;font-weight:600;border-radius:999px;padding:11px 18px}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.85)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+@media (max-width:860px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr}
+  .visual{max-width:420px}
+  .f1{left:0}.f2{right:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="#">Lumière<small>estética avançada</small></a>
+  <div class="links"><a href="#">Tratamentos</a><a href="#">Resultados</a><a href="#">A clínica</a><a href="#">Contato</a></div>
+  <a class="nav-cta" href="#">Agendar</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow reveal" style="--d:.1s"><span></span>Clínica de estética avançada</p>
+    <h1 aria-label="Sua pele, na sua melhor versão.">
+      <span aria-hidden="true"><span style="--d:.2s">Sua pele,</span></span>
+      <span aria-hidden="true"><span style="--d:.32s"><em>na sua melhor</em></span></span>
+      <span aria-hidden="true"><span style="--d:.44s"><em>versão.</em></span></span>
+    </h1>
+    <p class="lead reveal" style="--d:.65s">Protocolos personalizados de harmonização, bioestimuladores e skincare clínico com resultados naturais — assinados por especialistas.</p>
+    <div class="ctas reveal" style="--d:.8s">
+      <a class="btn" href="#">Agendar avaliação <span class="arr">→</span></a>
+      <p class="rating"><b>★ 4,9</b> · +1.200 pacientes atendidas</p>
+    </div>
+  </div>
+
+  <div class="visual" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="blob blob-2"></div>
+    <svg class="face" viewBox="0 0 200 260">
+      <path pathLength="1" d="M140 18 C105 14 82 34 80 64 C79 78 76 86 70 96 C64 106 60 112 62 116 C64 120 70 120 74 121 C70 126 69 130 72 133 C70 136 71 140 75 143 C72 152 74 162 86 166 C96 169 100 176 100 196 L100 240"/>
+    </svg>
+    <div class="float f1"><b>Harmonização facial</b><small>resultado natural</small></div>
+    <div class="float f2"><span class="num">98%</span><br><small>de satisfação</small></div>
+    <div class="float f3">✦ Bioestimulador de colágeno</div>
+  </div>
+</section>
+</body>
+</html>

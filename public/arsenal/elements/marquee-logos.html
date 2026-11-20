@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Infinito de Logos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Playfair+Display:ital,wght@1,600&family=Space+Grotesk:wght@700&family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0f0f10; --text:#f4f4f5; --logo:#6d6d74; --gap:64px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:60px 0;overflow-x:hidden}
+.title{text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--logo);margin-bottom:18px}
+.title b{color:var(--text);font-weight:500}
+
+/* MÁSCARA nas bordas: os logos "somem" suavemente nas laterais */
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* TRILHO: conteúdo duplicado (JS) e animação até -50% = loop perfeito */
+.track{display:flex;width:max-content;animation:scroll var(--dur,40s) linear infinite}
+.marquee.reverse .track{animation-direction:reverse}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* margin-right (e não gap) → a metade do trilho fica exatamente igual à outra metade */
+.logo{display:flex;align-items:center;gap:10px;margin-right:var(--gap);color:var(--logo);font-size:26px;white-space:nowrap;transition:color .3s,transform .3s}
+.logo:hover{color:var(--text);transform:scale(1.06)}
+.logo svg{width:28px;height:28px}
+.f1{font-family:'Inter';font-weight:800;letter-spacing:-.04em}
+.f2{font-family:'Playfair Display';font-style:italic;font-weight:600}
+.f3{font-family:'Space Grotesk';font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:22px}
+.f4{font-family:'Syne';font-weight:800;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+</head>
+<body>
+<p class="title"><b>+500 empresas</b> confiam no nosso trabalho</p>
+
+<div class="marquee" style="--dur:38s">
+  <div class="track" data-dup>
+    <span class="logo f1"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>Northwind</span>
+    <span class="logo f2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 22 20H2z"/></svg>Lumen</span>
+    <span class="logo f3"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Vértice</span>
+    <span class="logo f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg>Órbita</span>
+    <span class="logo f1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v4H8v12H4z"/></svg>Kaizen</span>
+    <span class="logo f2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Polar</span>
+  </div>
+</div>
+
+<div class="marquee reverse" style="--dur:46s">
+  <div class="track" data-dup>
+    <span class="logo f4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12 12 2l10 10-10 10z"/></svg>Atlas</span>
+    <span class="logo f3"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="12" r="6"/><circle cx="16" cy="12" r="6" opacity=".5"/></svg>Nimbus</span>
+    <span class="logo f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 18 12 4l8 14"/></svg>Aurora</span>
+    <span class="logo f2"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="9"/></svg>Solaris</span>
+    <span class="logo f4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v18H3zM14 3h7v7h-7z"/></svg>Bloco</span>
+    <span class="logo f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 12h18M12 3v18"/></svg>Cruzeiro</span>
+  </div>
+</div>
+
+<script>
+// Duplica os itens (cópias ocultas para leitores de tela). Se a lista for curta, repete até cobrir a tela.
+document.querySelectorAll('[data-dup]').forEach(track => {
+  const items = [...track.children];
+  for (let k = 0; k < 6 && track.scrollWidth < innerWidth; k++) items.forEach(n => track.append(n.cloneNode(true)));
+  [...track.children].forEach(n => {
+    const c = n.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    track.append(c);
+  });
+});
+</script>
+</body>
+</html>
