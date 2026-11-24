@@ -101,6 +101,7 @@ h1, h2, h3, p { margin: 0; }
 .btn.white { background: #f3f3f6; color: #111; }
 .btn.danger { background: transparent; border-color: rgba(239, 106, 95, .5); color: var(--danger); font-weight: 500; }
 .btn.sm { min-height: 26px; padding: 0 10px; font-size: 11px; }
+#by-path { white-space: normal; text-align: left; padding-block: 5px; }
 .input, .select, textarea.input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-size: 12px; }
 .input:focus, .select:focus { border-color: var(--violet-line); outline: none; }
 .select { appearance: auto; }
