@@ -1,4 +1,5 @@
 {
+  "redirects": [{ "source": "/studio", "destination": "/studio/", "permanent": true }],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {

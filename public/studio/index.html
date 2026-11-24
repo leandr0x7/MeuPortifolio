@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Design OS · Vitrine</title>
+<meta name="description" content="Vitrine do Agent Design OS: estúdio de reels, carrosséis e motion com agente de IA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%236d3bd1'/%3E%3Cpath d='M12 4l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-1.8z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="grade-defs"></defs></svg>
+<div class="app">
+  <aside class="side" aria-label="Navegação">
+    <a class="brand" href="#home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg></span>
+      <span>Agent Design <em>OS</em></span>
+    </a>
+    <p class="side-eyebrow">Design OS</p>
+    <p class="side-group">Espaço de trabalho</p>
+    <nav>
+      <a data-route="home" style="--mark:#e06ac0" href="#home"><i class="ic" data-ic="grid"></i>Visão geral</a>
+      <a data-route="chat" style="--mark:#6a9bea" href="#chat"><i class="ic" data-ic="chat"></i>Chat</a>
+      <a data-route="agenda" style="--mark:#53c79b" href="#agenda"><i class="ic" data-ic="cal"></i>Agenda</a>
+      <a data-route="inbox" style="--mark:#53c79b" href="#inbox"><i class="ic" data-ic="inbox"></i>Inbox<span class="side-badge" id="inbox-badge" hidden></span></a>
+      <a data-route="memory" style="--mark:#53c79b" href="#memory"><i class="ic" data-ic="mem"></i>Memória</a>
+    </nav>
+    <button class="voice-card" id="voice-card" type="button">
+      <span class="voice-orb"></span>
+      <span class="voice-text"><b>Voz</b><small id="voice-state"><i></i>Desligado</small><small>Clique para conversar</small></span>
+    </button>
+    <p class="side-group">Criação</p>
+    <nav>
+      <a data-route="studio" style="--mark:#e8b53a" href="#studio"><i class="ic" data-ic="palette"></i>Studio</a>
+      <a data-route="carousel" style="--mark:#ee8a3c" href="#carousel"><i class="ic" data-ic="squares"></i>Carrosséis</a>
+      <a data-route="reels" style="--mark:#ef5a4f" href="#reels"><i class="ic" data-ic="film"></i>Reels</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumb"><span>Agent Design OS</span><span class="crumb-sep">/</span><span id="crumb-page"></span><i class="dot-ok"></i></div>
+      <div class="top-actions">
+        <a class="pill-btn" href="#chat"><i class="ic" data-ic="chat"></i>Chat</a>
+        <button class="pill-btn pill-voice" id="voice-top" type="button"><i class="ic" data-ic="mic"></i>Voz</button>
+        <button class="pill-btn icon-only" id="conn-btn" type="button" aria-label="Conexões"><i class="ic" data-ic="plug"></i></button>
+        <button class="theme-toggle" id="theme-btn" type="button" aria-label="Trocar tema claro ou escuro"><i></i></button>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <footer class="foot"><span><b>✓</b> Salvo neste computador</span><span>Agent Design OS · Ambiente independente</span></footer>
+  </div>
+</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="js/demo.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
