@@ -422,7 +422,9 @@ dialog.modal h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
 
 @media (max-width: 980px) {
   .app { grid-template-columns: 58px minmax(0, 1fr); }
-  .brand span:last-child, .side-eyebrow, .side-group, .voice-text, .side nav a { font-size: 0; }
+  .brand span:last-child, .side-eyebrow, .side-group, .voice-text, .side-badge { display: none; }
+  .side nav a { font-size: 0; }
+  .side { overflow-x: hidden; }
   .side nav a { justify-content: center; padding: 0; gap: 0; }
   .side nav a::before { display: none; }
   .voice-card { padding: 7px; justify-content: center; }
