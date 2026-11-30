@@ -8,6 +8,7 @@ import ProjectPage from './pages/ProjectPage'
 import OrcamentoPage from './pages/OrcamentoPage'
 import CriarOrcamentoPage from './pages/CriarOrcamentoPage'
 import PropostaPage from './pages/PropostaPage'
+import PainelPage from './pages/PainelPage'
 import SiteChrome from './components/folio/SiteChrome'
 import { projects } from './data/projects'
 
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/orcamento" element={<OrcamentoPage />} />
           <Route path="/criar-orcamento" element={<CriarOrcamentoPage />} />
           <Route path="/proposta" element={<PropostaPage />} />
+          <Route path="/painel" element={<PainelPage />} />
           {projects.map((project) => (
             <Route
               key={project.slug}

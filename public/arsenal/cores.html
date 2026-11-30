@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal — Cores por nicho</title>
+<meta name="description" content="Paletas de cores prontas para sites de cada nicho, com prévia ao vivo, teste de contraste e CSS para copiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+  .pal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px 22px}
+  .pal{animation:cardIn .6s var(--ease) both;animation-delay:calc(var(--i) * 25ms);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+
+  /* prévia: um mini-site pintado só com as 6 cores da paleta */
+  .mini{background:var(--c-bg);color:var(--c-text);padding:16px 18px 18px;font-family:var(--ui)}
+  .mini-nav{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--c-muted)}
+  .mini-nav b{color:var(--c-text);font:700 13px var(--display);letter-spacing:-.02em}
+  .mini-nav i{width:9px;height:9px;border-radius:3px;background:var(--c-primary);display:inline-block;margin-right:6px;vertical-align:-1px}
+  .mini-tag{display:inline-block;margin-top:16px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c-accent)}
+  .mini h3{font:650 22px/1.1 var(--display);letter-spacing:-.03em;margin:6px 0 8px;max-width:16ch}
+  .mini p{font-size:12px;color:var(--c-muted);max-width:30ch}
+  .mini-row{display:flex;gap:8px;margin-top:14px;align-items:center}
+  .mini-btn{font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--c-primary);color:var(--c-ink)}
+  .mini-ghost{font-size:11px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c-text) 25%,transparent)}
+  .mini-card{margin-top:14px;background:var(--c-surface);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:11px}
+  .mini-card span{width:26px;height:26px;border-radius:8px;background:var(--c-accent);flex:none}
+  .mini-card small{display:block;color:var(--c-muted);font-size:10px}
+
+  .sw{display:grid;grid-template-columns:repeat(6,1fr)}
+  .sw button{height:46px;position:relative;transition:transform .25s var(--ease)}
+  .sw button:hover{transform:scaleY(1.12);z-index:1}
+  .sw button span{position:absolute;inset:auto 0 4px;font:500 9px var(--mono);color:var(--ink);opacity:0;transition:opacity .2s}
+  .sw button:hover span,.sw button:focus-visible span{opacity:1}
+
+  .pal-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .pal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .pal-head h2{font:650 18px var(--display);letter-spacing:-.02em}
+  .pal-head small{font:12px var(--ui);color:var(--muted);white-space:nowrap}
+  .pal-why{font-size:13.5px;color:var(--muted)}
+  .pal-meta{display:flex;flex-wrap:wrap;gap:6px;font:11px var(--mono);color:var(--muted)}
+  .pal-meta span{border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .pal-meta .ok{color:#8fe388;border-color:rgba(143,227,136,.35)}
+  .pal-meta .low{color:#ffb36b;border-color:rgba(255,179,107,.35)}
+  .pal-actions{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+  .pal-actions button{flex:1;font-size:12.5px;font-weight:500;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;transition:.2s}
+  .pal-actions button:hover{border-color:var(--text)}
+  .pal-actions button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:-8px 0 26px}
+  .legend b{color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="logo-mark"></span>Arsenal</a>
+  <nav class="top-nav">
+    <a href="./">Biblioteca</a>
+    <a href="cores.html" aria-current="page">Cores</a>
+    <a href="guia.html">Guia de estudo</a>
+  </nav>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar nicho, nome ou cor" aria-label="Buscar">
+    <kbd>/</kbd>
+  </label>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow"><span class="dot"></span><b id="count">0</b> paletas em <b id="nichos">0</b> nichos</p>
+    <h1>Arsenal de <em>cores</em></h1>
+    <p class="lead">Combinações prontas para cada tipo de negócio, com a <b>função de cada cor</b>, uma <b>prévia ao vivo</b> e o <b>teste de leitura</b>. Clique numa cor para copiar o hex, ou copie a paleta inteira em CSS ou como prompt para a IA.</p>
+  </section>
+
+  <div class="filters">
+    <div class="tabs" id="temas" aria-label="Tema"></div>
+    <div class="chips" id="niches" aria-label="Nicho"></div>
+  </div>
+  <p class="legend">
+    <span><b>1</b> Fundo</span><span><b>2</b> Superfície (cards)</span><span><b>3</b> Texto</span><span><b>4</b> Texto suave</span><span><b>5</b> Primária (botões)</span><span><b>6</b> Destaque</span>
+  </p>
+  <p class="result-info" id="info"></p>
+  <div class="pal-grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nada encontrado. Tente outro termo ou limpe os filtros.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="cores.js"></script>
+<script>
+/* ---------- contraste (WCAG 2.1) ---------- */
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05) }
+// cor do texto dentro do botão: a que lê melhor sobre a primária
+const inkFor = (bg) => (ratio(bg, '#ffffff') >= ratio(bg, '#111111') ? '#ffffff' : '#111111')
+const nota = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA grande' : 'fraco')
+
+const PAPEIS = ['fundo', 'superficie', 'texto', 'texto-suave', 'primaria', 'destaque']
+const NOMES = ['Fundo', 'Superfície', 'Texto', 'Texto suave', 'Primária', 'Destaque']
+const pals = PALETAS.map(([nome, nicho, tema, cores, fontes, porque], i) => ({ i, nome, nicho, tema, cores, fontes, porque }))
+
+const css = (p) => `/* Paleta "${p.nome}" — ${p.nicho} (${p.tema}) | fontes: ${p.fontes} */\n:root {\n${p.cores.map((c, i) => `  --cor-${PAPEIS[i]}: ${c};`).join('\n')}\n  --cor-texto-botao: ${inkFor(p.cores[4])};\n}`
+const prompt = (p) => `Use esta paleta de cores no site (${p.nicho}, tema ${p.tema}):\n${p.cores.map((c, i) => `- ${NOMES[i]}: ${c}`).join('\n')}\n- Texto dentro dos botões primários: ${inkFor(p.cores[4])}\nFontes sugeridas: ${p.fontes}.\nUse a primária só em botões e links principais e o destaque em detalhes (selos, ícones, números). Ideia da paleta: ${p.porque}`
+
+/* ---------- filtros ---------- */
+const st = { tema: 'todas', nicho: 'Todos', q: '' }
+const nichos = ['Todos', ...new Set(pals.map((p) => p.nicho))]
+document.getElementById('count').textContent = pals.length
+document.getElementById('nichos').textContent = nichos.length - 1
+
+const temas = document.getElementById('temas')
+temas.innerHTML = [['todas', 'Todas'], ['claro', 'Claras'], ['escuro', 'Escuras']]
+  .map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === st.tema}">${t}<sup>${v === 'todas' ? pals.length : pals.filter((p) => p.tema === v).length}</sup></button>`).join('')
+temas.onclick = (e) => { const b = e.target.closest('button'); if (b) { st.tema = b.dataset.v; render() } }
+
+const chips = document.getElementById('niches')
+chips.innerHTML = nichos.map((n) => `<button data-v="${n}" aria-pressed="${n === st.nicho}">${n}</button>`).join('')
+chips.onclick = (e) => { const b = e.target.closest('button'); if (b) { st.nicho = b.dataset.v; render() } }
+
+const q = document.getElementById('q')
+q.oninput = () => { st.q = q.value.trim().toLowerCase(); render() }
+addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus() } })
+
+/* ---------- cards ---------- */
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+function card(p, n) {
+  const [bg, surface, text, muted, primary, accent] = p.cores
+  const rText = ratio(text, bg), rMuted = ratio(muted, bg), rBtn = ratio(inkFor(primary), primary)
+  const vars = `--c-bg:${bg};--c-surface:${surface};--c-text:${text};--c-muted:${muted};--c-primary:${primary};--c-accent:${accent};--c-ink:${inkFor(primary)}`
+  const badge = (label, r) => `<span class="${r >= 4.5 ? 'ok' : 'low'}" title="Contraste ${r.toFixed(1)}:1">${label} ${nota(r)}</span>`
+  return `<article class="pal" style="--i:${n};${vars}">
+    <div class="mini" aria-hidden="true">
+      <div class="mini-nav"><b><i></i>${esc(p.nome)}</b><span>Início · Serviços · Contato</span></div>
+      <span class="mini-tag">${esc(p.nicho)}</span>
+      <h3>Um site que vende por você</h3>
+      <p>Texto de apoio na cor suave, para ver se continua fácil de ler.</p>
+      <div class="mini-row"><span class="mini-btn">Falar no WhatsApp</span><span class="mini-ghost">Ver mais</span></div>
+      <div class="mini-card"><span></span><div>Card na superfície<small>com ícone na cor de destaque</small></div></div>
+    </div>
+    <div class="sw">${p.cores.map((c, i) => `<button data-copy="${c}" style="background:${c};--ink:${inkFor(c)}" aria-label="Copiar ${NOMES[i]} ${c}" title="${NOMES[i]} ${c}"><span>${c}</span></button>`).join('')}</div>
+    <div class="pal-body">
+      <div class="pal-head"><h2>${esc(p.nome)}</h2><small>${esc(p.nicho)} · ${p.tema}</small></div>
+      <p class="pal-why">${esc(p.porque)}</p>
+      <div class="pal-meta">${badge('Texto', rText)}${badge('Suave', rMuted)}${badge('Botão', rBtn)}<span>${esc(p.fontes)}</span></div>
+      <div class="pal-actions">
+        <button class="primary" data-act="prompt" data-i="${p.i}">✦ Copiar prompt</button>
+        <button data-act="css" data-i="${p.i}">&lt;/&gt; Copiar CSS</button>
+      </div>
+    </div>
+  </article>`
+}
+
+function render() {
+  for (const b of temas.children) b.setAttribute('aria-pressed', b.dataset.v === st.tema)
+  for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.v === st.nicho)
+  const list = pals.filter((p) =>
+    (st.tema === 'todas' || p.tema === st.tema) &&
+    (st.nicho === 'Todos' || p.nicho === st.nicho) &&
+    (!st.q || `${p.nome} ${p.nicho} ${p.porque} ${p.cores.join(' ')}`.toLowerCase().includes(st.q)))
+  document.getElementById('grid').innerHTML = list.map(card).join('')
+  document.getElementById('empty').hidden = list.length > 0
+  document.getElementById('info').textContent = `${list.length} paleta${list.length === 1 ? '' : 's'}`
+}
+
+/* ---------- copiar ---------- */
+const toast = document.getElementById('toast')
+let tt
+const avisar = (t) => { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1600) }
+const copiar = async (texto, msg) => {
+  try { await navigator.clipboard.writeText(texto); avisar(msg) } catch { avisar('Não deu para copiar — selecione e copie manualmente') }
+}
+document.getElementById('grid').onclick = (e) => {
+  const sw = e.target.closest('[data-copy]')
+  if (sw) return copiar(sw.dataset.copy, `${sw.dataset.copy} copiado`)
+  const b = e.target.closest('[data-act]')
+  if (!b) return
+  const p = pals[b.dataset.i]
+  b.dataset.act === 'css' ? copiar(css(p), 'CSS da paleta copiado') : copiar(prompt(p), 'Prompt da paleta copiado')
+}
+
+render()
+</script>
+</body>
+</html>

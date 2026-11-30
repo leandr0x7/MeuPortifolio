@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Copy } from 'lucide-react'
 import Reveal from './Reveal'
@@ -54,6 +55,7 @@ function CopyEmailButton({ email }) {
 
 function LocalTime() {
   const [now, setNow] = useState(() => new Date())
+  const navigate = useNavigate()
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
@@ -71,7 +73,11 @@ function LocalTime() {
   const period = get('dayPeriod')
 
   return (
-    <div className="absolute bottom-[50px] right-[70px] z-10 hidden flex-col md:flex">
+    // passagem secreta: 3 cliques seguidos no horário abrem /painel (o navegador conta os cliques em e.detail)
+    <div
+      onClick={(e) => e.detail === 3 && navigate('/painel')}
+      className="absolute bottom-[50px] right-[70px] z-10 hidden select-none flex-col md:flex"
+    >
       <p className="type-label-xs pl-1 text-ink opacity-40">Horário local · Pernambuco</p>
       <div className="flex items-start gap-2">
         <span className="font-display text-[54px] font-bold leading-none tracking-[-2px] text-ink">
