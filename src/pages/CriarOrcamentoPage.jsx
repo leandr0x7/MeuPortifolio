@@ -89,7 +89,7 @@ function Conta({ conta }) {
   const [msg, setMsg] = useState('')
   if (conta.user)
     return (
-      <p className="type-body flex flex-wrap items-center gap-3 border-t border-white/10 pt-6 text-grey-light">
+      <p className="type-body flex flex-wrap items-center gap-3 rounded-lg border border-white/10 px-4 py-3 text-grey-light">
         {conta.admin ? 'Links curtos ativos para' : 'Esta conta não tem permissão de salvar orçamentos:'}
         <span className="text-ink">{conta.user.email}</span>
         <button type="button" className="type-label-xs text-grey underline hover:text-ink" onClick={conta.sair}>Sair</button>
@@ -105,7 +105,7 @@ function Conta({ conta }) {
         if (error) setMsg('E-mail ou senha incorretos.')
       }}
     >
-      <p className="type-body text-grey-light">Entre na sua conta para gerar <span className="text-ink">links curtos</span> e ver quem abriu. Sem entrar, o link continua funcionando, só que longo.</p>
+      <p className="type-body text-grey-light">Entre com a conta do Supabase para gerar <span className="text-ink">links curtos</span> (leandro2x7.online/p/…) e ver quem abriu. Sem entrar, o link sai longo.</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
         <input className={input} type="email" autoComplete="username" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input className={input} type="password" autoComplete="current-password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} required />
@@ -242,6 +242,8 @@ export default function CriarOrcamentoPage() {
 
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-10">
+          {/* login primeiro: sem ele, o link sai longo */}
+          <Conta conta={conta} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Campo label="Cliente"><input className={input} value={d.cliente} onChange={set('cliente')} /></Campo>
             <Campo label="Projeto"><input className={input} value={d.projeto} onChange={set('projeto')} placeholder="Site da empresa" /></Campo>
@@ -360,8 +362,9 @@ export default function CriarOrcamentoPage() {
           )}
           {erro && <p className="type-body -mt-6 text-accent">{erro}</p>}
           {!pronto && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item em cada opção para gerar o link.</p>}
-
-          <Conta conta={conta} />
+          {pronto && !conta.admin && (
+            <p className="type-body -mt-6 text-accent">Você não entrou na sua conta (lá em cima), então este link sai longo.</p>
+          )}
           {conta.admin && (
             <Enviados
               lista={conta.enviados}
