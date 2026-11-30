@@ -38,6 +38,8 @@ export default function SiteChrome() {
   const { pathname } = useLocation()
   const [active, setActive] = useState('start')
   const isHome = pathname === '/'
+  // páginas de orçamento enviadas ao cliente: só a marca, sem links que tirem ele dali
+  const semMenu = pathname === '/proposta' || pathname === '/orcamento'
 
   /* scroll-spy: marca o item do menu conforme a seção visível */
   useEffect(() => {
@@ -67,18 +69,27 @@ export default function SiteChrome() {
         {...appear(0.1)}
         className="fixed left-5 top-5 z-30 md:left-[70px] md:top-[50px]"
       >
-        <Link
-          to="/#start"
-          className="block h-[44px] w-[130px] overflow-hidden opacity-60 transition-opacity duration-300 hover:opacity-100"
-        >
-          <p className="whitespace-pre font-display text-[18px] font-bold leading-[22px] tracking-tight text-ink">
+        {semMenu ? (
+          <p className="whitespace-pre font-display text-[18px] font-bold leading-[22px] tracking-tight text-ink opacity-60">
             {'Leandro\n2x7'}
           </p>
-        </Link>
+        ) : (
+          <Link
+            to="/#start"
+            className="block h-[44px] w-[130px] overflow-hidden opacity-60 transition-opacity duration-300 hover:opacity-100"
+          >
+            <p className="whitespace-pre font-display text-[18px] font-bold leading-[22px] tracking-tight text-ink">
+              {'Leandro\n2x7'}
+            </p>
+          </Link>
+        )}
       </motion.div>
 
       {/* menu */}
-      <nav className="fixed right-5 top-5 z-30 flex h-[30px] flex-row items-start gap-6 md:right-[70px] md:top-[50px] md:gap-[7vh]">
+      <nav
+        hidden={semMenu}
+        className="fixed right-5 top-5 z-30 flex h-[30px] flex-row items-start gap-6 md:right-[70px] md:top-[50px] md:gap-[7vh]"
+      >
         {MENU.map((item, i) => (
           <motion.div key={item.id} {...appear(0.15 + i * 0.08)} className={item.className}>
             <Link to={item.to || `/#${item.id}`} className="group relative block">
