@@ -148,7 +148,7 @@ export default function CriarOrcamentoPage() {
   const [d, setD] = useState(load)
   const [ativa, setAtiva] = useState(0)
   const [link, setLink] = useState('')
-  const [copiado, setCopiado] = useState(false)
+  const [copiado, setCopiado] = useState('') // o link que foi copiado por último
   const idx = Math.min(ativa, d.opcoes.length - 1)
   const o = d.opcoes[idx]
 
@@ -158,7 +158,6 @@ export default function CriarOrcamentoPage() {
     } catch {
       /* sem rascunho, a página continua funcionando */
     }
-    setCopiado(false)
     let vivo = true
     encodeProposta(d).then((c) => vivo && setLink(`${location.origin}/proposta#${c}`))
     return () => {
@@ -203,31 +202,52 @@ export default function CriarOrcamentoPage() {
   // logado: o orçamento é salvo no banco e o link vira /p/<codigo>; sem login, link longo
   const conta = useConta()
   const [salvo, setSalvo] = useState(() => JSON.stringify(d)) // o que já está no banco
-  const [erro, setErro] = useState('')
+  // aviso de cada etapa (salvar e copiar) na tela, e o mesmo no console (F12) com o detalhe técnico
+  const [status, setStatus] = useState(null) // { tipo: 'info' | 'ok' | 'erro', texto }
+  const avisar = (tipo, texto, detalhe) => {
+    setStatus({ tipo, texto })
+    ;(tipo === 'erro' ? console.error : console.info)('[orçamento]', texto, detalhe ?? '')
+  }
   const pendente = Boolean(d.codigo) && JSON.stringify(d) !== salvo
   const linkFinal = d.codigo ? linkCurto(d.codigo) : link
 
   const salvar = async () => {
-    setErro('')
     const { codigo, ...dados } = d
-    const res = codigo
-      ? await supabase.from('propostas').update({ dados }).eq('codigo', codigo).select('codigo').single()
-      : await supabase.from('propostas').insert({ dados }).select('codigo').single()
-    if (res.error) {
-      setErro('Não foi possível salvar: ' + res.error.message)
+    avisar('info', codigo ? 'Salvando as alterações…' : 'Salvando o orçamento…')
+    try {
+      const res = codigo
+        ? await supabase.from('propostas').update({ dados }).eq('codigo', codigo).select('codigo').single()
+        : await supabase.from('propostas').insert({ dados }).select('codigo').single()
+      if (res.error) {
+        const motivo =
+          res.status === 401 || /JWT|token/i.test(res.error.message) ? 'sua sessão expirou: saia e entre de novo'
+          : res.error.code === '42501' || /row-level security/i.test(res.error.message) ? 'esta conta não tem permissão de salvar'
+          : res.error.code === 'PGRST116' ? 'o orçamento não foi encontrado no banco (pode ter sido apagado)'
+          : res.error.message
+        avisar('erro', `Não foi possível salvar: ${motivo}.`, res.error)
+        return null
+      }
+      const novo = { ...d, codigo: res.data.codigo }
+      setD(novo)
+      setSalvo(JSON.stringify(novo))
+      conta.recarregar()
+      return linkCurto(res.data.codigo)
+    } catch (e) {
+      avisar('erro', 'Não foi possível salvar: sem conexão com o banco. Confira a internet e tente de novo.', e)
       return null
     }
-    const novo = { ...d, codigo: res.data.codigo }
-    setD(novo)
-    setSalvo(JSON.stringify(novo))
-    conta.recarregar()
-    return linkCurto(res.data.codigo)
   }
   const copiar = async () => {
     const url = conta.admin ? await salvar() : link
     if (!url) return
-    await navigator.clipboard.writeText(url)
-    setCopiado(true)
+    try {
+      await navigator.clipboard.writeText(url)
+      avisar('ok', conta.admin ? 'Salvo no banco e link copiado. Já pode colar no WhatsApp.' : 'Link copiado.', url)
+      setCopiado(url)
+    } catch (e) {
+      // o navegador às vezes bloqueia a cópia automática: o link fica no campo abaixo para copiar à mão
+      avisar('erro', conta.admin ? 'Salvo no banco, mas o navegador não deixou copiar. Copie o link no campo abaixo.' : 'O navegador não deixou copiar. Copie o link no campo abaixo.', e)
+    }
   }
   const zap = 'https://wa.me/?text=' + encodeURIComponent(`Olá${d.cliente ? `, ${d.cliente}` : ''}! Segue a sua proposta: ${linkFinal}`)
   const pronto = d.cliente.trim() && d.opcoes.every((x) => x.itens.some((i) => i.nome.trim()))
@@ -342,7 +362,7 @@ export default function CriarOrcamentoPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" disabled={!pronto} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">
-              {copiado && !pendente ? 'Link copiado' : conta.admin ? (pendente ? 'Salvar alterações e copiar' : d.codigo ? 'Copiar link' : 'Salvar e copiar link') : 'Copiar link'}
+              {copiado === linkFinal && !pendente ? 'Link copiado' : conta.admin ? (pendente ? 'Salvar alterações e copiar' : d.codigo ? 'Copiar link' : 'Salvar e copiar link') : 'Copiar link'}
             </button>
             <a href={zap} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Enviar no WhatsApp</a>
             <a href={linkFinal} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Abrir</a>
@@ -354,13 +374,25 @@ export default function CriarOrcamentoPage() {
               Novo
             </button>
           </div>
-          {d.codigo && (
-            <p className="type-body -mt-6 text-grey-light">
-              Link curto: <span className="text-ink">{linkCurto(d.codigo).replace(/^https?:\/\//, '')}</span>
-              {pendente && <span className="text-accent"> · alterações ainda não salvas (o cliente vê a versão anterior)</span>}
+          {status && (
+            <p
+              role="status"
+              className={`type-body -mt-6 rounded-md border px-3 py-2 ${
+                status.tipo === 'erro' ? 'border-red-400/40 text-red-300' : status.tipo === 'ok' ? 'border-emerald-400/40 text-emerald-300' : 'border-white/15 text-grey-light'
+              }`}
+            >
+              {status.texto}
             </p>
           )}
-          {erro && <p className="type-body -mt-6 text-accent">{erro}</p>}
+          {pronto && (!conta.admin || d.codigo) && (
+            <div className="-mt-6 flex flex-col gap-1.5">
+              <span className="type-label-xs text-grey-light">
+                {d.codigo ? 'Link curto deste orçamento' : 'Link deste orçamento (longo, porque você não entrou na conta)'}
+                {pendente && <span className="text-accent"> · alterações ainda não salvas (o cliente vê a versão anterior)</span>}
+              </span>
+              <input readOnly className={input} value={linkFinal} onFocus={(e) => e.target.select()} aria-label="Link do orçamento" />
+            </div>
+          )}
           {!pronto && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item em cada opção para gerar o link.</p>}
           {pronto && !conta.admin && (
             <p className="type-body -mt-6 text-accent">Você não entrou na sua conta (lá em cima), então este link sai longo.</p>
