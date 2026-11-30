@@ -54,6 +54,7 @@ export default function App() {
           <Route path="/orcamento" element={<OrcamentoPage />} />
           <Route path="/criar-orcamento" element={<CriarOrcamentoPage />} />
           <Route path="/proposta" element={<PropostaPage />} />
+          <Route path="/p/:codigo" element={<PropostaPage />} />
           <Route path="/painel" element={<PainelPage />} />
           {projects.map((project) => (
             <Route

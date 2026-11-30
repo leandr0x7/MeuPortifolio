@@ -39,7 +39,7 @@ export default function SiteChrome() {
   const [active, setActive] = useState('start')
   const isHome = pathname === '/'
   // páginas de orçamento enviadas ao cliente: só a marca, sem links que tirem ele dali
-  const semMenu = pathname === '/proposta' || pathname === '/orcamento'
+  const semMenu = pathname === '/proposta' || pathname === '/orcamento' || pathname.startsWith('/p/')
 
   /* scroll-spy: marca o item do menu conforme a seção visível */
   useEffect(() => {

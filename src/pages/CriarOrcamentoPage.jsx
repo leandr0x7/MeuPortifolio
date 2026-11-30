@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { PropostaView, Noindex } from './PropostaPage'
 import { encodeProposta, opcoesDe } from '../data/proposta'
 import { ADDONS, BASES, PROMO, promoPrice } from '../data/servicos'
+import { linkCurto, supabase } from '../data/supabase'
 
 // sugestões do catálogo da página /orcamento: entram como item comum, que dá para editar ou remover
 const CATALOGO = Object.fromEntries([
@@ -12,7 +13,8 @@ const CATALOGO = Object.fromEntries([
 /*
  * Página escondida (sem link no site) para montar um orçamento avulso.
  * Pode ter mais de uma opção (ex.: vitrine e loja completa), que o cliente vê lado a lado.
- * O rascunho fica neste navegador; o link gerado leva o orçamento dentro dele.
+ * O rascunho fica neste navegador. Logado (Supabase), o orçamento é salvo no banco e o
+ * link vira /p/<codigo>; sem login, o orçamento inteiro vai dentro do link.
  */
 const KEY = 'rascunho-orcamento'
 const OPCAO = { nome: '', prazo: '', itens: [{ nome: '', desc: '', qtd: 1, valor: '' }], descontos: [] }
@@ -40,6 +42,105 @@ function Campo({ label, className = '', children }) {
       <span className="type-label-xs text-grey-light">{label}</span>
       {children}
     </label>
+  )
+}
+
+/* Login do Leandro no Supabase + lista dos orçamentos salvos. */
+function useConta() {
+  const [user, setUser] = useState(null)
+  const [admin, setAdmin] = useState(false)
+  const [enviados, setEnviados] = useState([])
+
+  const recarregar = async () => {
+    const { data } = await supabase
+      .from('propostas')
+      .select('codigo, cliente, dados, criado_em, atualizado_em, aberta_em, aberturas')
+      .order('atualizado_em', { ascending: false })
+      .limit(30)
+    setEnviados(data || [])
+  }
+
+  useEffect(() => {
+    const aplicar = async (session) => {
+      setUser(session?.user ?? null)
+      if (!session) return setAdmin(false)
+      const { data } = await supabase.rpc('is_admin')
+      setAdmin(Boolean(data))
+      if (data) recarregar()
+    }
+    supabase.auth.getSession().then(({ data }) => aplicar(data.session))
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => aplicar(session))
+    return () => sub.subscription.unsubscribe()
+  }, [])
+
+  return {
+    user,
+    admin,
+    enviados,
+    recarregar,
+    entrar: (email, password) => supabase.auth.signInWithPassword({ email, password }),
+    sair: () => supabase.auth.signOut(),
+  }
+}
+
+function Conta({ conta }) {
+  const [email, setEmail] = useState('')
+  const [senha, setSenha] = useState('')
+  const [msg, setMsg] = useState('')
+  if (conta.user)
+    return (
+      <p className="type-body flex flex-wrap items-center gap-3 border-t border-white/10 pt-6 text-grey-light">
+        {conta.admin ? 'Links curtos ativos para' : 'Esta conta não tem permissão de salvar orçamentos:'}
+        <span className="text-ink">{conta.user.email}</span>
+        <button type="button" className="type-label-xs text-grey underline hover:text-ink" onClick={conta.sair}>Sair</button>
+      </p>
+    )
+  return (
+    <form
+      className="flex flex-col gap-3 rounded-lg border border-white/10 p-4"
+      onSubmit={async (e) => {
+        e.preventDefault()
+        setMsg('')
+        const { error } = await conta.entrar(email, senha)
+        if (error) setMsg('E-mail ou senha incorretos.')
+      }}
+    >
+      <p className="type-body text-grey-light">Entre na sua conta para gerar <span className="text-ink">links curtos</span> e ver quem abriu. Sem entrar, o link continua funcionando, só que longo.</p>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
+        <input className={input} type="email" autoComplete="username" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input className={input} type="password" autoComplete="current-password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} required />
+        <button className={btn}>Entrar</button>
+      </div>
+      {msg && <p className="type-body text-accent">{msg}</p>}
+    </form>
+  )
+}
+
+const quando = (t) => (t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '')
+
+function Enviados({ lista, abrir }) {
+  if (!lista.length) return null
+  return (
+    <div className="flex flex-col gap-3">
+      <h2 className="type-h6 text-ink">Orçamentos salvos</h2>
+      <ul className="flex flex-col divide-y divide-white/10 rounded-lg border border-white/10">
+        {lista.map((p) => (
+          <li key={p.codigo} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <div className="min-w-0">
+              <p className="type-body text-ink">{p.cliente || 'Sem nome'} <span className="text-grey">· {p.dados?.projeto || 'Projeto'}</span></p>
+              <p className="text-[13px] text-grey">
+                Salvo {quando(p.atualizado_em)} ·{' '}
+                {p.aberta_em ? <span className="text-accent">aberto {p.aberturas}x, 1ª vez em {quando(p.aberta_em)}</span> : 'ainda não aberto'}
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <button type="button" className="type-label-xs text-accent underline underline-offset-4" onClick={() => abrir(p)}>Editar</button>
+              <a className="type-label-xs text-grey underline underline-offset-4 hover:text-ink" href={linkCurto(p.codigo)} target="_blank" rel="noreferrer">Ver</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -99,13 +200,39 @@ export default function CriarOrcamentoPage() {
     setO({ itens, descontos: [...o.descontos, ...bf], nome: o.nome || (base ? base.name : ''), prazo: o.prazo || (base ? `${base.days} dias úteis` : '') })
   }
 
+  // logado: o orçamento é salvo no banco e o link vira /p/<codigo>; sem login, link longo
+  const conta = useConta()
+  const [salvo, setSalvo] = useState(() => JSON.stringify(d)) // o que já está no banco
+  const [erro, setErro] = useState('')
+  const pendente = Boolean(d.codigo) && JSON.stringify(d) !== salvo
+  const linkFinal = d.codigo ? linkCurto(d.codigo) : link
+
+  const salvar = async () => {
+    setErro('')
+    const { codigo, ...dados } = d
+    const res = codigo
+      ? await supabase.from('propostas').update({ dados }).eq('codigo', codigo).select('codigo').single()
+      : await supabase.from('propostas').insert({ dados }).select('codigo').single()
+    if (res.error) {
+      setErro('Não foi possível salvar: ' + res.error.message)
+      return null
+    }
+    const novo = { ...d, codigo: res.data.codigo }
+    setD(novo)
+    setSalvo(JSON.stringify(novo))
+    conta.recarregar()
+    return linkCurto(res.data.codigo)
+  }
   const copiar = async () => {
-    await navigator.clipboard.writeText(link)
+    const url = conta.admin ? await salvar() : link
+    if (!url) return
+    await navigator.clipboard.writeText(url)
     setCopiado(true)
   }
-  const zap = 'https://wa.me/?text=' + encodeURIComponent(`Olá${d.cliente ? `, ${d.cliente}` : ''}! Segue a sua proposta: ${link}`)
+  const zap = 'https://wa.me/?text=' + encodeURIComponent(`Olá${d.cliente ? `, ${d.cliente}` : ''}! Segue a sua proposta: ${linkFinal}`)
   const pronto = d.cliente.trim() && d.opcoes.every((x) => x.itens.some((i) => i.nome.trim()))
-  const off = pronto ? '' : 'pointer-events-none opacity-40'
+  // com conta, WhatsApp e Abrir só liberam depois de salvo (para não mandar link desatualizado)
+  const off = pronto && (!conta.admin || (d.codigo && !pendente)) ? '' : 'pointer-events-none opacity-40'
   const varias = d.opcoes.length > 1
 
   return (
@@ -213,19 +340,40 @@ export default function CriarOrcamentoPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" disabled={!pronto} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">
-              {copiado ? 'Link copiado' : 'Copiar link'}
+              {copiado && !pendente ? 'Link copiado' : conta.admin ? (pendente ? 'Salvar alterações e copiar' : d.codigo ? 'Copiar link' : 'Salvar e copiar link') : 'Copiar link'}
             </button>
             <a href={zap} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Enviar no WhatsApp</a>
-            <a href={link} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Abrir</a>
+            <a href={linkFinal} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Abrir</a>
             <button
               type="button"
               className="type-label ml-auto text-grey hover:text-ink"
-              onClick={() => window.confirm('Limpar este orçamento?') && (setD(VAZIO), setAtiva(0))}
+              onClick={() => window.confirm('Começar um orçamento novo? O atual continua salvo no banco, se já foi salvo.') && (setD(VAZIO), setSalvo(JSON.stringify(VAZIO)), setAtiva(0))}
             >
-              Limpar
+              Novo
             </button>
           </div>
+          {d.codigo && (
+            <p className="type-body -mt-6 text-grey-light">
+              Link curto: <span className="text-ink">{linkCurto(d.codigo).replace(/^https?:\/\//, '')}</span>
+              {pendente && <span className="text-accent"> · alterações ainda não salvas (o cliente vê a versão anterior)</span>}
+            </p>
+          )}
+          {erro && <p className="type-body -mt-6 text-accent">{erro}</p>}
           {!pronto && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item em cada opção para gerar o link.</p>}
+
+          <Conta conta={conta} />
+          {conta.admin && (
+            <Enviados
+              lista={conta.enviados}
+              abrir={(p) => {
+                const novo = { ...p.dados, codigo: p.codigo }
+                setD(novo)
+                setSalvo(JSON.stringify(novo))
+                setAtiva(0)
+                scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+            />
+          )}
         </div>
 
         <aside className="min-w-0 self-start rounded-lg border border-white/10 p-6 md:p-8 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto" data-lenis-prevent>

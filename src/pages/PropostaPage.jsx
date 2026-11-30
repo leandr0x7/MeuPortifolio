@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { ADDONS, BASES, CONFIG } from '../data/servicos'
 import { computeProposta, decodeProposta, opcoesDe } from '../data/proposta'
 import Parcelas from '../components/folio/Parcelas'
@@ -267,11 +267,20 @@ export function PropostaView({ data, comAprovar = true, compacta = false }) {
 
 export default function PropostaPage() {
   const { hash } = useLocation()
+  const { codigo } = useParams()
   const [data, setData] = useState(undefined)
 
   useEffect(() => {
-    decodeProposta(hash.slice(1)).then(setData)
-  }, [hash])
+    // link curto /p/<codigo> busca no banco; link antigo /proposta#... traz tudo no próprio link
+    if (!codigo) {
+      decodeProposta(hash.slice(1)).then(setData)
+      return
+    }
+    import('../data/supabase')
+      .then(({ supabase }) => supabase.rpc('ver_proposta', { p_codigo: codigo }))
+      .then(({ data: dados, error }) => setData(error || !dados ? null : dados))
+      .catch(() => setData(null))
+  }, [hash, codigo])
 
   const largo = data && opcoesDe(data).length > 1
   return (
