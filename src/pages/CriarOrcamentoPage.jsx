@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PropostaView, Noindex } from './PropostaPage'
 import { encodeProposta, opcoesDe } from '../data/proposta'
 import { ADDONS, BASES, PROMO, promoPrice } from '../data/servicos'
@@ -48,28 +48,38 @@ function Campo({ label, className = '', children }) {
 /* Login do Leandro no Supabase + lista dos orçamentos salvos. */
 function useConta() {
   const [user, setUser] = useState(null)
-  const [admin, setAdmin] = useState(false)
+  const [admin, setAdmin] = useState(null) // null = ainda verificando a permissão
   const [enviados, setEnviados] = useState([])
+  const ultimo = useRef(0) // só vale a resposta da verificação mais recente
 
   const recarregar = async () => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('propostas')
       .select('codigo, cliente, dados, criado_em, atualizado_em, aberta_em, aberturas')
       .order('atualizado_em', { ascending: false })
       .limit(30)
+    if (error) console.error('[orçamento] não carregou a lista de salvos', error)
     setEnviados(data || [])
   }
 
   useEffect(() => {
     const aplicar = async (session) => {
+      const vez = ++ultimo.current
       setUser(session?.user ?? null)
       if (!session) return setAdmin(false)
-      const { data } = await supabase.rpc('is_admin')
-      setAdmin(Boolean(data))
+      setAdmin(null)
+      const { data, error } = await supabase.rpc('is_admin')
+      if (vez !== ultimo.current) return
+      if (error) console.error('[orçamento] não deu para verificar a permissão', error)
+      else console.info('[orçamento] conta', session.user.email, data ? 'é administradora' : 'não é administradora')
+      setAdmin(error ? false : Boolean(data))
       if (data) recarregar()
     }
-    supabase.auth.getSession().then(({ data }) => aplicar(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => aplicar(session))
+    // O Supabase trava se fizermos outra chamada a ele dentro deste aviso de login;
+    // por isso a verificação roda logo depois, fora dele (setTimeout).
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      setTimeout(() => aplicar(session), 0)
+    })
     return () => sub.subscription.unsubscribe()
   }, [])
 
@@ -79,7 +89,10 @@ function useConta() {
     enviados,
     recarregar,
     entrar: (email, password) => supabase.auth.signInWithPassword({ email, password }),
-    sair: () => supabase.auth.signOut(),
+    sair: async () => {
+      const { error } = await supabase.auth.signOut({ scope: 'local' })
+      if (error) console.error('[orçamento] erro ao sair', error)
+    },
   }
 }
 
@@ -90,7 +103,7 @@ function Conta({ conta }) {
   if (conta.user)
     return (
       <p className="type-body flex flex-wrap items-center gap-3 rounded-lg border border-white/10 px-4 py-3 text-grey-light">
-        {conta.admin ? 'Links curtos ativos para' : 'Esta conta não tem permissão de salvar orçamentos:'}
+        {conta.admin === null ? 'Verificando permissão de' : conta.admin ? 'Links curtos ativos para' : 'Esta conta não tem permissão de salvar orçamentos:'}
         <span className="text-ink">{conta.user.email}</span>
         <button type="button" className="type-label-xs text-grey underline hover:text-ink" onClick={conta.sair}>Sair</button>
       </p>
@@ -361,7 +374,7 @@ export default function CriarOrcamentoPage() {
           </label>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" disabled={!pronto} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">
+            <button type="button" disabled={!pronto || (conta.user && conta.admin === null)} onClick={copiar} className="type-label rounded-full bg-ink px-6 py-3 text-bg disabled:opacity-40">
               {copiado === linkFinal && !pendente ? 'Link copiado' : conta.admin ? (pendente ? 'Salvar alterações e copiar' : d.codigo ? 'Copiar link' : 'Salvar e copiar link') : 'Copiar link'}
             </button>
             <a href={zap} target="_blank" rel="noreferrer" className={`${btn} ${off}`}>Enviar no WhatsApp</a>
@@ -394,7 +407,7 @@ export default function CriarOrcamentoPage() {
             </div>
           )}
           {!pronto && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item em cada opção para gerar o link.</p>}
-          {pronto && !conta.admin && (
+          {pronto && !conta.user && (
             <p className="type-body -mt-6 text-accent">Você não entrou na sua conta (lá em cima), então este link sai longo.</p>
           )}
           {conta.admin && (
