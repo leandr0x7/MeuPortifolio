@@ -6,7 +6,7 @@ import { projects } from '../../data/projects'
 
 /*
  * Seção Work da referência: imagem de fundo com parallax + blur progressivo
- * no scroll, título central e lista de projetos em linhas de 240px separadas
+ * no scroll, título central e lista de projetos em linhas de 420px separadas
  * por hairlines. No hover, o banner do projeto revela atrás do título.
  */
 
@@ -32,7 +32,7 @@ function WorkRow({ project, index, isLast }) {
       <Link
         ref={rowRef}
         to={`/${project.slug}`}
-        className="group relative block h-[180px] overflow-hidden md:h-[240px]"
+        className="group relative block h-[280px] overflow-hidden md:h-[420px]"
       >
         <span className="hairline absolute left-0 top-0" />
         {isLast && <span className="hairline absolute bottom-0 left-0" />}
