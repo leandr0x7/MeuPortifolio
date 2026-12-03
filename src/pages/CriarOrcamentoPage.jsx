@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { PropostaView, Noindex } from './PropostaPage'
 import { encodeProposta, opcoesDe } from '../data/proposta'
-import { ADDONS, BASES, PROMO, promoPrice } from '../data/servicos'
+import { ADDONS, BASES } from '../data/servicos'
+import { AVISTA, PAGAMENTO_PADRAO, PENDENTE, modelosAdvocacia } from '../data/modelos'
 import { linkCurto, supabase } from '../data/supabase'
 
 // sugestões do catálogo da página /orcamento: entram como item comum, que dá para editar ou remover
@@ -17,7 +18,9 @@ const CATALOGO = Object.fromEntries([
  * link vira /p/<codigo>; sem login, o orçamento inteiro vai dentro do link.
  */
 const KEY = 'rascunho-orcamento'
-const OPCAO = { nome: '', prazo: '', itens: [{ nome: '', desc: '', qtd: 1, valor: '' }], descontos: [] }
+// 10% à vista já vem em toda opção nova (dá para remover)
+const OPCAO = { nome: '', prazo: '', itens: [{ nome: '', desc: '', qtd: 1, valor: '' }], descontos: [AVISTA] }
+const comVista = (descontos = []) => (descontos.some((x) => /vista|pix/i.test(x.nome || '')) ? descontos : [...descontos, AVISTA])
 const VAZIO = { cliente: '', projeto: '', resumo: '', pagamento: '', validade: '', obs: '', opcoes: [OPCAO] }
 
 const load = () => {
@@ -199,18 +202,33 @@ export default function CriarOrcamentoPage() {
   const doCatalogo = (id) => {
     const { base, ...novo } = CATALOGO[id]
     if (base) novo.pacote = base.id
-    const promo = base && promoPrice(base)
-    // pacote em campanha já entra com o desconto, em reais, para o cliente ver quanto economiza
-    const bf = promo < base?.price ? [{ nome: `${PROMO.name} (${Math.round((1 - promo / base.price) * 100)}% off) · ${base.name}`, tipo: 'R$', valor: base.price - promo, promo: base.id }] : []
     // um segundo pacote não soma com o primeiro: vira outra opção, com valor e descontos próprios
     if (base && o.itens.some((i) => i.pacote)) {
-      novaOpcao({ nome: base.name, prazo: `${base.days} dias úteis`, itens: [novo], descontos: bf })
+      novaOpcao({ nome: base.name, prazo: `${base.days} dias úteis`, itens: [novo], descontos: [AVISTA] })
       return
     }
     // o primeiro item vazio é substituído em vez de ficar sobrando
     const itens = [...o.itens.filter((i) => i.nome.trim() || String(i.valor).trim()), novo]
-    setO({ itens, descontos: [...o.descontos, ...bf], nome: o.nome || (base ? base.name : ''), prazo: o.prazo || (base ? `${base.days} dias úteis` : '') })
+    setO({ itens, descontos: base ? comVista(o.descontos) : o.descontos, nome: o.nome || (base ? base.name : ''), prazo: o.prazo || (base ? `${base.days} dias úteis` : '') })
   }
+
+  // modelos prontos (advocacia): o nome do cliente define Dr./Dra. e "o senhor"/"a senhora"
+  const doModelo = (id) => {
+    const m = modelosAdvocacia(d.cliente)
+    const vazia = (x) => !x.itens.some((i) => i.nome.trim() || String(i.valor).trim())
+    const base = { ...d, projeto: d.projeto || 'Site do escritório', pagamento: d.pagamento || PAGAMENTO_PADRAO, cartao: true, extras: false }
+    if (id === 'ambas') {
+      if (!d.opcoes.every(vazia) && !window.confirm('Trocar as opções atuais pelas duas opções de advocacia?')) return
+      setD({ ...base, opcoes: [m.pagina, m.completo] })
+      setAtiva(1)
+      return
+    }
+    // como no catálogo: ocupa a opção vazia ou vira uma nova
+    const opcoes = vazia(o) ? d.opcoes.map((x, j) => (j === idx ? m[id] : x)) : [...d.opcoes, m[id]]
+    setD({ ...base, opcoes })
+    setAtiva(vazia(o) ? idx : d.opcoes.length)
+  }
+  const faltando = [...new Set(JSON.stringify(d).match(PENDENTE) || [])]
 
   // logado: o orçamento é salvo no banco e o link vira /p/<codigo>; sem login, link longo
   const conta = useConta()
@@ -263,7 +281,7 @@ export default function CriarOrcamentoPage() {
     }
   }
   const zap = 'https://wa.me/?text=' + encodeURIComponent(`Olá${d.cliente ? `, ${d.cliente}` : ''}! Segue a sua proposta: ${linkFinal}`)
-  const pronto = d.cliente.trim() && d.opcoes.every((x) => x.itens.some((i) => i.nome.trim()))
+  const pronto = d.cliente.trim() && d.opcoes.every((x) => x.itens.some((i) => i.nome.trim())) && !faltando.length
   // com conta, WhatsApp e Abrir só liberam depois de salvo (para não mandar link desatualizado)
   const off = pronto && (!conta.admin || (d.codigo && !pendente)) ? '' : 'pointer-events-none opacity-40'
   const varias = d.opcoes.length > 1
@@ -277,6 +295,20 @@ export default function CriarOrcamentoPage() {
         <div className="flex min-w-0 flex-col gap-10">
           {/* login primeiro: sem ele, o link sai longo */}
           <Conta conta={conta} />
+          <div className="flex flex-col gap-2 rounded-lg border border-accent/30 p-4">
+            <label className="flex flex-col gap-1.5">
+              <span className="type-label-xs text-grey-light">Modelo pronto</span>
+              <select className={input} value="" onChange={(e) => e.target.value && doModelo(e.target.value)}>
+                <option className="text-black" value="">Escolher modelo…</option>
+                <optgroup className="text-black" label="Advocacia">
+                  <option value="ambas">As duas opções (site completo como recomendado)</option>
+                  <option value="pagina">Página institucional jurídica (R$ 997, 5 dias)</option>
+                  <option value="completo">Site institucional jurídico completo (R$ 2.497, 10 dias)</option>
+                </optgroup>
+              </select>
+            </label>
+            <p className="text-[13px] text-grey">Preencha o cliente antes (ex.: "Dra. Fabianna Lins"): o título define Dr./Dra. e "o senhor"/"a senhora". Com dois ou mais advogados, ou várias áreas em destaque, use as duas opções.</p>
+          </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Campo label="Cliente"><input className={input} value={d.cliente} onChange={set('cliente')} /></Campo>
             <Campo label="Projeto"><input className={input} value={d.projeto} onChange={set('projeto')} placeholder="Site da empresa" /></Campo>
@@ -308,7 +340,15 @@ export default function CriarOrcamentoPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Campo label="Nome da opção"><input className={input} value={o.nome} onChange={setCampoO('nome')} placeholder="Ex.: Vitrine online" /></Campo>
               <Campo label="Prazo"><input className={input} value={o.prazo} onChange={setCampoO('prazo')} placeholder="30 dias úteis" /></Campo>
+              <Campo label="Indicada para" className="sm:col-span-2"><input className={input} value={o.indicada || ''} onChange={setCampoO('indicada')} placeholder="Opcional" /></Campo>
+              <Campo label="Apresentação desta opção" className="sm:col-span-2"><textarea rows={3} className={input} value={o.resumo || ''} onChange={setCampoO('resumo')} placeholder="Opcional" /></Campo>
+              <Campo label="Observações desta opção" className="sm:col-span-2"><textarea rows={2} className={input} value={o.obs || ''} onChange={setCampoO('obs')} placeholder="Opcional" /></Campo>
+              <Campo label="Domínio e hospedagem (bloco em destaque)" className="sm:col-span-2"><textarea rows={3} className={input} value={o.dominio || ''} onChange={setCampoO('dominio')} placeholder="Opcional" /></Campo>
             </div>
+            <label className="type-body flex cursor-pointer items-center gap-3 text-grey-light">
+              <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={Boolean(o.recomendada)} onChange={(e) => setO({ recomendada: e.target.checked })} />
+              Marcar esta opção como recomendada
+            </label>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -330,7 +370,6 @@ export default function CriarOrcamentoPage() {
                   {BASES.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.name}
-                      {promoPrice(b) < b.price ? ` (${PROMO.name})` : ''}
                     </option>
                   ))}
                 </optgroup>
@@ -406,7 +445,8 @@ export default function CriarOrcamentoPage() {
               <input readOnly className={input} value={linkFinal} onFocus={(e) => e.target.select()} aria-label="Link do orçamento" />
             </div>
           )}
-          {!pronto && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item em cada opção para gerar o link.</p>}
+          {faltando.length > 0 && <p className="type-body text-accent">Troque pelos dados reais antes de gerar o link: {faltando.join(', ')}.</p>}
+          {!pronto && !faltando.length && <p className="type-body text-grey-light">Preencha o cliente e pelo menos um item em cada opção para gerar o link.</p>}
           {pronto && !conta.user && (
             <p className="type-body -mt-6 text-accent">Você não entrou na sua conta (lá em cima), então este link sai longo.</p>
           )}

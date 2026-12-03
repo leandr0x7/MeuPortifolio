@@ -7,7 +7,7 @@
 export const CONFIG = {
   whatsapp: '5581991436201',
   owner: 'Leandro',
-  pixDiscount: 0.05,
+  pixDiscount: 0.1, // à vista, em qualquer pacote
   comboMin: 3,
   comboDiscount: 0.05,
   minOfferRatio: 0.6,
@@ -213,42 +213,18 @@ export const PRESETS = [
   { id: 'pagina', label: 'Só uma página', base: 'landing', add: {} },
 ]
 
-/* ─── campanha: desconto nos pacotes até o fim do dia `until`; depois some sozinha ─── */
-export const PROMO = {
-  name: 'Black Friday',
-  from: '2026-11-12',
-  until: '2026-11-30',
-  pct: { landing: 10, vitrine: 10, extensao: 10, automacao: 10, ferramenta: 10 }, // os outros pacotes: `others`
-  others: 15,
-}
-
-export const promoActive = (now = new Date()) =>
-  now >= new Date(PROMO.from + 'T00:00:00-03:00') && now <= new Date(PROMO.until + 'T23:59:59-03:00')
-
-/* Preço com desconto, terminando em 97 e nunca com desconto menor que o prometido. */
-export function promoPrice(base, now = new Date()) {
-  if (!base || !promoActive(now)) return base?.price
-  const target = base.price * (1 - (PROMO.pct[base.id] ?? PROMO.others) / 100)
-  return Math.floor((target - 97) / 100) * 100 + 97
-}
-
 /* ─── cálculo do orçamento (puro: recebe o estado, devolve linhas e totais) ─── */
 const available = (a, base) => !a.only || (base && a.only.includes(base))
 
-export function computeQuote({ base: baseId, variant = {}, add = {}, plan: planId, pix, now = new Date() }) {
+export function computeQuote({ base: baseId, variant = {}, add = {}, plan: planId, pix }) {
   const base = BASES.find((b) => b.id === baseId)
   const lines = []
   let baseCost = 0
   let days = 0
   if (base) {
-    const promo = promoPrice(base, now)
-    baseCost = promo
+    baseCost = base.price
     days += base.days
     lines.push({ t: base.name + (base.from ? ' (a partir de)' : ''), v: base.price, kind: 'base' })
-    if (promo < base.price) {
-      const pct = Math.round((1 - promo / base.price) * 100)
-      lines.push({ t: `Desconto ${PROMO.name} (${pct}%)`, v: promo - base.price, disc: true })
-    }
     const v = variant[base.id] && base.variants.find((x) => x.id === variant[base.id])
     if (v) {
       baseCost += v.plus || 0
@@ -271,7 +247,7 @@ export function computeQuote({ base: baseId, variant = {}, add = {}, plan: planI
   if (combo) lines.push({ t: 'Desconto combo (5% nos extras)', v: -combo, disc: true })
   const subtotal = baseCost + addonsSub - combo
   const pixOff = pix ? subtotal * CONFIG.pixDiscount : 0
-  if (pixOff) lines.push({ t: 'Desconto Pix à vista (5%)', v: -pixOff, disc: true })
+  if (pixOff) lines.push({ t: `Desconto à vista (${CONFIG.pixDiscount * 100}%)`, v: -pixOff, disc: true })
   const plan = PLANS.find((p) => p.id === planId) || null
   return { base, lines, total: subtotal - pixOff, plan, days }
 }

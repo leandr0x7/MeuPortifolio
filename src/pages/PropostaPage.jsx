@@ -44,8 +44,32 @@ function Extras({ data, opcoes }) {
   )
 }
 const fmtData = (d) => (d ? new Date(d + 'T12:00').toLocaleDateString('pt-BR') : '')
-// desconto com "pix" no nome vale só à vista: o cartão parte do valor sem ele
-const cardTotal = (q) => q.total + q.abatimentos.filter((d) => /pix/i.test(d.nome || '')).reduce((s, d) => s + d.total, 0)
+// desconto com "pix" ou "à vista" no nome vale só à vista: o cartão parte do valor sem ele
+const cardTotal = (q) => q.total + q.abatimentos.filter((d) => /pix|vista/i.test(d.nome || '')).reduce((s, d) => s + d.total, 0)
+
+/* Textos próprios de uma opção (vêm dos modelos prontos): para quem é e a apresentação. */
+function Sobre({ o }) {
+  return (
+    <>
+      {o.indicada && <p className="type-body mt-2 text-grey-light">Indicada para: <span className="text-ink">{o.indicada}</span></p>}
+      {o.resumo && <p className="type-body mt-4 whitespace-pre-line text-grey-light">{o.resumo}</p>}
+    </>
+  )
+}
+/* Observações da opção e o bloco de domínio e hospedagem, em destaque. */
+function Notas({ o }) {
+  return (
+    <>
+      {o.obs && <p className="type-body mt-6 whitespace-pre-line text-grey-light">{o.obs}</p>}
+      {o.dominio && (
+        <div className="mt-6 rounded-lg border border-accent/40 bg-accent/[0.06] p-5">
+          <p className="type-label-xs text-accent">Domínio e hospedagem</p>
+          <p className="type-body mt-2 whitespace-pre-line text-ink">{o.dominio}</p>
+        </div>
+      )}
+    </>
+  )
+}
 
 export function Noindex() {
   useEffect(() => {
@@ -196,15 +220,20 @@ export function PropostaView({ data, comAprovar = true, compacta = false }) {
               return (
                 <article
                   key={i}
-                  className={`grid grid-cols-1 gap-8 rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8 ${compacta ? '' : 'md:grid-cols-[minmax(0,1fr)_340px] md:gap-10'}`}
+                  className={`grid grid-cols-1 gap-8 rounded-lg border bg-white/[0.03] p-6 md:p-8 ${o.recomendada ? 'border-accent/60' : 'border-white/10'} ${compacta ? '' : 'md:grid-cols-[minmax(0,1fr)_340px] md:gap-10'}`}
                 >
                   <div className="min-w-0">
-                    <p className="type-label-xs text-accent">Opção {i + 1}</p>
+                    <p className="type-label-xs flex flex-wrap items-center gap-3 text-accent">
+                      Opção {i + 1}
+                      {o.recomendada && <span className="rounded-full bg-accent px-3 py-1 text-bg">Recomendada</span>}
+                    </p>
                     <h2 className="type-h5 mt-2 text-ink">{o.nome || `Opção ${i + 1}`}</h2>
                     {o.prazo && <p className="type-body mt-2 text-grey-light">Prazo: <span className="text-ink">{o.prazo}</span></p>}
+                    <Sobre o={o} />
                     <div className="mt-6 border-t border-white/10 pt-6">
                       <Lista q={q} />
                     </div>
+                    <Notas o={o} />
                   </div>
                   <div className={`flex flex-col gap-5 ${compacta ? 'border-t border-white/10 pt-6' : 'md:border-l md:border-white/10 md:pl-10'}`}>
                     <Valores q={q} />
@@ -228,6 +257,7 @@ export function PropostaView({ data, comAprovar = true, compacta = false }) {
         </>
       ) : (
         <>
+          <Sobre o={opcoes[0]} />
           <div className="mt-10 rounded-lg border border-white/10 bg-white/[0.03] p-6 md:p-8">
             <p className="type-label-xs text-grey">Investimento total</p>
             <p className="mt-2 font-display text-[clamp(36px,7vw,60px)] font-bold leading-none text-ink">{brl(totais[0].total)}</p>
@@ -238,6 +268,7 @@ export function PropostaView({ data, comAprovar = true, compacta = false }) {
           <div className="mt-12">
             <Bloco titulo="O que está incluído">
               <Itens q={totais[0]} />
+              <Notas o={opcoes[0]} />
             </Bloco>
           </div>
         </>

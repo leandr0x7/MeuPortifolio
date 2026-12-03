@@ -1,30 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Reveal from '../components/folio/Reveal'
 import Parcelas, { resumoParcelas } from '../components/folio/Parcelas'
-import { ADDONS, BASES, CONFIG, PLANS, PRESETS, PROMO, computeQuote, isAvailable, parseMoney, promoActive, promoPrice } from '../data/servicos'
-
-const fmtDia = (d) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
-
-/* Faixa da campanha no topo: fundo preto com destaque em laranja. */
-function PromoBanner() {
-  // maior desconto real (o preço que termina em 97 pode descontar um pouco mais que o prometido)
-  const max = Math.max(...BASES.map((b) => Math.round((1 - promoPrice(b) / b.price) * 100)))
-  return (
-    <div className="relative mt-12 overflow-hidden rounded-lg border border-accent/40 bg-black px-6 py-8 md:px-10">
-      <div className="pointer-events-none absolute -right-10 -top-16 font-display text-[160px] font-black leading-none text-white/[0.04] md:text-[220px]">
-        BLACK
-      </div>
-      <p className="type-label-xs text-accent">Campanha por tempo limitado</p>
-      <p className="mt-3 font-display text-[clamp(34px,6vw,64px)] font-black uppercase leading-[0.95] tracking-tight text-ink">
-        {PROMO.name}
-      </p>
-      <p className="type-body mt-4 max-w-[560px] text-grey-light">
-        Até <b className="text-accent">{max}% de desconto</b> em todos os pacotes, já aplicado nos valores abaixo. Válido até{' '}
-        {fmtDia(PROMO.until)}. Pagando no Pix, ainda ganha mais 5%.
-      </p>
-    </div>
-  )
-}
+import { ADDONS, BASES, CONFIG, PLANS, PRESETS, computeQuote, isAvailable, parseMoney } from '../data/servicos'
 
 /*
  * Catálogo de serviços + calculadora de orçamento.
@@ -113,7 +90,7 @@ export default function OrcamentoPage() {
     const pct = hasOffer ? Math.round((1 - offerN / q.total) * 100) : 0
     const out = [
       `Olá, ${CONFIG.owner}! 👋`,
-      promoActive() ? `Montei um orçamento no seu portfólio com o desconto da *${PROMO.name}* 🖤` : 'Montei um orçamento no seu portfólio.',
+      'Montei um orçamento no seu portfólio.',
     ]
     if (nome.trim()) out.push('', `👤 *Nome:* ${nome.trim()}`)
     out.push(...block('📦', 'PACOTE', q.lines.filter((l) => l.kind === 'base').map(item)))
@@ -121,7 +98,7 @@ export default function OrcamentoPage() {
     out.push(...block('🏷️', 'DESCONTOS', q.lines.filter((l) => l.disc).map(item)))
     out.push(
       ...block('💰', 'RESUMO', [
-        `Total do projeto: *${brl(q.total)}*${pix ? ' (Pix à vista)' : ''}`,
+        `Total do projeto: *${brl(q.total)}*${pix ? ' (à vista)' : ''}`,
         ...(cardTotal > 0 ? [`No cartão: ${resumoParcelas(cardTotal)}`] : []),
         `Mensalidade: ${q.plan ? `${q.plan.name} — ${brl(q.plan.price)}/mês` : 'sem mensalidade'}`,
         `Prazo estimado: ${q.days} dias úteis`,
@@ -190,11 +167,6 @@ export default function OrcamentoPage() {
             ))}
           </ol>
         </Reveal>
-        {promoActive() && (
-          <Reveal delay={0.18}>
-            <PromoBanner />
-          </Reveal>
-        )}
         <Reveal delay={0.2} className="mt-14">
           <p className="type-label-xs text-grey">Não sabe por onde começar?</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -239,17 +211,9 @@ export default function OrcamentoPage() {
                           <span className="type-label-xs text-grey">
                             {b.days} dias úteis{b.extra ? ` · ${b.extra}` : ''}
                           </span>
-                          {promoPrice(b) < b.price && (
-                            <span className="flex items-center gap-2">
-                              <span className="rounded bg-black px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-accent ring-1 ring-accent/40">
-                                {PROMO.name} −{Math.round((1 - promoPrice(b) / b.price) * 100)}%
-                              </span>
-                              <span className="text-[14px] text-grey line-through">{brl(b.price)}</span>
-                            </span>
-                          )}
                           <span className="font-display text-2xl font-bold text-ink">
                             {b.from && <span className="mr-1 text-[13px] font-medium text-grey">a partir de</span>}
-                            {brl(promoPrice(b))}
+                            {brl(b.price)}
                           </span>
                         </button>
                         <details className="group border-t border-dashed border-white/15 pt-3">
@@ -381,7 +345,7 @@ export default function OrcamentoPage() {
           </ul>
           <span className="hairline" />
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-[14px] text-grey-light">{pix ? 'Projeto (Pix à vista)' : 'Projeto'}</span>
+            <span className="text-[14px] text-grey-light">{pix ? 'Projeto (à vista)' : 'Projeto'}</span>
             <span className="font-display text-3xl font-bold text-ink">{brl(q.total)}</span>
           </div>
           <div className="flex justify-between text-[14px]">
@@ -395,7 +359,7 @@ export default function OrcamentoPage() {
           <label className="flex cursor-pointer items-start gap-3 text-[14px] text-grey-light">
             <input type="checkbox" checked={pix} onChange={(e) => setPix(e.target.checked)} className="mt-1 h-4 w-4 accent-[#ba7729]" />
             <span>
-              Pagar à vista no Pix e ganhar <b className="text-ink">5% de desconto</b>
+              Pagar à vista e ganhar <b className="text-ink">{CONFIG.pixDiscount * 100}% de desconto</b>
             </span>
           </label>
           <Parcelas total={cardTotal} cols={1} />
