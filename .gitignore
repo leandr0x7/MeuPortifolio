@@ -25,3 +25,6 @@ dist-ssr
 
 .vercel
 .env*
+
+# Conteúdo pago do Arsenal 2x7: o repositório é público
+arsenal-pago/

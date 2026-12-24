@@ -4,13 +4,14 @@ import HeroSimple from '../components/folio/HeroSimple'
 import PortraitLayer from '../components/folio/PortraitLayer'
 import AboutSection from '../components/folio/AboutSection'
 import WorkSection from '../components/folio/WorkSection'
+import ServicesSection from '../components/folio/ServicesSection'
 import ContactSection from '../components/folio/ContactSection'
 
 /*
  * One-page fiel à referência (drukarov.com):
  * hero simples (texto à esquerda, retrato à direita) → retrato fixo →
  * sobre (texto sobre a foto desfocada) → projetos (fundo parallax + linhas
- * com hover) → contato (esfera de partículas + horário local).
+ * com hover) → serviços e método → contato (esfera de partículas + horário local).
  * O chrome fixo (logo, menu, WhatsApp) vive no App.
  */
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
 
       <AboutSection />
       <WorkSection />
+      <ServicesSection />
       <ContactSection />
     </motion.main>
   )

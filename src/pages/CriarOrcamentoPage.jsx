@@ -216,7 +216,7 @@ export default function CriarOrcamentoPage() {
   const doModelo = (id) => {
     const m = modelosAdvocacia(d.cliente)
     const vazia = (x) => !x.itens.some((i) => i.nome.trim() || String(i.valor).trim())
-    const base = { ...d, projeto: d.projeto || 'Site do escritório', pagamento: d.pagamento || PAGAMENTO_PADRAO, cartao: true, extras: false }
+    const base = { ...d, projeto: d.projeto || 'Site do escritório', pagamento: d.pagamento || PAGAMENTO_PADRAO, cartao: true }
     if (id === 'ambas') {
       if (!d.opcoes.every(vazia) && !window.confirm('Trocar as opções atuais pelas duas opções de advocacia?')) return
       setD({ ...base, opcoes: [m.pagina, m.completo] })
@@ -346,7 +346,7 @@ export default function CriarOrcamentoPage() {
               <Campo label="Domínio e hospedagem (bloco em destaque)" className="sm:col-span-2"><textarea rows={3} className={input} value={o.dominio || ''} onChange={setCampoO('dominio')} placeholder="Opcional" /></Campo>
             </div>
             <label className="type-body flex cursor-pointer items-center gap-3 text-grey-light">
-              <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={Boolean(o.recomendada)} onChange={(e) => setO({ recomendada: e.target.checked })} />
+              <input type="checkbox" className="h-4 w-4 accent-accent" checked={Boolean(o.recomendada)} onChange={(e) => setO({ recomendada: e.target.checked })} />
               Marcar esta opção como recomendada
             </label>
           </div>
@@ -404,11 +404,11 @@ export default function CriarOrcamentoPage() {
             <Campo label="Observações" className="sm:col-span-2"><textarea rows={4} className={input} value={d.obs} onChange={set('obs')} /></Campo>
           </div>
           <label className="type-body flex cursor-pointer items-center gap-3 text-grey-light">
-            <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={d.cartao !== false} onChange={(e) => setD({ ...d, cartao: e.target.checked })} />
+            <input type="checkbox" className="h-4 w-4 accent-accent" checked={d.cartao !== false} onChange={(e) => setD({ ...d, cartao: e.target.checked })} />
             Mostrar parcelamento no cartão (até 3x sem juros, até 12x com juros)
           </label>
           <label className="type-body -mt-6 flex cursor-pointer items-center gap-3 text-grey-light">
-            <input type="checkbox" className="h-4 w-4 accent-[#ba7729]" checked={d.extras !== false} onChange={(e) => setD({ ...d, extras: e.target.checked })} />
+            <input type="checkbox" className="h-4 w-4 accent-accent" checked={d.extras !== false} onChange={(e) => setD({ ...d, extras: e.target.checked })} />
             Mostrar os extras do catálogo, caso o cliente queira algo a mais
           </label>
 

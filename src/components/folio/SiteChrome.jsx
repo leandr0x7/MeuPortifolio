@@ -18,13 +18,14 @@ function WhatsappIcon({ size = 26 }) {
 
 /*
  * Chrome fixo da referência (drukarov.com):
- * — logo no canto superior esquerdo (link para #start)
- * — menu no canto superior direito com sublinhado branco + hover laranja
+ * — logo no canto superior esquerdo (volta ao menu de entrada)
+ * — menu no canto superior direito com sublinhado branco + hover prata
  * — ícone do WhatsApp fixo no canto inferior esquerdo
  */
 const MENU = [
   { id: 'about', label: 'Sobre' },
   { id: 'work', label: 'Projetos' },
+  { id: 'services', label: 'Serviços', className: 'max-md:hidden' }, // no celular não cabe ao lado da marca
   { id: 'contact', label: 'Contato' },
 ]
 
@@ -37,7 +38,7 @@ const appear = (delay) => ({
 export default function SiteChrome() {
   const { pathname } = useLocation()
   const [active, setActive] = useState('start')
-  const isHome = pathname === '/'
+  const isHome = pathname === '/portfolio'
   // páginas de orçamento enviadas ao cliente: só a marca, sem links que tirem ele dali
   const semMenu = pathname === '/proposta' || pathname === '/orcamento' || pathname.startsWith('/p/')
 
@@ -47,7 +48,7 @@ export default function SiteChrome() {
       setActive('')
       return
     }
-    const sections = ['start', 'about', 'work', 'contact']
+    const sections = ['start', 'about', 'work', 'services', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean)
     const observer = new IntersectionObserver(
@@ -62,6 +63,9 @@ export default function SiteChrome() {
     return () => observer.disconnect()
   }, [isHome])
 
+  // o menu de cartões já é a navegação
+  if (pathname === '/') return null
+
   return (
     <>
       {/* logo */}
@@ -75,7 +79,7 @@ export default function SiteChrome() {
           </p>
         ) : (
           <Link
-            to="/#start"
+            to="/"
             className="block h-[44px] w-[130px] overflow-hidden opacity-60 transition-opacity duration-300 hover:opacity-100"
           >
             <p className="whitespace-pre font-display text-[18px] font-bold leading-[22px] tracking-tight text-ink">
@@ -92,7 +96,7 @@ export default function SiteChrome() {
       >
         {MENU.map((item, i) => (
           <motion.div key={item.id} {...appear(0.15 + i * 0.08)} className={item.className}>
-            <Link to={item.to || `/#${item.id}`} className="group relative block">
+            <Link to={item.to || `/portfolio#${item.id}`} className="group relative block">
               <p
                 className={`type-h6 transition-colors duration-300 ${
                   active === item.id ? 'text-ink' : 'text-grey-light group-hover:text-ink'

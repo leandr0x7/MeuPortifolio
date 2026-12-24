@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import Reveal from '../components/folio/Reveal'
+import BotaoCurtir from '../components/folio/BotaoCurtir'
 import Carousel from '../components/folio/Carousel'
 import FeatureTicker from '../components/folio/FeatureTicker'
 import LaptopMockup from '../components/portfolio/LaptopMockup'
 import PhoneMockup from '../components/portfolio/PhoneMockup'
 import { getNextProject } from '../data/projects'
+import { useVisita } from '../data/curtidas'
 import { getCaseStudy } from '../data/caseStudies'
 
 /*
@@ -143,6 +145,7 @@ function FeatureBlocks({ items }) {
 export default function ProjectPage({ project }) {
   const next = getNextProject(project.slug)
   const cs = getCaseStudy(project.slug)
+  useVisita(project.slug)
   /* montagens de telas de app não podem ser cortadas: contain sobre o fundo do app */
   const fit = project.device === 'mobile' ? 'object-contain bg-[#13132b]' : 'object-cover'
 
@@ -158,7 +161,7 @@ export default function ProjectPage({ project }) {
       <header className="mx-auto w-[88%] pb-16 pt-40 md:w-[72%]">
         <Reveal>
           <Link
-            to="/#work"
+            to="/portfolio#work"
             className="type-label-xs mb-10 inline-flex items-center gap-2 text-grey-light transition-colors hover:text-ink"
           >
             <ArrowLeft size={14} />
@@ -176,18 +179,19 @@ export default function ProjectPage({ project }) {
         <Reveal delay={0.15}>
           <p className="type-body mt-8 max-w-[720px] text-grey-light">{project.intro}</p>
         </Reveal>
-        {project.liveUrl && (
-          <Reveal delay={0.2}>
+        <Reveal delay={0.2} className="mt-10 flex flex-wrap items-center gap-3">
+          {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="type-label mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-bg transition-opacity duration-300 hover:opacity-80"
+              className="type-label inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-bg transition-opacity duration-300 hover:opacity-80"
             >
               Ver site online <ArrowUpRight size={16} />
             </a>
-          </Reveal>
-        )}
+          )}
+          <BotaoCurtir project={project} />
+        </Reveal>
       </header>
 
       {/* screenshot em destaque — phone para mobile, notebook para web */}

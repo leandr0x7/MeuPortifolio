@@ -1,6 +1,6 @@
 /*
  * Link com o sublinhado da referência: barra branca fixa que sai para a
- * direita no hover enquanto uma barra laranja (#ba7729) entra pela esquerda.
+ * direita no hover enquanto uma barra prata entra pela esquerda.
  */
 export default function UnderlineLink({
   href,

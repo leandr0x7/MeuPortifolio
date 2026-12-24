@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Reveal from '../components/folio/Reveal'
 import Parcelas, { resumoParcelas } from '../components/folio/Parcelas'
 import { ADDONS, BASES, CONFIG, PLANS, PRESETS, computeQuote, isAvailable, parseMoney } from '../data/servicos'
@@ -27,7 +28,8 @@ function StepTitle({ n, title, text }) {
 }
 
 export default function OrcamentoPage() {
-  const [base, setBase] = useState('institucional')
+  const [params] = useSearchParams() // ?tipo=loja já abre no pacote certo
+  const [base, setBase] = useState(() => BASES.find((b) => b.id === params.get('tipo'))?.id ?? 'institucional')
   const [variant, setVariant] = useState({})
   const [add, setAdd] = useState({})
   // undefined = ainda não escolheu; null = escolheu "Sem mensalidade" (obrigatório escolher antes de enviar)
@@ -357,7 +359,7 @@ export default function OrcamentoPage() {
             <span className="text-ink">{q.days ? `${q.days} dias úteis` : '—'}</span>
           </div>
           <label className="flex cursor-pointer items-start gap-3 text-[14px] text-grey-light">
-            <input type="checkbox" checked={pix} onChange={(e) => setPix(e.target.checked)} className="mt-1 h-4 w-4 accent-[#ba7729]" />
+            <input type="checkbox" checked={pix} onChange={(e) => setPix(e.target.checked)} className="mt-1 h-4 w-4 accent-accent" />
             <span>
               Pagar à vista e ganhar <b className="text-ink">{CONFIG.pixDiscount * 100}% de desconto</b>
             </span>

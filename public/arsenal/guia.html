@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guia de Motion — Arsenal</title>
+<title>Guia de Motion — Arsenal 2x7</title>
 <meta name="description" content="Tudo que um web designer precisa saber sobre animação: princípios, easing, duração, performance, técnicas, acessibilidade e como pedir animações para IA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="app.css">
 <style>
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 120px}
-.toc{position:sticky;top:84px;align-self:start;padding-top:56px;display:grid;gap:2px;font-size:13.5px}
-.toc a{color:var(--muted);padding:6px 10px;border-radius:8px;border-left:2px solid transparent;transition:.2s}
+.toc{position:sticky;top:84px;padding-top:56px;font-size:13.5px}
+.toc summary{display:none}
+.toc a{display:block;margin-bottom:2px;color:var(--muted);padding:6px 10px;border-radius:8px;border-left:2px solid transparent;transition:.2s}
 .toc a:hover{color:var(--text);background:var(--bg2)}
 .toc a.on{color:var(--text);border-left-color:var(--acc);background:var(--bg2)}
 article{max-width:820px;padding-top:56px}
@@ -73,17 +74,37 @@ input[type=range]{accent-color:var(--acc);width:180px}
 .vs .bad{border:1px solid rgba(255,107,92,.35);background:rgba(255,107,92,.06)}
 .vs .good{border:1px solid rgba(212,255,61,.35);background:rgba(212,255,61,.05)}
 .vs b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}.cards,.gloss,.vs{grid-template-columns:1fr}.lane{grid-template-columns:110px 1fr}}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:80px}
+  .toc{position:static;margin-top:20px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font-size:15px}
+  .toc summary{display:flex;justify-content:space-between;padding:13px 16px;font-weight:500;cursor:pointer;list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:'▾';color:var(--acc)}
+  .toc[open] summary::after{content:'▴'}
+  .toc a{padding:11px 16px;border-radius:0;margin:0;border-top:1px solid var(--line)}
+  article{padding-top:32px}
+  section{padding-top:48px;scroll-margin-top:110px}
+  table{display:block;overflow-x:auto}
+  p,li,td{overflow-wrap:anywhere}
+  .cards,.gloss,.vs{grid-template-columns:1fr}.lane{grid-template-columns:110px 1fr}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="index.html"><span class="logo-mark"></span>Arsenal</a>
-  <nav class="top-nav"><a href="./">Biblioteca</a><a href="cores.html">Cores</a><a href="guia.html" aria-current="page">Guia de estudo</a></nav>
+  <a class="logo" href="./"><span class="logo-mark"></span>Arsenal 2x7</a>
+  <nav class="top-nav" aria-label="Áreas do arsenal">
+    <a href="./">Efeitos</a>
+    <a href="cores.html">Paletas de cores</a>
+    <a href="guia.html" aria-current="page">Guia de estudos</a>
+  </nav>
+  <div class="top-acts">
+    <a class="ghost" href="/">← Início</a>
+  </div>
 </header>
 
 <div class="layout">
-  <nav class="toc" id="toc">
+  <nav aria-label="Índice do guia"><details class="toc" id="toc" open>
+    <summary>Índice do guia</summary>
     <a href="#fundamentos">01 Por que animar</a>
     <a href="#principios">02 Princípios</a>
     <a href="#duracao">03 Duração</a>
@@ -95,7 +116,7 @@ input[type=range]{accent-color:var(--acc);width:180px}
     <a href="#prompts">09 Prompts para IA</a>
     <a href="#glossario">10 Glossário</a>
     <a href="#checklist">11 Checklist</a>
-  </nav>
+  </details></nav>
 
   <article>
     <div class="hero-g">
@@ -425,6 +446,13 @@ $('#check').addEventListener('change', () => {
   const on = [...document.querySelectorAll('#check input:checked')].map(x => +x.dataset.i);
   try { localStorage.setItem('arsenal-check', JSON.stringify(on)); } catch {}
 });
+
+// Índice: sempre aberto no computador; no celular abre ao tocar e fecha ao escolher
+const toc = $('#toc'), largo = matchMedia('(min-width:901px)');
+const ajustarIndice = () => { toc.open = largo.matches; };
+largo.addEventListener('change', ajustarIndice);
+ajustarIndice();
+toc.addEventListener('click', e => { if (e.target.closest('a') && !largo.matches) toc.open = false; });
 
 // Sumário ativo conforme a seção visível
 const links = [...document.querySelectorAll('#toc a')];

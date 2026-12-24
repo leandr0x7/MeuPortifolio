@@ -31,7 +31,7 @@
   --color-steel: #35383b;       /* token-249feaaf */
   --color-grey: #757a82;        /* token-86aa3608 */
   --color-grey-light: #999da4;  /* token-e972b80d */
-  --color-accent: #ba7729;      /* token-3dbdae4c (laranja de hover) */
+  --color-accent: #c5cad1;      /* prata: destaques e hover */
   --color-ice: #e9f3f7;         /* token-9bf29189 */
   --font-display: 'Poppins', 'Poppins Placeholder', sans-serif;
 }
@@ -50,7 +50,7 @@ body {
 }
 
 ::selection {
-  background: #ba7729;
+  background: var(--color-accent);
   color: #0d0d0d;
 }
 
@@ -134,3 +134,79 @@ body {
     width: 100%;
   }
 }
+
+/* ─── SERVIÇOS: desenhos animados (ServicesSection.jsx) ───
+   O estado sem animação é o desenho pronto, para quem pede menos movimento. */
+.sv-painel {
+  background:
+    radial-gradient(90% 45% at 10% 78%, rgba(150, 156, 166, 0.26), transparent 70%),
+    radial-gradient(80% 35% at 100% 12%, rgba(120, 126, 136, 0.24), transparent 70%),
+    #101113;
+}
+.sv-luz {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0px), rgba(214, 220, 230, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.sv-painel:hover .sv-luz { opacity: 1; }
+.sv-painel svg * { transform-box: fill-box; transform-origin: center; }
+.sv-cursor { transform: translate(52px, 28px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-cursor { animation: sv-cursor 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .sv-botao { animation: sv-botao 3.6s ease-out infinite; }
+  .sv-venda { animation: sv-venda 3.6s ease-out infinite; }
+  .sv-traco { stroke-dasharray: 1; animation: sv-traco 4s ease-in-out infinite; }
+  .sv-surge { animation: sv-surge 4s ease-out infinite; animation-delay: calc(var(--i) * 0.14s); }
+  .sv-produto { animation: sv-produto 3.4s cubic-bezier(0.5, 0, 0.75, 0) infinite; }
+  .sv-conta { animation: sv-conta 3.4s ease-out infinite; }
+  .sv-painel .sv-barra { transform-origin: bottom; animation: sv-barra 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: calc(var(--i) * 0.12s); }
+  .sv-resposta { animation: sv-resposta 3.6s ease-out infinite; }
+  .sv-ponto { animation: sv-ponto 0.9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.14s); }
+  .sv-encaixa { animation: sv-encaixa 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: calc(var(--i) * 0.13s); }
+  .sv-painel .sv-tela { transform-origin: 0 0; animation: sv-tela 4s ease-in-out infinite; }
+  .sv-alca { animation: sv-alca 4s ease-in-out infinite; }
+  .sv-ajuste { animation: sv-ajuste 4s ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s); }
+  .sv-recado { animation: sv-recado 3s ease-in-out infinite; }
+  .sv-painel .sv-campo { transform-origin: left; animation: sv-campo 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: calc(var(--i) * 0.35s); }
+  .sv-volta { stroke-dasharray: 1; animation: sv-volta 3.8s ease-in-out infinite; }
+  .sv-certo { stroke-dasharray: 1; animation: sv-certo 3.8s ease-out infinite; }
+}
+@keyframes sv-cursor { 0%, 8% { transform: translate(84px, 38px); } 34%, 40% { transform: translate(50px, 28px); } 44% { transform: translate(50px, 28px) scale(0.8); } 50%, 72% { transform: translate(50px, 28px); } 96%, 100% { transform: translate(84px, 38px); } }
+@keyframes sv-botao { 0%, 40%, 54%, 100% { transform: scale(1); } 45% { transform: scale(0.9); } }
+@keyframes sv-venda { 0%, 44% { opacity: 0; transform: translateY(12px); } 56%, 80% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes sv-traco { 0%, 6% { stroke-dashoffset: 1; } 32%, 86% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sv-surge { 0%, 24% { opacity: 0; transform: translateY(-6px); } 38%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes sv-produto { 0% { opacity: 0; transform: translateY(-10px); } 12%, 24% { opacity: 1; transform: none; } 42% { opacity: 1; transform: translateY(26px) scale(0.8); } 43%, 100% { opacity: 0; transform: translateY(26px) scale(0.8); } }
+@keyframes sv-conta { 0%, 42% { transform: scale(0); } 50% { transform: scale(1.3); } 56%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+@keyframes sv-barra { 0% { transform: scaleY(0.12); } 34%, 82% { transform: scaleY(1); } 100% { transform: scaleY(0.12); } }
+@keyframes sv-resposta { 0%, 14% { opacity: 0; transform: translateY(8px); } 26%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes sv-ponto { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-3px); } }
+@keyframes sv-encaixa { 0% { opacity: 0; transform: translateX(-16px); } 22%, 84% { opacity: var(--o); transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes sv-tela { 0%, 100% { transform: scale(0.55, 0.6); } 40%, 70% { transform: scale(1); } }
+@keyframes sv-alca { 0%, 100% { transform: translate(-31.5px, -15.2px); } 40%, 70% { transform: none; } }
+@keyframes sv-ajuste { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(14px); } }
+@keyframes sv-recado { 0%, 12% { opacity: 0; transform: translateX(-17px); } 24% { opacity: 1; } 62% { opacity: 1; transform: translateX(17px); } 72%, 100% { opacity: 0; transform: translateX(17px); } }
+@keyframes sv-campo { 0%, 8% { transform: scaleX(0); } 30%, 80% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes sv-volta { 0% { stroke-dashoffset: 1; } 42%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sv-certo { 0%, 40% { stroke-dashoffset: 1; opacity: 0; } 42% { opacity: 1; } 56%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* ─── MENU DE ENTRADA (LinksPage.jsx) ─── */
+.mn-telas { mask-image: linear-gradient(to right, transparent, #000 38%); }
+.mn-foto { mask-image: linear-gradient(to right, #000 62%, transparent); }
+@media (min-width: 640px) { .mn-efeitos { mask-image: linear-gradient(to right, transparent, #000 24%); } }
+/* recorta cada efeito da pilha com canto arredondado (telinha 360x225 + 7 de respiro = 232) */
+.mn-pilha { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 232'%3E%3Crect width='360' height='225' rx='12'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y; }
+/* fio claro em volta: vários efeitos são escuros e sumiriam uns nos outros */
+.mn-pilha::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 232'%3E%3Crect x='1' y='1' width='358' height='223' rx='11' fill='none' stroke='white' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y; }
+.mn-marca {
+  font: 800 clamp(27px, 8.6vw, 58px)/1.05 'Syne', var(--font-display);
+  letter-spacing: -0.04em;
+  color: transparent; background: linear-gradient(180deg, #fff 35%, #a9adb4); background-clip: text;
+}
+.mn-arsenal { font: 800 clamp(24px, 7.6vw, 46px)/1 'Syne', var(--font-display); letter-spacing: -0.04em; }
+@media (prefers-reduced-motion: no-preference) {
+  .mn-sobe { animation: mn-rolar 52s linear infinite; }
+  .mn-desce { animation: mn-rolar 62s linear infinite reverse; }
+}
+@keyframes mn-rolar { to { transform: translateY(-50%); } }

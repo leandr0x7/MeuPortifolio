@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
-import { ADDONS, BASES, CONFIG } from '../data/servicos'
+import { BASES, CONFIG, extrasPara, pacotesDe } from '../data/servicos'
 import { computeProposta, decodeProposta, opcoesDe } from '../data/proposta'
 import Parcelas from '../components/folio/Parcelas'
 
 const brl = (n) => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const UNIDADE = { pág: ' por página', h: ' por hora', '100 produtos': ' a cada 100 produtos' }
 
-/* Extras do catálogo que o cliente pode pedir além do orçado (os que já estão na proposta ficam de fora). */
+/* Extras que combinam com o projeto e que o cliente pode pedir além do orçado. */
 function Extras({ data, opcoes }) {
   const itens = opcoes.flatMap((o) => o.itens)
-  const nomes = new Set(itens.map((i) => (i.nome || '').trim().toLowerCase()))
-  // id do pacote: o do catálogo ou, em propostas antigas, pelo nome
-  const pacotes = new Set(itens.map((i) => i.pacote || BASES.find((b) => b.name === i.nome)?.id).filter(Boolean))
-  const lista = ADDONS.filter((a) => !nomes.has(a.name.toLowerCase()) && (!a.only || a.only.some((id) => pacotes.has(id))))
+  const pacotes = new Set(pacotesDe(itens))
+  const lista = extrasPara(itens, data.projeto)
   const pedir = (a) =>
     `https://wa.me/${CONFIG.whatsapp}?text=` +
     encodeURIComponent(`Olá, ${CONFIG.owner}! Sou ${data.cliente || 'o cliente'} e vi a proposta${data.projeto ? ` "${data.projeto}"` : ''}. Quero incluir: ${a.name}.`)

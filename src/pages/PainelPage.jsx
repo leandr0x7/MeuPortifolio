@@ -11,7 +11,7 @@ import { Noindex } from './PropostaPage'
 // `to` = rota deste app React; `href` = página estática ou outro site (abre recarregando)
 const GRUPOS = [
   {
-    titulo: 'Arsenais',
+    titulo: 'Arsenal 2x7',
     itens: [
       { nome: 'Arsenal de motion', desc: 'Hero sections, componentes e animações com prompt e código.', href: '/arsenal/index.html' },
       { nome: 'Arsenal de cores', desc: 'Paletas prontas por nicho, com prévia e CSS para copiar.', href: '/arsenal/cores.html' },
@@ -22,6 +22,7 @@ const GRUPOS = [
   {
     titulo: 'Orçamentos',
     itens: [
+      { nome: 'Menu de entrada', desc: 'Primeira página do site, com os cartões.', to: '/' },
       { nome: 'Criar orçamento', desc: 'Monta uma proposta avulsa e gera o link para o cliente.', to: '/criar-orcamento' },
       { nome: 'Orçamento (catálogo)', desc: 'Página de pacotes e extras para o cliente montar sozinho.', to: '/orcamento' },
     ],

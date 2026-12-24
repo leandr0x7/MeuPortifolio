@@ -199,6 +199,40 @@ export const ADDONS = [
   { id: 'hora', name: 'Horas de desenvolvimento avulso', price: 97, days: 1, unit: 'h', multi: true, inc: [], desc: 'Para ajustes, integrações ou funções que não estão na lista.' },
 ]
 
+/* Extras oferecidos na proposta, por tipo de projeto: o que mais combina vem primeiro,
+ * e o que não faz sentido (ex.: frete em site institucional) fica fora da lista. */
+const EXTRAS_POR_TIPO = {
+  juridico: ['pagina', 'dominio', 'seo', 'treino', 'hora'],
+  landing: ['seo', 'dominio', 'pagina', 'zap', 'gateway', 'hora'],
+  vitrine: ['seo', 'dominio', 'zap', 'gateway', 'frete', 'pagina', 'treino', 'hora'],
+  institucional: ['pagina', 'seo', 'dominio', 'zap', 'treino', 'hora'],
+  blog: ['seo', 'dominio', 'pagina', 'treino', 'zap', 'hora'],
+  loja: ['produtos', 'frete', 'seo', 'zap', 'dominio', 'treino', 'pagina', 'hora'],
+  lojamedida: ['seo', 'zap', 'treino', 'pagina', 'hora'],
+  sistema: ['treino', 'zap', 'gateway', 'hora'],
+  extensao: ['treino', 'hora'],
+  automacao: ['zap', 'treino', 'hora'],
+  ferramenta: ['dominio', 'seo', 'treino', 'hora'],
+}
+
+/* Pacotes de uma proposta: o id do catálogo ou, em propostas antigas, o nome igual ao do pacote. */
+export const pacotesDe = (itens) => [...new Set(itens.map((i) => i.pacote || BASES.find((b) => b.name === i.nome)?.id).filter(Boolean))]
+
+/* Extras para oferecer numa proposta, já na ordem certa. Item escrito à mão, sem pacote: deduz pelo texto. */
+export function extrasPara(itens, projeto = '') {
+  const texto = [projeto, ...itens.flatMap((i) => [i.nome, i.desc])].join(' ')
+  let tipos = pacotesDe(itens)
+  if (/jur[ií]dic|advoca|advogad/i.test(texto)) tipos = ['juridico']
+  else if (!tipos.length) {
+    const nomes = [projeto, ...itens.map((i) => i.nome)].join(' ')
+    tipos = [/loja|vitrine|cat[aá]logo|e-?commerce/i.test(nomes) ? 'vitrine' : /sistema/i.test(nomes) ? 'sistema' : 'institucional']
+  }
+  const jaTem = new Set(itens.map((i) => (i.nome || '').trim().toLowerCase()))
+  return [...new Set(tipos.flatMap((t) => EXTRAS_POR_TIPO[t] || EXTRAS_POR_TIPO.institucional))]
+    .map((id) => ADDONS.find((a) => a.id === id))
+    .filter((a) => !jaTem.has(a.name.toLowerCase()))
+}
+
 export const PLANS = [
   { id: 'basico', name: 'Básico', price: 147, desc: 'Hospedagem, backup e pequenas edições.' },
   { id: 'intermediario', name: 'Intermediário', price: 347, desc: 'Básico + atualizações, monitoramento e suporte por WhatsApp.' },

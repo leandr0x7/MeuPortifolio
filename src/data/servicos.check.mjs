@@ -27,3 +27,20 @@ assert.ok(p[11].total * (1 - 0.124) >= 1647)
 assert.deepEqual(installments(0), [])
 console.log('parcelas ok')
 
+
+// extras da proposta: combinam com o projeto ofertado e vêm na ordem certa
+import { ADDONS, BASES, extrasPara } from './servicos.js'
+import { modelosAdvocacia } from './modelos.js'
+const ids = (itens, projeto) => extrasPara(itens, projeto).map((a) => a.id)
+const adv = modelosAdvocacia('Dra. Ana')
+assert.deepEqual(ids([...adv.pagina.itens, ...adv.completo.itens]), ['pagina', 'dominio', 'seo', 'treino', 'hora'])
+assert.ok(!ids([{ nome: 'Site institucional', pacote: 'institucional' }]).some((id) => ['gateway', 'frete'].includes(id)))
+assert.equal(ids([{ nome: 'Site feito à mão' }])[0], 'pagina') // sem pacote: trata como institucional
+assert.ok(ids([{ nome: 'Loja da Maria' }]).includes('frete'))
+assert.equal(ids([{ nome: 'Loja virtual pronta' }])[0], 'produtos') // proposta antiga, só com o nome
+assert.ok(!ids([{ nome: 'Site', pacote: 'institucional' }, { nome: 'Página extra' }]).includes('pagina')) // já orçado
+for (const b of BASES) {
+  const l = extrasPara([{ nome: b.name, pacote: b.id }])
+  assert.ok(l.length && l.every((a) => ADDONS.includes(a) && (!a.only || a.only.includes(b.id)) && !a.inc.includes(b.id)), b.id)
+}
+console.log('extras ok')

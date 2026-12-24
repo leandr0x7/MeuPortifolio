@@ -9,11 +9,12 @@ import OrcamentoPage from './pages/OrcamentoPage'
 import CriarOrcamentoPage from './pages/CriarOrcamentoPage'
 import PropostaPage from './pages/PropostaPage'
 import PainelPage from './pages/PainelPage'
+import LinksPage from './pages/LinksPage'
 import SiteChrome from './components/folio/SiteChrome'
 import { projects } from './data/projects'
 
 /*
- * Rotas espelhando a referência: one-page em "/" e uma rota de estudo de
+ * Rotas espelhando a referência: one-page em "/portfolio" e uma rota de estudo de
  * caso por projeto no nível raiz (como ./rsbank e ./crave no original).
  * O chrome fixo persiste entre as páginas; AnimatePresence cuida das
  * transições de rota.
@@ -28,14 +29,18 @@ function ScrollManager() {
   }, [])
 
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
-        return
-      }
+    const ir = () => {
+      const el = hash && document.getElementById(hash.slice(1))
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+      return !!el
     }
+    if (ir()) return
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (!hash) return
+    // vindo de outra página, a seção só existe depois da transição: espera até 3s por ela
+    const fim = Date.now() + 3000
+    const id = setInterval(() => { if (ir() || Date.now() > fim) clearInterval(id) }, 100)
+    return () => clearInterval(id)
   }, [pathname, hash])
 
   return null
@@ -50,7 +55,9 @@ export default function App() {
       <SiteChrome />
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Home />} />
+          {/* "/" é o menu de entrada; links antigos como /#work seguem para o portfólio */}
+          <Route path="/" element={location.hash ? <Navigate to={{ pathname: '/portfolio', hash: location.hash }} replace /> : <LinksPage />} />
+          <Route path="/portfolio" element={<Home />} />
           <Route path="/orcamento" element={<OrcamentoPage />} />
           <Route path="/criar-orcamento" element={<CriarOrcamentoPage />} />
           <Route path="/proposta" element={<PropostaPage />} />
