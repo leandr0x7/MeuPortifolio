@@ -278,4 +278,4 @@ addEventListener('hashchange', route);
 $('#count').textContent = CATALOG.length;
 renderFilters();
 render();
-addEventListener('load', route); // depois do conta.js
+addEventListener('DOMContentLoaded', route); // depois do conta.js, sem esperar as prévias baixarem
