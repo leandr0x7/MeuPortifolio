@@ -53,7 +53,8 @@ export default function Tecido() {
     medir()
     addEventListener('resize', medir)
     let id
-    const girar = (ms) => { pintar(ms); id = requestAnimationFrame(girar) }
+    // atrás da abertura (public/abertura.js) fica parado, para não disputar a placa de vídeo
+    const girar = (ms) => { if (!document.querySelector('#abertura:not(.sai)')) pintar(ms); id = requestAnimationFrame(girar) }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) id = requestAnimationFrame(girar)
     return () => { cancelAnimationFrame(id); removeEventListener('resize', medir) }
   }, [])
