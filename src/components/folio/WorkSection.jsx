@@ -5,20 +5,20 @@ import Reveal from './Reveal'
 import BotaoCurtir from './BotaoCurtir'
 import { projects } from '../../data/projects'
 import { useCurtidas } from '../../data/curtidas'
-import { AREAS, areaMaisProcurada, maisCurtido, ordenar } from '../../data/ranking'
+import { AREAS, areaMaisProcurada, maisCurtido } from '../../data/ranking'
 
 /*
  * Seção Work da referência: imagem de fundo com parallax + blur progressivo
  * no scroll, título central e lista de projetos em linhas de 420px separadas
  * por hairlines. No hover, o banner do projeto revela atrás do título.
- * Os mais curtidos vêm primeiro, e dá para filtrar por área.
+ * A ordem e o selo "Destaque" vêm do projects.js, e dá para filtrar por área.
  */
 
 /* Fundo: workspace (Unsplash — banco gratuito, análogo à foto da referência) */
 const WORK_BG =
   'https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=2400&auto=format&fit=crop'
 
-function WorkRow({ project, index, isLast, destaque }) {
+function WorkRow({ project, index, isLast, selo }) {
   /* no celular não há hover: a linha que passa pelo meio da tela revela o banner */
   const rowRef = useRef(null)
   const [inCenter, setInCenter] = useState(false)
@@ -65,7 +65,7 @@ function WorkRow({ project, index, isLast, destaque }) {
 
       {/* fora do link: curtir não abre o projeto */}
       <div className="pointer-events-none absolute inset-x-0 bottom-5 mx-auto flex w-[88%] items-center justify-between gap-2 sm:gap-4 md:bottom-8 md:w-[72%]">
-        {destaque && <span className="type-label-xs whitespace-nowrap rounded-full bg-accent px-3 py-2 text-bg sm:px-4">Mais curtido</span>}
+        {selo && <span className="type-label-xs whitespace-nowrap rounded-full bg-accent px-3 py-2 text-bg sm:px-4">{selo}</span>}
         <BotaoCurtir project={project} className="pointer-events-auto ml-auto" />
       </div>
     </Reveal>
@@ -74,9 +74,9 @@ function WorkRow({ project, index, isLast, destaque }) {
 
 export default function WorkSection() {
   const sectionRef = useRef(null)
-  const { ranking, ordem } = useCurtidas()
+  const { ranking } = useCurtidas()
   const [area, setArea] = useState('')
-  const lista = ordenar(projects, ordem).filter((p) => !area || p.area === area)
+  const lista = projects.filter((p) => !area || p.area === area)
   const campeao = maisCurtido(projects, ranking)
   const procurada = areaMaisProcurada(projects, ranking)
 
@@ -138,7 +138,7 @@ export default function WorkSection() {
               project={project}
               index={i}
               isLast={i === lista.length - 1}
-              destaque={project.slug === campeao}
+              selo={project.slug === campeao ? 'Mais curtido' : project.destaque && 'Destaque'}
             />
           ))}
         </div>

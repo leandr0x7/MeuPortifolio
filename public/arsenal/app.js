@@ -38,7 +38,7 @@ const cache = {};
 const getCode = id => cache[id] ??= fetch(`elements/${id}.html`)
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .catch(err => { delete cache[id]; throw err; });
-// Grátis: já vem no catálogo. Pago: vem do banco, só para assinante (conta.js); null = sem acesso.
+// Grátis: já vem no catálogo. Pago: vem do banco, só para quem comprou (conta.js); null = sem acesso.
 const getConteudo = async e => e.free
   ? { prompt: e.prompt, estudo: e.study, exercicio: e.try, codigo: await getCode(e.id) }
   : conteudoPago(e.id);
@@ -125,7 +125,7 @@ function render() {
         ${e.free
           ? `<iframe data-src="elements/${e.id}.html" tabindex="-1" aria-hidden="true" title="" loading="lazy"></iframe>`
           : `<video data-src="previas/${e.id}.mp4#t=1.5" muted loop playsinline preload="metadata" aria-hidden="true"></video>`}
-        <span class="badges">${e.free ? '<span class="badge free">Grátis</span>' : `<span class="badge">${ICON.lock} Assinante</span>`}<span class="badge">${e.level}</span></span>
+        <span class="badges">${e.free ? '<span class="badge free">Grátis</span>' : `<span class="badge">${ICON.lock} Exclusivo</span>`}<span class="badge">${e.level}</span></span>
       </button>
       <div class="card-foot">
         <div><h3 data-open>${esc(e.title)}</h3><p>${e.type} · ${e.niches.join(', ')}</p></div>
@@ -192,7 +192,7 @@ async function showTab(t) {
   p.scrollTop = 0;
   if (!e.free && !liberado) {
     p.innerHTML = `<div class="tags">${e.tech.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="try"><b>Exclusivo para assinantes</b><p>O código pronto, o prompt e o estudo desta animação fazem parte da assinatura.</p>
+      <div class="try"><b>Exclusivo do acesso vitalício</b><p>Libere o código pronto, o prompt e o estudo de todas as animações por ${PRECO}, uma vez só.</p>
       <button class="btn primary" data-desbloquear>Desbloquear</button></div>`;
     return;
   }
@@ -206,7 +206,7 @@ async function showTab(t) {
   }
 }
 
-// Assinante: troca o vídeo pela animação de verdade
+// Quem comprou: troca o vídeo pela animação de verdade
 let liberado = false;
 function liberar(e, c) {
   if (liberado) return;

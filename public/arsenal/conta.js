@@ -1,33 +1,32 @@
 /*
- * Conta e assinatura do Arsenal 2x7. O conteúdo pago mora no banco e só sai para
- * assinante ou administrador (regras em supabase/arsenal.sql); aqui é só a tela.
+ * Conta e compra do Arsenal 2x7. O conteúdo pago mora no banco e só sai para
+ * quem comprou ou administrador (regras em supabase/arsenal.sql); aqui é só a tela.
  * O login é o mesmo do resto do site.
  */
-const PRECO = 'R$ 19,97'; // o valor cobrado de verdade fica em supabase/functions/assinatura/index.ts
+const PRECO = 'R$ 47,90'; // o valor cobrado de verdade fica em supabase/functions/compra/index.ts
 const WHATS = 'https://wa.me/5581991436201?text=' + encodeURIComponent('Olá! Preciso de ajuda com minha conta do Arsenal 2x7.');
 const banco = supabase.createClient('https://aofodhmxmqkpwxqlkeno.supabase.co', 'sb_publishable_GVDfIggLWQD2VB92VEwpvA_BU_AvG7q');
 const conta = $('#conta'), corpo = $('#conta-corpo');
 const dataBR = d => new Date(d).toLocaleDateString('pt-BR');
-const ativa = a => !!a?.valido_ate && new Date(a.valido_ate) > new Date();
 
 const sessao = async () => (await banco.auth.getSession()).data.session;
 
-async function chamar(acao, extra = {}) {
-  const { data, error } = await banco.functions.invoke('assinatura', { body: { acao, ...extra } });
+async function chamar(acao) {
+  const { data, error } = await banco.functions.invoke('compra', { body: { acao } });
   if (!error) return data;
   const r = await error.context?.json?.().catch(() => null);
   throw new Error(r?.erro ?? 'Não foi possível falar com o servidor. Tente de novo em instantes.');
 }
 
-async function minhaAssinatura(id) {
-  const { data, error } = await banco.from('assinaturas').select('status, valido_ate').eq('user_id', id).maybeSingle();
+async function minhaCompra(id) {
+  const { data, error } = await banco.from('compras').select('pago_em').eq('user_id', id).maybeSingle();
   if (error) throw error;
   return data;
 }
 
 const guardados = {};
 /* Só no computador do Leandro (npm run dev): tudo aberto, lido de arsenal-pago/, pasta que não vai
-   para o git nem para o site. Publicado, esse arquivo não existe e vale a regra da assinatura. */
+   para o git nem para o site. Publicado, esse arquivo não existe e só abre para quem comprou. */
 const tudoAberto = location.hostname === 'localhost'
   ? fetch('/arsenal-pago/conteudo.json').then(r => r.json()).then(l => { l.forEach(c => { guardados[c.id] = c; }); return true; }).catch(() => false)
   : Promise.resolve(false);
@@ -37,8 +36,8 @@ const temAcesso = async () => {
   if (await tudoAberto) return true;
   const s = await sessao();
   if (!s) return false;
-  const [{ data: admin }, { data: assinante }] = await Promise.all([banco.rpc('is_admin'), banco.rpc('is_assinante')]);
-  return !!(admin || assinante);
+  const [{ data: admin }, { data: comprou }] = await Promise.all([banco.rpc('is_admin'), banco.rpc('is_assinante')]);
+  return !!(admin || comprou);
 };
 
 /* Conteúdo pago de um elemento. null = sem acesso (e a janela da conta já abriu). */
@@ -53,9 +52,9 @@ async function conteudoPago(id) {
     return data;
   };
   let c = await ler();
-  if (!c) { // venceu? pode ter sido renovada: confere no Mercado Pago antes de barrar
-    const a = await minhaAssinatura(s.user.id);
-    if (a && !ativa(a) && ativa(await chamar('conferir').catch(() => null))) c = await ler();
+  if (!c) { // foi pagar e fechou a página (Pix)? confere no Mercado Pago antes de barrar
+    const m = await minhaCompra(s.user.id);
+    if (m && !m.pago_em && (await chamar('conferir').catch(() => null))?.pago_em) c = await ler();
   }
   if (!c) { abrirConta(); return null; }
   return guardados[id] = c;
@@ -66,7 +65,7 @@ let modo = 'criar';
 
 const telaEntrar = () => `
   <h2>${modo === 'criar' ? 'Crie sua conta' : 'Entre na sua conta'}</h2>
-  <p class="muted">${modo === 'criar' ? `Assinatura de ${PRECO} por mês. Primeiro a conta, depois o pagamento.` : 'Use o e-mail e a senha do seu cadastro.'}</p>
+  <p class="muted">${modo === 'criar' ? `${PRECO} uma vez só, com acesso vitalício. Primeiro a conta, depois o pagamento.` : 'Use o e-mail e a senha do seu cadastro.'}</p>
   <form id="f-entrar">
     <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
     <label>Senha<input name="senha" type="password" minlength="8" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}" required></label>
@@ -75,27 +74,24 @@ const telaEntrar = () => `
   </form>
   <p class="muted"><button class="elo" data-modo>${modo === 'criar' ? 'Já tenho conta' : 'Ainda não tenho conta'}</button> · <a class="elo" href="${WHATS}" target="_blank" rel="noopener">Preciso de ajuda</a></p>`;
 
-const telaAssinar = email => `
-  <h2>Assine o Arsenal 2x7</h2>
-  <p class="preco"><b>${PRECO}</b> por mês</p>
+const telaComprar = () => `
+  <h2>Acesso vitalício ao Arsenal 2x7</h2>
+  <p class="preco"><b>${PRECO}</b> uma vez só</p>
   <ul class="vantagens">
     <li>Todos os ${CATALOG.length} efeitos liberados</li>
     <li>Código pronto, prompt fiel e estudo de cada animação</li>
-    <li>Novos efeitos incluídos enquanto a assinatura estiver ativa</li>
-    <li>Cancele aqui mesmo, quando quiser</li>
+    <li>Novos efeitos incluídos, sem pagar de novo</li>
+    <li>Sem mensalidade</li>
   </ul>
-  <form id="f-assinar">
-    <label>E-mail da sua conta no Mercado Pago<input name="email" type="email" value="${esc(email)}" required></label>
-    <p class="muted">Precisa ser o mesmo e-mail que você vai usar no pagamento, senão ele é recusado. A cobrança é no cartão de crédito.</p>
+  <form id="f-comprar">
+    <p class="muted">Pix, cartão ou saldo, na página do Mercado Pago. Você tem 7 dias para desistir e receber o dinheiro de volta.</p>
     <p class="erro" role="alert"></p>
     <button class="btn primary">Ir para o pagamento</button>
   </form>`;
 
-const telaAtiva = a => `
-  <h2>Sua assinatura</h2>
-  <p>${a.status === 'cancelled' ? `Cancelada. Você ainda tem acesso até <b>${dataBR(a.valido_ate)}</b>.` : `Ativa. Acesso garantido até <b>${dataBR(a.valido_ate)}</b>, e renova sozinha.`}</p>
-  <p class="erro" role="alert"></p>
-  <button class="btn" data-${a.status === 'cancelled' ? 'reassinar>Assinar de novo' : 'cancelar>Cancelar assinatura'}</button>`;
+const telaPago = c => `
+  <h2>Acesso vitalício liberado</h2>
+  <p>Pago em <b>${dataBR(c.pago_em)}</b>. Todos os efeitos estão abertos para você, inclusive os novos.</p>`;
 
 const telaAdmin = () => `
   <h2>Administrador</h2>
@@ -112,9 +108,9 @@ async function abrirConta() {
     const s = await sessao();
     if (!s) { corpo.innerHTML = telaEntrar(); return; }
     const { data: admin } = await banco.rpc('is_admin');
-    let a = admin ? null : await minhaAssinatura(s.user.id);
-    if (a && !ativa(a)) a = await chamar('conferir').catch(() => a); // pagou agora há pouco ou renovou
-    corpo.innerHTML = (admin ? telaAdmin() : ativa(a) ? telaAtiva(a) : telaAssinar(s.user.email))
+    let m = admin ? null : await minhaCompra(s.user.id);
+    if (m) m = await chamar('conferir').catch(() => m); // pagou agora há pouco, ou foi estornado
+    corpo.innerHTML = (admin ? telaAdmin() : m?.pago_em ? telaPago(m) : telaComprar())
       + `<p class="muted rodape-conta">${esc(s.user.email)} · <button class="elo" data-sair>Sair</button></p>`;
   } catch {
     corpo.innerHTML = '<h2>Sem conexão</h2><p class="muted">Não consegui carregar sua conta. Feche e tente de novo.</p>';
@@ -138,10 +134,9 @@ corpo.addEventListener('submit', async ev => {
       }[error.code] ?? 'Não foi possível entrar agora. Tente de novo.');
       return abrirConta();
     }
-    const r = await chamar('assinar', { email: f.email.value.trim() });
+    const r = await chamar('comprar');
     if (r.link) return location.assign(r.link);
-    if (ativa(r)) return abrirConta(); // já estava paga
-    throw new Error('Sua assinatura existe, mas a última cobrança não passou. Confira o cartão na sua conta do Mercado Pago.');
+    return abrirConta(); // já estava pago
   } catch (e) { aviso(e.message); }
   b.disabled = false; b.textContent = texto;
 });
@@ -152,13 +147,6 @@ corpo.addEventListener('click', async ev => {
   const d = b.dataset;
   if ('modo' in d) { modo = modo === 'criar' ? 'entrar' : 'criar'; corpo.innerHTML = telaEntrar(); }
   if ('sair' in d) { await banco.auth.signOut({ scope: 'local' }); location.reload(); }
-  if ('reassinar' in d) corpo.innerHTML = telaAssinar((await sessao()).user.email);
-  if ('cancelar' in d) {
-    if (!('certeza' in d)) { d.certeza = ''; b.textContent = 'Toque de novo para confirmar'; return; }
-    b.disabled = true;
-    try { await chamar('cancelar'); await abrirConta(); toast('Assinatura cancelada'); }
-    catch (e) { b.disabled = false; aviso(e.message); }
-  }
 });
 
 corpo.addEventListener('change', async ev => {
@@ -176,14 +164,14 @@ $('#conta-fechar').addEventListener('click', () => conta.close());
 conta.addEventListener('click', ev => { if (ev.target === conta) conta.close(); });
 
 /* ---------- volta do pagamento ---------- */
-if (new URLSearchParams(location.search).get('assinatura') === 'retorno') (async () => {
+if (new URLSearchParams(location.search).get('compra') === 'retorno') (async () => {
   history.replaceState(null, '', location.pathname);
   if (!await sessao()) return abrirConta();
   conta.showModal();
   corpo.innerHTML = '<h2>Confirmando o pagamento</h2><p class="muted">Leva alguns segundos…</p>';
   for (let i = 0; i < 4; i++) {
-    if (ativa(await chamar('conferir').catch(() => null))) { await abrirConta(); return toast('Acesso liberado ✦'); }
+    if ((await chamar('conferir').catch(() => null))?.pago_em) { await abrirConta(); return toast('Acesso liberado ✦'); }
     await new Promise(r => setTimeout(r, 3000));
   }
-  corpo.innerHTML = '<h2>Pagamento em análise</h2><p class="muted">O Mercado Pago ainda não confirmou. Assim que confirmar, o acesso abre sozinho: volte aqui e abra "Minha conta" em alguns minutos.</p>';
+  corpo.innerHTML = '<h2>Ainda não recebi a confirmação</h2><p class="muted">Se você já pagou, espere alguns minutos e abra "Minha conta": o acesso libera assim que o Mercado Pago confirmar. Se desistiu, nada foi cobrado.</p>';
 })();

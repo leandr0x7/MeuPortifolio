@@ -1,21 +1,12 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { supabase } from './supabase'
 
-/* Só no `npm run dev`, para ver o visual com números altos: a lista fica na ordem do
-   projects.js e os cliques de teste não vão para o banco.
-   O site publicado mostra sempre as curtidas de verdade. */
-const EXEMPLO = {
-  'gloria-eliza': 117, 'lins-perfumaria': 106, 'bell-modas': 98, 'infoway-pro': 87,
-  'a-pequena-de-ouro': 74, 'moveis-planejados': 66, infoplay: 125,
-}
-const comExemplo = (reais) =>
-  Object.fromEntries(Object.entries(EXEMPLO).map(([slug, curtidas]) => [slug, { visitas: 0, ...reais[slug], curtidas }]))
-
 /*
  * Curtidas e visitas dos projetos, guardadas no Supabase (supabase/curtidas.sql).
  * Se o banco falhar, `ranking` fica null: os botões somem e o site segue normal.
+ * No `npm run dev` os cliques de teste não vão para o banco.
  */
-let estado = { ranking: null, ordem: null, minhas: {} }
+let estado = { ranking: null, minhas: {} }
 const ouvintes = new Set()
 const mudar = (novo) => {
   estado = { ...estado, ...novo }
@@ -54,10 +45,8 @@ let carga
 const carregar = () =>
   (carga ??= supabase.rpc('ranking_projetos').then(({ data, error }) => {
     if (error) return console.warn('[curtidas] não carregou', error.message)
-    const reais = Object.fromEntries(data.map(({ slug, curtidas, visitas }) => [slug, { curtidas, visitas }]))
-    const ranking = import.meta.env.DEV ? comExemplo(reais) : reais
-    // `ordem` fica como veio: a lista não pula de lugar quando a pessoa curte
-    mudar({ ranking, ordem: import.meta.env.DEV ? null : reais, minhas: ler('curtidas', {}) })
+    const ranking = Object.fromEntries(data.map(({ slug, curtidas, visitas }) => [slug, { curtidas, visitas }]))
+    mudar({ ranking, minhas: ler('curtidas', {}) })
   }))
 
 export function useCurtidas() {

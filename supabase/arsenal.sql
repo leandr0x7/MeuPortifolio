@@ -1,10 +1,9 @@
--- Arsenal 2x7: assinatura mensal e conteúdo pago (já aplicado no projeto "Portifolio").
+-- Arsenal 2x7: compra única (acesso vitalício) e conteúdo pago (já aplicado no projeto "Portifolio").
 
-create table public.assinaturas (
+create table public.compras (
   user_id uuid primary key references auth.users (id) on delete cascade,
-  preapproval_id text not null unique,
-  status text not null check (status in ('pending', 'authorized', 'paused', 'cancelled')),
-  valido_ate timestamptz, -- até quando o acesso vale; vazio = ainda não pagou
+  pagamento_id text unique, -- número do pagamento no Mercado Pago
+  pago_em timestamptz, -- vazio = foi pagar e ainda não pagou, ou foi estornado
   atualizado_em timestamptz not null default now()
 );
 
@@ -17,23 +16,24 @@ create table public.arsenal_conteudo (
   atualizado_em timestamptz not null default now()
 );
 
+-- o nome vem da época da assinatura; hoje quer dizer "comprou o acesso vitalício"
 create or replace function public.is_assinante()
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (
-    select 1 from public.assinaturas a
-    where a.user_id = (select auth.uid()) and a.valido_ate > now()
+    select 1 from public.compras c
+    where c.user_id = (select auth.uid()) and c.pago_em is not null
   )
 $$;
 revoke all on function public.is_assinante() from public, anon;
 grant execute on function public.is_assinante() to authenticated;
 
-alter table public.assinaturas enable row level security;
+alter table public.compras enable row level security;
 alter table public.arsenal_conteudo enable row level security;
-revoke all on public.assinaturas, public.arsenal_conteudo from public, anon, authenticated;
+revoke all on public.compras, public.arsenal_conteudo from public, anon, authenticated;
 
--- a pessoa só lê a própria assinatura; quem grava é a função "assinatura" (service_role)
-grant select on public.assinaturas to authenticated;
-create policy "vê a própria assinatura" on public.assinaturas for select to authenticated
+-- a pessoa só lê a própria compra; quem grava é a função "compra" (service_role)
+grant select on public.compras to authenticated;
+create policy "vê a própria compra" on public.compras for select to authenticated
   using (user_id = (select auth.uid()) or (select public.is_admin()));
 
 grant select, insert, update, delete on public.arsenal_conteudo to authenticated;
@@ -46,5 +46,5 @@ create policy "admin edita o arsenal" on public.arsenal_conteudo for update to a
 create policy "admin apaga do arsenal" on public.arsenal_conteudo for delete to authenticated
   using ((select public.is_admin()));
 
-grant select, insert, update, delete on public.assinaturas to service_role;
+grant select, insert, update, delete on public.compras to service_role;
 grant select, insert, update, delete on public.arsenal_conteudo to service_role;

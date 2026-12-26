@@ -7,6 +7,7 @@
 export const projects = [
   {
     slug: 'gloria-eliza',
+    destaque: true, // selo na lista de projetos
     title: 'GLÓRIA ELIZA',
     tagline: 'Site e galeria de venda de fotos de uma fotógrafa',
     category: 'Site autoral · Venda de fotos',
@@ -115,6 +116,7 @@ export const projects = [
 
   {
     slug: 'infoplay',
+    destaque: true,
     title: 'INFOPLAY',
     tagline: 'Aplicativo gamificado para o curso de informática',
     category: 'EdTech · Mobile',
