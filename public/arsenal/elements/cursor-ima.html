@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campo de Agulhas Magnético</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0f4a50;--tinta:#ffe9f0;--longe:#3f8a8c;--perto:#ffb3cd;--f:'Darker Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{overflow:clip}
+body{height:100vh;height:100svh;background:var(--fundo);color:var(--tinta);font-family:var(--f);overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+div{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(20px,5vh,56px);pointer-events:none}h1{font-weight:900;font-size:clamp(3.6rem,10.4vw,10.5rem);line-height:.74;letter-spacing:-.055em;max-width:8.4em}p{font-weight:600;font-size:clamp(21px,1.9vw,27px);line-height:1.15;margin-top:clamp(18px,3vh,30px);max-width:30ch}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><div><h1>Tudo aponta para você</h1><p>Mexa o mouse. Clique para inverter o ímã.</p></div>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let W, H, A = [], mx, my, ax, ay, polo = 1, ondas = [], ult = -9999;
+const ESPACO = 38, ALCANCE = 430; // distância entre as agulhas e até onde o ímã puxa forte
+function mede() { const d = Math.min(2, devicePixelRatio); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); g.lineCap = 'round'; const nx = Math.ceil(W / ESPACO), ny = Math.ceil(H / ESPACO), ox = (W - (nx - 1) * ESPACO) / 2, oy = (H - (ny - 1) * ESPACO) / 2; A = []; for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) A.push({ x: ox + x * ESPACO, y: oy + y * ESPACO, a: 0, v: 0 }); mx ??= ax = W * .68; my ??= ay = H * .36; ax ??= mx; ay ??= my; }
+function quadro(t) {
+  g.clearRect(0, 0, W, H); if (!calmo && t - ult > 2200) { mx = W * (.5 + Math.sin(t / 1500) * .38); my = H * (.42 + Math.sin(t / 940) * .3); } ax += (mx - ax) * .16; ay += (my - ay) * .16; ondas = ondas.filter(o => (o.r += 15) < 2400);
+  for (const p of A) {
+    const dx = ax - p.x, dy = ay - p.y, d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / ALCANCE), alvo = Math.atan2(dy, dx) + (polo < 0 ? Math.PI / 2 : 0);
+    let q = alvo - p.a; q = Math.atan2(Math.sin(q), Math.cos(q)); // sempre pelo caminho mais curto
+    if (calmo) p.a = alvo; else { p.v += q * (.02 + k * .1); for (const o of ondas) { const u = Math.abs(Math.hypot(o.x - p.x, o.y - p.y) - o.r); if (u < 34) p.v += .5; } p.v *= .82; p.a += p.v; }
+    const l = 8 + k * 12, X = Math.cos(p.a) * l, Y = Math.sin(p.a) * l; g.lineWidth = 2 + k * 4.6; g.strokeStyle = `rgb(${63 + 192 * k},${138 + 41 * k},${140 + 65 * k})`; g.beginPath(); g.moveTo(p.x - X, p.y - Y); g.lineTo(p.x + X, p.y + Y); g.stroke();
+    if (k > .1) { g.fillStyle = '#ff5a36'; g.beginPath(); g.arc(p.x + X, p.y + Y, (2 + k * 4.6) / 2, 0, 7); g.fill(); }
+  }
+}
+addEventListener('pointermove', e => { ult = performance.now(); mx = e.clientX; my = e.clientY; if (calmo) { ax = mx; ay = my; quadro(0); } }); addEventListener('pointerdown', e => { ult = performance.now(); mx = e.clientX; my = e.clientY; polo *= -1; ondas.push({ x: mx, y: my, r: 0 }); if (calmo) quadro(0); });
+addEventListener('resize', () => { mede(); calmo && quadro(0); }); mede(); if (calmo) quadro(0); else (function laco(t = 0) { quadro(t); requestAnimationFrame(laco); })();
+</script></body></html>

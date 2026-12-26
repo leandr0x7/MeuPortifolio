@@ -43,19 +43,22 @@ function Portfolio() {
   )
 }
 
-/* As telinhas do arsenal são 2 vídeos (um por coluna, 5 efeitos empilhados em cada),
-   e não 10: assim o celular não sofre. Gerados por scripts/menu-arsenal.sh. */
+/* As telinhas do arsenal são 4 vídeos com vários efeitos empilhados em cada, e não 25:
+   assim o celular não sofre. Gerados por scripts/menu-arsenal.sh.
+   PILHAS: por coluna, [número do vídeo, quantos efeitos ele tem]. */
+const PILHAS = [[[1, 6], [3, 6]], [[2, 6], [4, 7]]]
+
 function Arsenal() {
   const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return (
     <a href="/arsenal/index.html" className={`${cartao} bg-[#0b0b0d] text-ink transition-transform duration-300 hover:-translate-y-1`}>
       <span aria-hidden className="mn-efeitos absolute inset-y-0 right-0 flex w-full justify-end sm:w-[72%]">
         <span className="absolute -inset-y-[18%] right-[-6%] flex w-[94%] -rotate-[8deg] gap-2 sm:w-full">
-          {[1, 2].map((n) => (
-            <span key={n} className="block w-1/2">
-              <span className={`block ${n === 1 ? 'mn-desce' : 'mn-sobe'}`}>
-                {[0, 1].map((k) => (
-                  <span key={k} className="mn-pilha relative block"><video src={`/links/efeitos-${n}.mp4`} poster={`/links/efeitos-${n}.webp`} autoPlay={!parado} muted loop playsInline width="360" height="1160" className="block h-auto w-full" /></span>
+          {PILHAS.map((pilha, c) => (
+            <span key={c} className="block w-1/2">
+              <span className={`block ${c ? 'mn-sobe' : 'mn-desce'}`}>
+                {[...pilha, ...pilha].map(([n, q], k) => (
+                  <span key={k} className="mn-pilha relative block" style={{ '--n': q }}><video src={`/links/efeitos-${n}.mp4`} poster={`/links/efeitos-${n}.webp`} autoPlay={!parado} muted loop playsInline width="360" height={q * 232} className="block h-auto w-full" /></span>
                 ))}
               </span>
             </span>

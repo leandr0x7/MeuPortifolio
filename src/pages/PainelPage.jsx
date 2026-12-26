@@ -13,7 +13,7 @@ const GRUPOS = [
   {
     titulo: 'Arsenal 2x7',
     itens: [
-      { nome: 'Arsenal de motion', desc: 'Hero sections, componentes e animações com prompt e código.', href: '/arsenal/index.html' },
+      { nome: 'Arsenal de efeitos', desc: 'Hero sections, componentes e animações com prompt e código.', href: '/arsenal/index.html' },
       { nome: 'Arsenal de cores', desc: 'Paletas prontas por nicho, com prévia e CSS para copiar.', href: '/arsenal/cores.html' },
       { nome: 'Guia de motion', desc: 'Estudo de easing, duração, performance e prompts.', href: '/arsenal/guia.html' },
       { nome: 'Arsenal de slides', desc: 'Estruturas, estilos e elementos de apresentação.', href: '/arsenal-slides/index.html' },

@@ -46,7 +46,7 @@ const previa = (id) => `${PUBLICO}/previas/${id}.mp4`
 const arg = process.argv.find((a) => a.startsWith('--videos'))
 const gravarVideos = !!arg
 const soEstes = arg?.split('=')[1]?.split(',')
-const faltam = pagos.filter((e) => (soEstes ? soEstes.includes(e.id) : !fs.existsSync(previa(e.id))))
+const faltam = soEstes ? todos.filter((e) => soEstes.includes(e.id)) : pagos.filter((e) => !fs.existsSync(previa(e.id)))
 if (faltam.length && !gravarVideos) console.log('sem prévia (rode com --videos):', faltam.map((e) => e.id).join(', '))
 if (faltam.length && gravarVideos) {
   const { chromium } = await import('playwright-core')

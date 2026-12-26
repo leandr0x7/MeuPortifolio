@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria Sanfona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#f1ede6;--tinta:#201c17;--serif:'Marcellus',serif;--sans:'Mulish',system-ui,sans-serif;--ease:cubic-bezier(.6,.02,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--sans);height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;gap:clamp(18px,3.4vh,34px);padding:clamp(20px,4vh,44px) clamp(14px,3vw,48px);overflow:hidden}
+h1{font:400 clamp(2.1rem,4.8vw,4.6rem)/1 var(--serif);letter-spacing:-.03em}
+/* SANFONA: o painel ativo tem flex 7 e os outros dividem o resto */
+.san{flex:1;min-height:0;display:flex;gap:clamp(6px,.8vw,12px)}
+.san button{position:relative;flex:1 1 0;min-width:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;transition:flex-grow .95s var(--ease),border-radius .95s var(--ease)}
+.san button[aria-expanded=true]{flex-grow:7;border-radius:30px}
+.san svg,.san img{position:absolute;left:50%;top:0;height:100%;width:max(100%,64vw);transform:translateX(-50%) scale(1.14);transition:transform 1.3s var(--ease);object-fit:cover} /* largura fixa: a imagem não estica, só é revelada */
+.san [aria-expanded=true] svg{transform:translateX(-50%)}
+.san button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(15,10,5,.8));}
+.leg{position:absolute;z-index:1;left:26px;right:26px;bottom:24px;white-space:nowrap;overflow:hidden}
+.leg b{display:block;font:400 clamp(24px,2.9vw,42px)/1.1 var(--serif)}
+.leg span{display:block;margin-top:6px;font-size:16px}
+.leg>*{transform:translateY(130%);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+[aria-expanded=true] .leg>*{transform:none;opacity:1;transition-delay:.38s}[aria-expanded=true] .leg span{transition-delay:.46s}
+.deit{position:absolute;z-index:1;left:50%;bottom:26px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:400 20px var(--serif);transition:opacity .3s .3s;white-space:nowrap}
+[aria-expanded=true] .deit{opacity:0;transition-delay:0s}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+@media (max-width:760px){.san{flex-direction:column}.san svg{width:100%;height:max(100%,60vh);top:50%;transform:translate(-50%,-50%) scale(1.1)}.san [aria-expanded=true] svg{transform:translate(-50%,-50%)}.san [aria-expanded=false]::after{background:rgba(15,10,5,.5)}.deit{writing-mode:horizontal-tb;left:22px;bottom:50%;transform:translateY(50%)}.leg{left:20px;bottom:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Cinco refúgios para sumir por uns dias</h1>
+<div class="san" id="san"></div>
+<script>
+// "FOTOS" DE EXEMPLO: cenas desenhadas em SVG. Troque cada uma por <img src="sua-foto.jpg" alt="...">.
+const CORES = [['#ff7a59','#ffd29d','#7a1f3d','#2b0f2e'],['#0d1b3e','#4f6bd8','#f4d58d','#070d20'],['#e9dcc3','#c9784a','#4c6b57','#26332d'],['#1c7c7d','#9fe0cf','#f6f1d5','#0b3c49'],['#f7b2bd','#e4572e','#fff1e0','#6b1f3a'],['#17181c','#6f7684','#e7eaf0','#050506'],['#f3c623','#f07b3f','#2d4059','#17202e'],['#c8b6ff','#7b5cd6','#ffe5ec','#2a1b57']];
+function cena(i) {
+  const [a, b, c, d] = CORES[i % CORES.length], id = 'g' + i;
+  const desenho = [
+    `<circle cx="205" cy="150" r="62" fill="${c}"/><path d="M0 270Q90 190 180 250T300 230V400H0Z" fill="${b}"/><path d="M0 320Q110 250 200 310T300 300V400H0Z" fill="${d}"/>`,
+    `<circle cx="150" cy="170" r="92" fill="${c}"/><path d="M0 400L70 210L130 300L190 170L300 400Z" fill="${d}"/><path d="M190 170L160 224L186 214L206 236L222 230Z" fill="${c}"/>`,
+    `<path d="M50 400V190a100 100 0 0 1 200 0V400Z" fill="${b}"/><path d="M90 400V210a60 60 0 0 1 120 0V400Z" fill="${d}"/><circle cx="150" cy="80" r="26" fill="${c}"/>`,
+    `<g fill="none" stroke="${c}" stroke-width="18"><path d="M-20 170q45-46 90 0t90 0 90 0 90 0"/><path d="M-20 230q45-46 90 0t90 0 90 0 90 0" stroke="${b}"/><path d="M-20 290q45-46 90 0t90 0 90 0 90 0"/></g><circle cx="228" cy="84" r="34" fill="${b}"/>`,
+    `<g transform="translate(150 180)" fill="${b}">${[0,60,120,180,240,300].map(g => `<ellipse rx="34" ry="74" cy="-62" transform="rotate(${g})"/>`).join('')}<circle r="34" fill="${c}"/></g><path d="M150 250Q140 330 158 400" stroke="${d}" stroke-width="10" fill="none"/>`,
+    `<circle cx="150" cy="190" r="104" fill="url(#${id}b)"/><ellipse cx="150" cy="190" rx="166" ry="34" fill="none" stroke="${c}" stroke-width="7" transform="rotate(-18 150 190)"/><circle cx="248" cy="70" r="12" fill="${c}"/>`,
+    `<path d="M150 60L260 330H40Z" fill="${c}"/><path d="M150 60L260 330H150Z" fill="${d}"/><circle cx="70" cy="92" r="26" fill="${b}"/>`,
+    `<path d="M0 0H150V400H0Z" fill="${b}"/><circle cx="150" cy="200" r="98" fill="${c}"/><path d="M150 102a98 98 0 0 1 0 196Z" fill="${d}"/>`,
+  ][i % 8];
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}b" x2="1" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><path d="M0 0H300V400H0Z" fill="url(#${id})"/>${desenho}</svg>`;
+}
+const ITENS = [['Casa das Ondas', 'Pé na areia, três quartos', 3], ['Vila do Arco', 'Pátio interno e forno de barro', 2], ['Chalé da Lua', 'Lareira e vista para a serra', 1], ['Duna Alta', 'Pôr do sol da rede', 0], ['Jardim Velho', 'Pomar, horta e silêncio', 4]];
+const san = document.getElementById('san');
+san.innerHTML = ITENS.map(([t, d, c], i) => `<button aria-expanded="${i === 0}">${cena(c)}<span class="deit" aria-hidden="true">${t}</span><span class="leg"><b>${t}</b><span>${d}</span></span></button>`).join('');
+const bs = [...san.children]; let tocou = false;
+const abrir = b => bs.forEach(x => x.setAttribute('aria-expanded', x === b));
+bs.forEach(b => { for (const ev of ['pointerenter', 'focus', 'click']) b.addEventListener(ev, () => { tocou = true; abrir(b); }); });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!tocou) abrir(bs[(bs.findIndex(b => b.getAttribute('aria-expanded') === 'true') + 1) % bs.length]); }, 1900);
+</script>
+</body>
+</html>

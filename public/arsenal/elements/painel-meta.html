@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Ponteiro da Meta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#f7c62f;--disco:#16181d;--tinta:#16181d;--aceso:#fff;--passou:#ff5a2e;--f:'Saira Semi Condensed',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;background:var(--fundo);color:var(--tinta);font-family:var(--f);display:grid;place-items:center;padding:20px;overflow:hidden}
+main{display:grid;justify-items:center;gap:22px;width:min(100%,620px)}
+.relogio{width:min(100%,66svh);position:relative}.relogio svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 26px 26px rgba(90,60,0,.4))}
+.num{position:absolute;inset:auto 0 15%;text-align:center;color:#fff}.num b{display:block;font-size:clamp(3rem,11.5vw,5.6rem);font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.num span{font-size:clamp(15px,2.8vw,20px);color:#c3c7d0}
+.quem{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.quem button{font:700 19px var(--f);color:var(--tinta);background:none;border:2.5px solid var(--tinta);border-radius:12px;padding:11px 22px;cursor:pointer;transition:background .25s,color .25s,transform .35s cubic-bezier(.3,1.8,.5,1)}.quem [aria-pressed=true]{background:var(--tinta);color:var(--fundo);transform:translateY(-4px)}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#aviso{font-size:20px;font-weight:500;min-height:1.5em;text-align:center}
+</style></head><body>
+<main><div class="relogio" id="rel"><svg id="svg" viewBox="-200 -200 400 400" aria-hidden="true"></svg><div class="num" aria-live="polite"><b id="v">0%</b><span id="d"></span></div></div><div class="quem" id="quem" role="group" aria-label="Vendedor"></div><p id="aviso"></p></main>
+<script>
+const $ = id => document.getElementById(id), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// DADOS DE EXEMPLO: nome, vendido e meta do mês
+const EQUIPE = [['Ana', 18200, 25000], ['Caio', 9400, 20000], ['Bia', 32900, 30000]];
+const A0 = -130, A1 = 130, MAX = 125, ang = p => A0 + Math.min(p, MAX) / MAX * (A1 - A0), N = 63; // o mostrador vai de 0 a 125%
+$('svg').innerHTML = `<circle r="196" fill="#2a2d35"/><circle r="186" fill="var(--disco)"/>${Array.from({ length: N }, (_, i) => { const g = i % 5 === 0; return `<path class="t" d="M0 -${g ? 142 : 154}V-168" transform="rotate(${A0 + i / (N - 1) * (A1 - A0)})" stroke-width="${g ? 6 : 3.4}" stroke-linecap="round" stroke="#474b57"/>`; }).join('')}${[0, 25, 50, 75, 100, 125].map(p => { const a = ang(p) * Math.PI / 180; return `<text x="${Math.sin(a) * 118}" y="${-Math.cos(a) * 118 + 6}" fill="${p === 100 ? '#fff' : '#a4a9b5'}" font-size="${p === 100 ? 23 : 18}" font-weight="700" text-anchor="middle">${p}</text>`; }).join('')}<g id="pont"><path d="M-7 26L-3.2 -150Q0 -156 3.2 -150L7 26Z" fill="var(--passou)"/></g><circle r="21" fill="#e9ebf0"/><circle r="8" fill="var(--disco)"/>`;
+const T = [...document.querySelectorAll('.t')]; let p = 0, vel = 0, alvo = 0, mexeu = 0, atual = 0;
+$('quem').innerHTML = EQUIPE.map(([n]) => `<button>${n}</button>`).join('');
+function pinta() { $('pont').setAttribute('transform', `rotate(${ang(Math.max(-3, p))})`); T.forEach((t, i) => { const q = i / (N - 1) * MAX; t.setAttribute('stroke', q <= p && p > .5 ? q >= 100 ? 'var(--passou)' : 'var(--aceso)' : '#474b57'); }); $('v').textContent = Math.max(0, Math.round(p)) + '%'; }
+function quem(i) { atual = i; const [n, v, m] = EQUIPE[i], real = x => 'R$ ' + x.toLocaleString('pt-BR'); alvo = v / m * 100; [...$('quem').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('d').textContent = `${real(v)} de ${real(m)}`; $('aviso').textContent = alvo >= 100 ? `${n} passou a meta em ${real(v - m)}!` : `Faltam ${real(m - v)} para ${n} bater a meta`; if (calmo) { p = alvo; pinta(); } }
+$('quem').onclick = e => { const i = [...$('quem').children].indexOf(e.target); if (i >= 0) { mexeu = performance.now(); quem(i); } };
+quem(0); pinta();
+// MOLA: a força puxa para o alvo, o atrito segura. É isso que faz o ponteiro passar do ponto e voltar.
+if (!calmo) { let antes = 0; (function anda(t = 0) { const dt = Math.min(2, (t - antes) / 16.7); antes = t; vel += ((alvo - p) * .022 - vel * .085) * dt; p += vel * dt; const treme = p > 104 ? Math.sin(t / 24) * 1.1 : 0; $('rel').style.transform = `rotate(${treme * .5}deg) translate(${treme}px)`; pinta(); if (t - mexeu > 3200) { mexeu = t; if (t > 3200) quem((atual + 1) % 3); } requestAnimationFrame(anda); })(); }
+</script></body></html>

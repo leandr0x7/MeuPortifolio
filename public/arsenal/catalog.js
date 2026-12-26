@@ -1,6 +1,1783 @@
 // Gerado por scripts/arsenal.mjs. Não edite aqui: edite a pasta de origem.
 window.CATALOG = [
  {
+  "id": "hero-aguas-vivas",
+  "title": "Hero Águas-Vivas",
+  "type": "Hero",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Spa & Bem-estar",
+   "Eventos"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Águas-vivas de luz nadam em volta do título e fogem devagar quando o mouse chega perto.",
+  "tech": [
+   "Canvas 2D",
+   "corda por pontos",
+   "blend lighter",
+   "mola"
+  ]
+ },
+ {
+  "id": "hero-globo-rotas",
+  "title": "Hero Globo de Rotas",
+  "type": "Hero",
+  "niches": [
+   "Turismo & Hotelaria",
+   "SaaS & IA",
+   "Aventura"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Globo de pontinhos que gira na mão da pessoa, com um avião riscando a rota até a cidade escolhida.",
+  "tech": [
+   "Canvas 2D",
+   "espiral de Fibonacci",
+   "projeção 3D",
+   "arraste com inércia"
+  ]
+ },
+ {
+  "id": "hero-relogio",
+  "title": "Hero Relógio por Dentro",
+  "type": "Hero",
+  "niches": [
+   "Joalheria",
+   "E-commerce"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Engrenagens de verdade, que encaixam e giram na razão certa, com ponteiros marcando a hora atual.",
+  "tech": [
+   "SVG gerado",
+   "razão de engrenagens",
+   "hora do sistema",
+   "luz pelo mouse"
+  ]
+ },
+ {
+  "id": "hero-baloes",
+  "title": "Hero Passeio de Balão",
+  "type": "Hero",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Aventura",
+   "Eventos"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Balões sobem ao amanhecer. Clique em um e o fogo acende e ele ganha altura.",
+  "tech": [
+   "Canvas 2D",
+   "curvas de Bézier",
+   "mola",
+   "paralaxe"
+  ]
+ },
+ {
+  "id": "hero-bordado",
+  "title": "Hero Bordado no Jeans",
+  "type": "Hero",
+  "niches": [
+   "Moda",
+   "E-commerce"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma agulha borda o título ponto por ponto sobre um jeans, puxando a linha de verdade.",
+  "tech": [
+   "Canvas 2D",
+   "máscara de texto",
+   "trama desenhada",
+   "linha com gravidade"
+  ]
+ },
+ {
+  "id": "hero-livro-popup",
+  "title": "Hero Livro Pop-up",
+  "type": "Hero",
+  "niches": [
+   "Infoproduto",
+   "Eventos",
+   "Agência"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Um livro abre e um mundo de papel levanta das páginas: castelo, elefante, sol e árvores.",
+  "tech": [
+   "CSS 3D",
+   "SVG",
+   "mola",
+   "preserve-3d"
+  ]
+ },
+ {
+  "id": "hero-bolo",
+  "title": "Hero Bolo de Velinhas",
+  "type": "Hero",
+  "niches": [
+   "Confeitaria",
+   "Eventos",
+   "Alimentos"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "O bolo cai andar por andar, as velas acendem, a sala escurece. Sopre e chove confete.",
+  "tech": [
+   "SVG gerado",
+   "gravidade",
+   "Canvas para confete",
+   "variáveis CSS"
+  ]
+ },
+ {
+  "id": "hero-jardim",
+  "title": "Hero Jardim que Cresce",
+  "type": "Hero",
+  "niches": [
+   "Floricultura",
+   "E-commerce",
+   "Casamento"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Um jardim inteiro brota na tela. Toque em qualquer lugar e nasce uma flor naquela altura.",
+  "tech": [
+   "Canvas 2D",
+   "curvas de Bézier",
+   "mola",
+   "cinco espécies"
+  ]
+ },
+ {
+  "id": "hero-carro-estudio",
+  "title": "Hero Carro no Estúdio",
+  "type": "Hero",
+  "niches": [
+   "Automotivo",
+   "E-commerce"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma luz varre a lataria no escuro. Segure o botão e as rodas giram, os faróis abrem e o cenário corre.",
+  "tech": [
+   "SVG",
+   "degradê animado",
+   "Canvas",
+   "segurar para acelerar"
+  ]
+ },
+ {
+  "id": "lp-pizzaria",
+  "title": "Landing Page Pizzaria",
+  "type": "Landing page",
+  "niches": [
+   "Restaurante",
+   "Alimentos"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "A pizza se monta enquanto a pessoa rola: massa, molho, queijo, manjericão e a fatia que sai.",
+  "tech": [
+   "position: sticky",
+   "SVG gerado",
+   "progresso da rolagem",
+   "pedido por WhatsApp"
+  ]
+ },
+ {
+  "id": "lp-casamento",
+  "title": "Convite de Casamento",
+  "type": "Landing page",
+  "niches": [
+   "Casamento",
+   "Eventos"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Um envelope lacrado que se abre com pétalas, contagem dos dias, roteiro da festa e confirmação de presença.",
+  "tech": [
+   "CSS 3D",
+   "contagem regressiva",
+   "SVG",
+   "formulário"
+  ]
+ },
+ {
+  "id": "lp-app",
+  "title": "Landing Page de Aplicativo",
+  "type": "Landing page",
+  "niches": [
+   "SaaS & IA",
+   "Fintech & Investimentos"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "O celular fica parado e a tela dele muda a cada passo, junto com a cor do fundo inteiro.",
+  "tech": [
+   "position: sticky",
+   "IntersectionObserver",
+   "CSS 3D",
+   "SVG animado"
+  ]
+ },
+ {
+  "id": "lp-advogado",
+  "title": "Landing Page Advocacia: Letras Miúdas",
+  "type": "Landing page",
+  "niches": [
+   "Advocacia"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma lente amplia o contrato ao fundo e a rolagem traduz cláusulas difíceis para o português do dia a dia.",
+  "tech": [
+   "clip-path",
+   "lente com cópia ampliada",
+   "progresso da rolagem",
+   "texto sóbrio"
+  ]
+ },
+ {
+  "id": "lp-evento",
+  "title": "Landing Page de Evento com Ingresso",
+  "type": "Landing page",
+  "niches": [
+   "Eventos",
+   "Agência"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Formas dançam na abertura e o ingresso inclina, muda de cor e se destaca no picote.",
+  "tech": [
+   "CSS Grid",
+   "border-radius animado",
+   "máscara de picote",
+   "inclinação pelo mouse"
+  ]
+ },
+ {
+  "id": "lp-petshop",
+  "title": "Landing Page Banho e Tosa",
+  "type": "Landing page",
+  "niches": [
+   "Pet shop",
+   "Veterinária"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "O cachorro sujo toma banho conforme a pessoa rola: espuma, enxágue, sacudida e lacinho no fim.",
+  "tech": [
+   "position: sticky",
+   "SVG",
+   "progresso da rolagem",
+   "régua de preço"
+  ]
+ },
+ {
+  "id": "lp-fotografo",
+  "title": "Landing Page Fotógrafo: Folha de Contato",
+  "type": "Landing page",
+  "niches": [
+   "Fotografia"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Tiras de filme correm em sentidos opostos e cada negativo se revela a partir do ponto em que o mouse entrou.",
+  "tech": [
+   "clip-path",
+   "filter: invert",
+   "rolagem em duas direções",
+   "SVG desenhado à mão"
+  ]
+ },
+ {
+  "id": "painel-financeiro",
+  "title": "Painel Entrou e Saiu",
+  "type": "Dashboard",
+  "niches": [
+   "Fintech & Investimentos",
+   "SaaS & IA",
+   "Universal"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Quanto entrou, quanto saiu e quanto sobrou. As curvas se transformam ao trocar o período.",
+  "tech": [
+   "SVG",
+   "curva interpolada",
+   "leitura no ponto",
+   "tabela acessível"
+  ]
+ },
+ {
+  "id": "painel-rosca",
+  "title": "Painel Rosca de Gastos",
+  "type": "Dashboard",
+  "niches": [
+   "Fintech & Investimentos",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Gráfico de rosca que se abre, destaca a fatia escolhida e mostra o valor no centro.",
+  "tech": [
+   "SVG",
+   "arco com vão igual",
+   "foco por teclado",
+   "lista ligada ao gráfico"
+  ]
+ },
+ {
+  "id": "painel-calor",
+  "title": "Painel Mapa de Calor de Vendas",
+  "type": "Dashboard",
+  "niches": [
+   "Restaurante",
+   "E-commerce",
+   "SaaS & IA"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Mostra em que dia e hora a loja mais vende, com quadradinhos que acendem do claro ao escuro.",
+  "tech": [
+   "CSS Grid",
+   "escala de uma cor",
+   "onda na entrada",
+   "teclado"
+  ]
+ },
+ {
+  "id": "painel-meta",
+  "title": "Painel Ponteiro da Meta",
+  "type": "Dashboard",
+  "niches": [
+   "Universal",
+   "E-commerce",
+   "SaaS & IA"
+  ],
+  "level": "Intermediário",
+  "free": true,
+  "desc": "Um velocímetro de vendas: o ponteiro dispara, passa do ponto e volta para o valor certo.",
+  "tech": [
+   "SVG",
+   "mola",
+   "arco graduado",
+   "aria-live"
+  ],
+  "prompt": "Crie um mostrador de meta de vendas parecido com painel de carro.\n\nVISUAL: fundo #f7c62f, disco #16181d, marcas brancas e #ff5a2e para o que passa de 100%. Fonte Saira Semi Condensed.\n\nMOSTRADOR em SVG de 0 a 125%, com marcas pequenas e números a cada 25. As marcas até o ponteiro ficam acesas.\n\nPONTEIRO com mola: a força puxa para o valor e o atrito segura, então ele passa um pouco do ponto e volta. No centro, a porcentagem acompanha o ponteiro.\n\nABAIXO: quanto vendeu e qual é a meta. Uma frase diz quanto falta ou comemora quando passa.\n\nBotões trocam de vendedor e o ponteiro corre para o novo valor. Avise a mudança para leitor de tela com aria-live. No celular, mostrador na largura toda. Com prefers-reduced-motion, ponteiro direto no lugar.",
+  "study": [
+   [
+    "A mola em duas linhas",
+    "<code>v += (alvo - x) * .06; v *= .86; x += v</code>. A primeira puxa, a segunda freia."
+   ],
+   [
+    "Marcas que acendem",
+    "Cada risco do mostrador compara a sua posição com a do ponteiro. Como o ponteiro balança, as luzes balançam junto."
+   ],
+   [
+    "Passar de 100",
+    "Deixar espaço até 125% permite comemorar. Se o mostrador acaba na meta, bater recorde parece defeito."
+   ]
+  ],
+  "try": "Diminua o atrito para .94 e veja o ponteiro tremer."
+ },
+ {
+  "id": "painel-kanban",
+  "title": "Quadro de Tarefas que Arrasta",
+  "type": "Dashboard",
+  "niches": [
+   "SaaS & IA",
+   "Agência",
+   "Universal"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Cartões que inclinam na mão, abrem espaço ao passar e assentam na coluna nova.",
+  "tech": [
+   "Pointer Events",
+   "técnica FLIP",
+   "mola",
+   "mover pelo teclado"
+  ]
+ },
+ {
+  "id": "painel-pedidos",
+  "title": "Painel de Pedidos da Cozinha",
+  "type": "Dashboard",
+  "niches": [
+   "Restaurante",
+   "Hamburgueria",
+   "Cafeteria"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Comandas penduradas no trilho, com relógio correndo e cor que muda quando o prato atrasa.",
+  "tech": [
+   "CSS Grid",
+   "relógio por pedido",
+   "animação de pêndulo",
+   "botões grandes"
+  ]
+ },
+ {
+  "id": "form-codigo",
+  "title": "Código de Verificação",
+  "type": "Formulários",
+  "niches": [
+   "Universal",
+   "SaaS & IA",
+   "Fintech & Investimentos"
+  ],
+  "level": "Intermediário",
+  "free": true,
+  "desc": "Seis caixinhas que pulam a cada número, tremem quando erra e se juntam em um visto quando acerta.",
+  "tech": [
+   "inputmode numeric",
+   "colar de uma vez",
+   "autocomplete one-time-code",
+   "animação de erro"
+  ],
+  "prompt": "Crie a tela de código de verificação de seis números.\n\nVISUAL: fundo #ff6a2b, caixas brancas, texto #2b0f04, verde #0d6b43 no acerto. Red Hat Display. Título \"Que número chegou aí?\".\n\nCAMPO\n- Seis caixas com inputmode numeric; a primeira com autocomplete one-time-code, para o celular sugerir o código do SMS.\n- Digitar pula para a próxima, apagar volta, setas andam e colar os seis de uma vez funciona.\n- Cada número entra com um pulinho.\n\nERRADO: as caixas tremem, ficam contornadas, a mensagem explica e tudo é limpo.\nCERTO: as seis se juntam em uma só, que fica verde com o visto desenhado.\n\nBotão de reenviar com contagem de 30 segundos. Mensagens em role status. Quem confere o código é sempre o servidor, nunca o navegador. Com prefers-reduced-motion, sem tremor.",
+  "study": [
+   [
+    "O celular ajuda",
+    "<code>autocomplete=\"one-time-code\"</code> faz o teclado mostrar o código que chegou por SMS. Um atributo poupa seis toques."
+   ],
+   [
+    "Colar tem que funcionar",
+    "Muita gente copia o código do e-mail. Leia só os números do texto colado e espalhe nas caixas."
+   ],
+   [
+    "Errar sem castigo",
+    "Tremer, explicar e limpar já deixa a pessoa pronta para tentar de novo."
+   ]
+  ],
+  "try": "Mude para quatro caixas e use como senha de lista VIP."
+ },
+ {
+  "id": "form-etapas",
+  "title": "Uma Pergunta por Vez",
+  "type": "Formulários",
+  "niches": [
+   "Agência",
+   "Universal",
+   "Infoproduto"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Formulário em tela cheia que faz uma pergunta de cada vez, muda de cor e chama a pessoa pelo nome.",
+  "tech": [
+   "transição entre etapas",
+   "atalhos de teclado",
+   "resposta reaproveitada",
+   "barra de progresso"
+  ]
+ },
+ {
+  "id": "form-senha",
+  "title": "Senha que Tranca o Cofre",
+  "type": "Formulários",
+  "niches": [
+   "Fintech & Investimentos",
+   "SaaS & IA"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Cada regra cumprida empurra dois pinos do cofre. Senha forte, volante gira e a porta tranca.",
+  "tech": [
+   "SVG",
+   "regras ao vivo",
+   "mola em CSS",
+   "mostrar senha"
+  ]
+ },
+ {
+  "id": "form-orcamento",
+  "title": "Simulador que Pinta a Parede",
+  "type": "Formulários",
+  "niches": [
+   "Arquitetura & Interiores",
+   "Construtora",
+   "Universal"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Escolha a cor e um rolo pinta a sala. Mexa no tamanho e o preço se ajusta na hora.",
+  "tech": [
+   "SVG",
+   "máscara do rolo",
+   "input range",
+   "cálculo ao vivo"
+  ]
+ },
+ {
+  "id": "form-avaliacao",
+  "title": "Nota que Muda de Cara",
+  "type": "Formulários",
+  "niches": [
+   "Restaurante",
+   "Estética & Saúde",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Deslize e o rosto vai de bravo a radiante, mudando a cor da tela e a pergunta seguinte.",
+  "tech": [
+   "SVG",
+   "interpolação de formas",
+   "input range",
+   "mola"
+  ]
+ },
+ {
+  "id": "form-upload",
+  "title": "Arquivo que Vira Aviãozinho",
+  "type": "Formulários",
+  "niches": [
+   "SaaS & IA",
+   "Agência",
+   "Universal"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Solte um arquivo e a folha se dobra em avião, dá uma volta no ar e sai voando enquanto envia.",
+  "tech": [
+   "arrastar e soltar",
+   "interpolação de polígonos",
+   "getPointAtLength",
+   "validação de arquivo"
+  ]
+ },
+ {
+  "id": "carrossel-tambor",
+  "title": "Roleta de Destinos",
+  "type": "Carrossel",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Universal"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma lista gigante gira como tambor. A cada parada, a tela inteira troca de cor.",
+  "tech": [
+   "CSS 3D",
+   "inércia",
+   "encaixe",
+   "role spinbutton"
+  ]
+ },
+ {
+  "id": "carrossel-stories",
+  "title": "Stories em Cubo",
+  "type": "Carrossel",
+  "niches": [
+   "Agência",
+   "E-commerce",
+   "Moda"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Stories como nas redes: barrinha que enche, toque para avançar, segure para pausar e cubo que gira na mão.",
+  "tech": [
+   "CSS 3D",
+   "Pointer Events",
+   "mola",
+   "barra de progresso"
+  ]
+ },
+ {
+  "id": "carrossel-cartas",
+  "title": "Cartas que Você Arrasta",
+  "type": "Carrossel",
+  "niches": [
+   "Restaurante",
+   "E-commerce",
+   "Alimentos"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Arraste para a direita se quer, para a esquerda se passa. A carta gira como papel e a de trás sobe.",
+  "tech": [
+   "Pointer Events",
+   "Web Animations API",
+   "velocidade do gesto",
+   "teclado"
+  ]
+ },
+ {
+  "id": "carrossel-fatias",
+  "title": "Carrossel em Fatias",
+  "type": "Carrossel",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Imobiliária",
+   "Fotografia"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "A foto se divide em tiras que giram uma depois da outra e montam a próxima imagem.",
+  "tech": [
+   "CSS 3D",
+   "preserve-3d",
+   "atraso por tira",
+   "troca de letras"
+  ]
+ },
+ {
+  "id": "carrossel-vinil",
+  "title": "Carrossel de Vinil",
+  "type": "Carrossel",
+  "niches": [
+   "Música",
+   "Bar",
+   "Eventos"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Capas de disco lado a lado: a escolhida solta o vinil, ele gira e a agulha desce.",
+  "tech": [
+   "CSS",
+   "conic-gradient",
+   "transições encadeadas",
+   "arraste"
+  ]
+ },
+ {
+  "id": "loader-ampulheta",
+  "title": "Loader Ampulheta de Areia",
+  "type": "Loaders",
+  "niches": [
+   "Universal",
+   "E-commerce"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "A areia escorre do jeito certo, faz um montinho e a ampulheta vira para recomeçar.",
+  "tech": [
+   "Canvas 2D",
+   "volume calculado",
+   "clip()",
+   "partículas"
+  ]
+ },
+ {
+  "id": "loader-esqueleto",
+  "title": "Esqueleto que Vira Conteúdo",
+  "type": "Loaders",
+  "niches": [
+   "Universal",
+   "SaaS & IA",
+   "E-commerce"
+  ],
+  "level": "Iniciante",
+  "free": true,
+  "desc": "Blocos com um brilho único atravessando a página, que viram foto e texto sem nada pular.",
+  "tech": [
+   "CSS",
+   "background fixed",
+   "aria-busy",
+   "clip-path"
+  ],
+  "prompt": "Crie um carregamento em esqueleto para uma lista de três receitas.\n\nVISUAL: fundo #f3e9e4, blocos #e0d0c9, brilho #fbf5f2, texto #231815. Fonte Mona Sans.\n\nESQUELETO\n- O conteúdo já está na página, escondido com visibility hidden, e o bloco é um ::after por cima. Assim o tamanho é sempre o certo e nada pula quando carrega.\n- Um só brilho atravessa a tela toda: use background-attachment fixed no degradê.\n- Blocos de texto têm largura menor que a linha.\n\nCHEGADA: cada cartão troca com 170ms de diferença. A foto se abre de cima para baixo com um leve zoom; título, texto e autor sobem 14px.\n\nUse aria-busy na lista enquanto carrega. Deixe um lugar claro no código para trocar o tempo de exemplo por um fetch. Botão para carregar de novo. No celular, uma coluna. Com prefers-reduced-motion, blocos sem brilho.",
+  "study": [
+   [
+    "Nada pula",
+    "O conteúdo real segura o espaço desde o início. É a diferença entre um esqueleto bom e um que empurra a página."
+   ],
+   [
+    "Uma luz só",
+    "<code>background-attachment: fixed</code> liga o degradê à tela, não ao bloco. Todos brilham como uma peça única."
+   ],
+   [
+    "Avise quem não vê",
+    "<code>aria-busy=\"true\"</code> diz ao leitor de tela que o conteúdo ainda está chegando."
+   ]
+  ],
+  "try": "Aplique a classe osso nos cartões do seu site."
+ },
+ {
+  "id": "loader-cupom",
+  "title": "Loader Cupom que Imprime",
+  "type": "Loaders",
+  "niches": [
+   "E-commerce",
+   "Restaurante",
+   "Cafeteria"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Uma maquininha imprime o pedido linha por linha enquanto carrega. No fim, o papel rasga e cai.",
+  "tech": [
+   "CSS mask",
+   "progresso real",
+   "Web Animations API",
+   "role status"
+  ]
+ },
+ {
+  "id": "texto-cortado",
+  "title": "Texto Cortado na Navalha",
+  "type": "Texto",
+  "niches": [
+   "Barbearia",
+   "Moda",
+   "Universal"
+  ],
+  "level": "Iniciante",
+  "free": true,
+  "desc": "A palavra é fatiada em tiras que escorregam quando o mouse passa e voltam para o lugar.",
+  "tech": [
+   "clip-path",
+   "variáveis CSS",
+   "mola",
+   "data-t"
+  ],
+  "prompt": "Crie um título fatiado para uma barbearia.\n\nVISUAL: fundo #c4e4ff, letra #0b1c66, vermelho #e6123a na sombra e no botão, como o poste de barbeiro. Bowlby One no título \"Régua\", ocupando quase a largura toda. Rethink Sans no texto.\n\nFATIAS\n- Empilhe sete cópias da palavra. Cada uma mostra só a sua tira com clip-path inset, em alturas desiguais para parecer corte feito à mão.\n- Uma cópia vermelha atrás de cada tira só aparece quando ela sai do lugar.\n\nMOVIMENTO\n- Passar o mouse empurra as tiras perto dele: as pares para um lado, as ímpares para o outro, com força igual à velocidade da mão.\n- Clicar espalha todas.\n- Uma mola traz de volta.\n\nUse aria-label no título e aria-hidden nas cópias. Sem uso, um corte suave a cada dois segundos. Com prefers-reduced-motion, palavra inteira e parada.",
+  "study": [
+   [
+    "Cópias com janela",
+    "Sete palavras iguais no mesmo lugar, cada uma com uma janela diferente. Mover uma é mover só aquela tira."
+   ],
+   [
+    "Par para cá, ímpar para lá",
+    "<code>i % 2 ? -1 : 1</code> decide o lado. É isso que dá a sensação de lâmina."
+   ],
+   [
+    "A sombra conta a força",
+    "A cópia vermelha anda na proporção do deslocamento: quanto mais longe, mais ela aparece."
+   ]
+  ],
+  "try": "Coloque o nome do seu negócio, de preferência curto."
+ },
+ {
+  "id": "texto-reflexo",
+  "title": "Texto com Reflexo na Água",
+  "type": "Texto",
+  "niches": [
+   "Pousada",
+   "Turismo & Hotelaria",
+   "Spa & Bem-estar"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "O nome aparece no horizonte e se reflete em uma lagoa que ondula. Toque na água e ela responde.",
+  "tech": [
+   "Canvas 2D",
+   "cópia linha por linha",
+   "ondas somadas",
+   "seno"
+  ]
+ },
+ {
+  "id": "texto-tunel",
+  "title": "Túnel de Texto Infinito",
+  "type": "Texto",
+  "niches": [
+   "Música",
+   "Eventos",
+   "Games & eSports"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Anéis de palavras vêm na sua direção sem parar. Segure e o túnel acelera.",
+  "tech": [
+   "Canvas 2D",
+   "escala exponencial",
+   "textura pronta",
+   "laço sem emenda"
+  ]
+ },
+ {
+  "id": "cursor-ima",
+  "title": "Campo de Agulhas Magnético",
+  "type": "Cursor",
+  "niches": [
+   "Agência",
+   "SaaS & IA",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": true,
+  "desc": "Centenas de agulhas apontam para o mouse como bússolas. Clique e o ímã inverte.",
+  "tech": [
+   "Canvas 2D",
+   "Math.atan2",
+   "mola no ângulo",
+   "onda de choque"
+  ],
+  "prompt": "Crie um fundo com uma grade de agulhas que apontam para o cursor.\n\nVISUAL: fundo #0f4a50, agulhas longe em #3f8a8c e perto em #ffb3cd com a ponta #ff5a36. Darker Grotesque 900 no título \"Tudo aponta para você\", embaixo à esquerda.\n\nAGULHAS em canvas, a cada 38px.\n- O ângulo sai de Math.atan2 entre a agulha e o mouse.\n- Cada uma gira com mola, sempre pelo caminho mais curto, então passa do ponto e treme antes de parar.\n- Até 430px do mouse elas ficam maiores, mais grossas e mais claras.\n\nCLIQUE: inverte o ímã (as agulhas passam a contornar o mouse em círculos) e solta uma onda que faz cada uma rodopiar quando é atingida.\n\nSem uso, o ímã passeia sozinho. No toque, segue o dedo. Ajuste ao tamanho da tela e à densidade de pixels. Com prefers-reduced-motion, agulhas viram direto, sem mola.",
+  "study": [
+   [
+    "Apontar é uma conta",
+    "<code>Math.atan2(dy, dx)</code> devolve o ângulo entre dois pontos. Serve para olho, seta, mira e agulha."
+   ],
+   [
+    "O caminho curto",
+    "De 350 para 10 graus são 20, não 340. Passar a diferença por seno e cosseno resolve sem nenhum if."
+   ],
+   [
+    "Mola no ângulo",
+    "A mesma mola que move objetos também gira. O tremidinho no fim é o que lembra metal."
+   ]
+  ],
+  "try": "Mude ESPACO para 24 e o campo vira um tecido."
+ },
+ {
+  "id": "fundo-azulejos",
+  "title": "Azulejos que Giram",
+  "type": "Backgrounds",
+  "niches": [
+   "Arquitetura & Interiores",
+   "Pousada",
+   "Imobiliária"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Parede de azulejos modernos em que cada peça gira no lugar e monta desenhos que nunca se repetem.",
+  "tech": [
+   "CSS Grid",
+   "SVG",
+   "atraso pela distância",
+   "transição com impulso"
+  ]
+ },
+ {
+  "id": "scroll-revista",
+  "title": "Revista que Folheia na Rolagem",
+  "type": "Scroll",
+  "niches": [
+   "Agência",
+   "Fotografia",
+   "Moda"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "A rolagem vira as páginas de uma revista, com o papel curvando de verdade no meio da virada.",
+  "tech": [
+   "CSS 3D",
+   "tiras encaixadas",
+   "position: sticky",
+   "câmera no celular"
+  ]
+ },
+ {
+  "id": "cupom-raspadinha",
+  "title": "Raspadinha de Desconto",
+  "type": "Componentes",
+  "niches": [
+   "E-commerce",
+   "Restaurante",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "A pessoa raspa a tinta prateada com o dedo, descobre o desconto e copia o código em um toque.",
+  "tech": [
+   "Canvas 2D",
+   "destination-out",
+   "getImageData",
+   "copiar código"
+  ]
+ },
+ {
+  "id": "hero-diamante",
+  "title": "Hero Diamante",
+  "type": "Hero",
+  "niches": [
+   "Joalheria",
+   "Casamento"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Um diamante lapidado gira na tela, faísca nos ângulos certos e acompanha o mouse. Tudo desenhado por código, sem arquivo 3D.",
+  "tech": [
+   "canvas 2D",
+   "projeção 3D na mão",
+   "gradiente por faceta",
+   "inércia com rAF"
+  ]
+ },
+ {
+  "id": "hero-lata-sabores",
+  "title": "Hero Lata de Sabores",
+  "type": "Hero",
+  "niches": [
+   "Bebidas",
+   "Alimentos",
+   "E-commerce"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma lata gira no centro. Ao trocar o sabor, a cor explode em círculo, as frutas saltam e o rótulo muda no rodopio.",
+  "tech": [
+   "canvas 2D",
+   "cilindro por colunas",
+   "clip-path circle",
+   "Web Animations API"
+  ]
+ },
+ {
+  "id": "hero-pets-curiosos",
+  "title": "Hero Pets Curiosos",
+  "type": "Hero",
+  "niches": [
+   "Pet shop",
+   "Veterinária"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Um cachorro e um gato seguem o mouse com os olhos, piscam, mexem as orelhas e soltam corações quando ganham carinho.",
+  "tech": [
+   "SVG em camadas",
+   "variáveis CSS",
+   "transform-box",
+   "Web Animations API"
+  ]
+ },
+ {
+  "id": "hero-luz-janela",
+  "title": "Hero Luz da Janela",
+  "type": "Hero",
+  "niches": [
+   "Advocacia",
+   "Psicologia",
+   "Arquitetura & Interiores"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "A luz do sol entra por uma janela, atravessa uma planta e se move devagar na parede. Calmo, sério e elegante.",
+  "tech": [
+   "CSS transform matrix",
+   "filter blur",
+   "SVG gerado",
+   "feTurbulence"
+  ]
+ },
+ {
+  "id": "hero-dia-noite",
+  "title": "Hero do Dia para a Noite",
+  "type": "Hero",
+  "niches": [
+   "Imobiliária",
+   "Construtora",
+   "Turismo & Hotelaria"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Ao rolar a página o sol se põe, o céu fica laranja e as janelas dos prédios acendem uma a uma.",
+  "tech": [
+   "position: sticky",
+   "variável CSS na rolagem",
+   "SVG gerado",
+   "color-mix"
+  ]
+ },
+ {
+  "id": "hero-show-luzes",
+  "title": "Hero Show de Luzes",
+  "type": "Hero",
+  "niches": [
+   "Eventos",
+   "Música"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Refletores, lasers e uma plateia que pula no ritmo. Tudo bate em 122 por minuto, sem nenhum som.",
+  "tech": [
+   "canvas 2D",
+   "globalCompositeOperation",
+   "relógio musical",
+   "variáveis CSS"
+  ]
+ },
+ {
+  "id": "cursor-ondas-agua",
+  "title": "Ondas na Água com o Cursor",
+  "type": "Cursor",
+  "niches": [
+   "Spa & Bem-estar",
+   "Piscinas",
+   "Turismo & Hotelaria"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Passe o mouse e a água da piscina se mexe de verdade: ondas que se espalham, batem nas bordas e distorcem os azulejos.",
+  "tech": [
+   "WebGL2",
+   "simulação de ondas",
+   "texturas alternadas",
+   "refração"
+  ]
+ },
+ {
+  "id": "fundo-seda",
+  "title": "Fundo Seda",
+  "type": "Backgrounds",
+  "niches": [
+   "Moda",
+   "Casamento",
+   "Perfumaria & Cosméticos"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Um tecido de seda ondula em tela cheia, com brilho que escorre pelas dobras e se junta perto do mouse.",
+  "tech": [
+   "WebGL2",
+   "domain warping",
+   "iluminação por normal",
+   "ruído anti-faixa"
+  ]
+ },
+ {
+  "id": "fundo-topografia",
+  "title": "Fundo Curvas de Nível",
+  "type": "Backgrounds",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Aventura",
+   "Engenharia"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Um mapa de relevo vivo: as linhas se movem devagar e uma montanha nasce embaixo do mouse.",
+  "tech": [
+   "WebGL2",
+   "ruído em camadas",
+   "fwidth",
+   "linhas com espessura fixa"
+  ]
+ },
+ {
+  "id": "fundo-velocidade-luz",
+  "title": "Fundo Velocidade da Luz",
+  "type": "Backgrounds",
+  "niches": [
+   "SaaS & IA",
+   "Games & eSports",
+   "Agência"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Estrelas paradas que viram riscos de luz quando a pessoa segura o botão, como em nave de cinema.",
+  "tech": [
+   "canvas 2D",
+   "projeção em perspectiva",
+   "desenho em lote",
+   "eventos de ponteiro"
+  ]
+ },
+ {
+  "id": "texto-neon",
+  "title": "Letreiro de Neon",
+  "type": "Texto",
+  "niches": [
+   "Bar",
+   "Restaurante",
+   "Barbearia"
+  ],
+  "level": "Iniciante",
+  "free": true,
+  "desc": "Um letreiro de neon na parede de tijolos que falha ao ligar, com uma cordinha de verdade para apagar.",
+  "tech": [
+   "text-shadow em camadas",
+   "color-mix",
+   "mix-blend-mode",
+   "async/await"
+  ],
+  "prompt": "Crie um letreiro de neon em uma parede de tijolos, com cordinha para ligar e desligar.\n\nESTRUTURA: 100svh. \"Boa noite\" em Yellowtail, clamp(5.4rem, 19vw, 17rem), girado -5 graus, neon rosa #ff4fa0. Abaixo \"bar e cozinha\" em Tilt Neon, azul #46e0ff. Texto \"Aberto até a última música. Puxe a cordinha.\" À direita, um botão em forma de cordinha com pino #e8b45a.\n\nPAREDE: tijolos em um SVG de 120 x 80 repetido (#564760, #4e4058, #5c4c67 com rejunte #191320), escurecida nas bordas por um gradiente radial.\n\nNEON\n- Cada letra em seu elemento. Apagada: #5d5163, vidro sem vida.\n- Acesa: cor com 14% do tom e o resto branco, e text-shadow com cinco camadas de .03em, .09em, .22em, .5em e .9em, a primeira branca e as outras na cor.\n- A luz rosa e azul bate na parede por um ::after com mix-blend-mode: screen.\n\nLIGAR: cada letra espera até 620ms sorteados, pisca 2 ou 3 vezes (30 a 100ms) e fica acesa. A oitava letra tem defeito e pisca a cada 5s.\nCORDINHA: desce 30px em .12s e volta com mola cubic-bezier(.3,2.4,.4,1). Use aria-pressed.\nCom prefers-reduced-motion, liga e desliga sem piscar.",
+  "study": [
+   [
+    "Miolo quase branco",
+    "Neon de verdade estoura no centro. Se a letra for rosa puro, parece adesivo. A cor mora no halo."
+   ],
+   [
+    "Sombra em em",
+    "Medir a sombra em <code>em</code> faz o brilho crescer junto com a letra, do celular ao telão."
+   ],
+   [
+    "A luz bate na parede",
+    "Metade do efeito é o reflexo nos tijolos. Sem ele, as letras flutuam no nada."
+   ]
+  ],
+  "try": "Troque o texto pelo nome do cliente e deixe o letreiro aceso só no horário em que ele está aberto."
+ },
+ {
+  "id": "texto-fitas",
+  "title": "Texto em Fitas",
+  "type": "Texto",
+  "niches": [
+   "Eventos",
+   "Restaurante",
+   "Agência"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Fitas coloridas cheias de palavras se cruzam e correm pela tela. O mouse entorta e a rodinha acelera.",
+  "tech": [
+   "SVG textPath",
+   "startOffset animado",
+   "curvas de Bézier",
+   "inércia com rAF"
+  ]
+ },
+ {
+  "id": "scroll-linha-caminho",
+  "title": "Linha que Desenha o Caminho",
+  "type": "Scroll",
+  "niches": [
+   "Cafeteria",
+   "Universal",
+   "Alimentos"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Uma linha se desenha conforme a página rola e acende cada etapa da história quando passa por ela.",
+  "tech": [
+   "SVG stroke-dashoffset",
+   "getPointAtLength",
+   "caminho calculado",
+   "inércia com rAF"
+  ]
+ },
+ {
+  "id": "scroll-paralaxe-serra",
+  "title": "Paralaxe da Serra",
+  "type": "Scroll",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Pousada"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Montanhas em camadas ao pôr do sol. Ao rolar, o título e o sol afundam atrás da serra.",
+  "tech": [
+   "paralaxe com variáveis CSS",
+   "terreno gerado",
+   "SVG",
+   "inércia com rAF"
+  ]
+ },
+ {
+  "id": "galeria-sanfona",
+  "title": "Galeria Sanfona",
+  "type": "Carrossel",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Imobiliária",
+   "Arquitetura & Interiores"
+  ],
+  "level": "Iniciante",
+  "free": true,
+  "desc": "Painéis em pé que se abrem como sanfona ao passar o mouse, revelando a foto e o texto.",
+  "tech": [
+   "flex-grow animado",
+   "writing-mode",
+   "aria-expanded",
+   "transições em cascata"
+  ],
+  "prompt": "Crie uma galeria sanfona com cinco painéis para uma página de hospedagem.\n\nCONTEÚDO: título \"Cinco refúgios para sumir por uns dias\" e painéis: Casa das Ondas (Pé na areia, três quartos), Vila do Arco (Pátio interno e forno de barro), Chalé da Lua (Lareira e vista para a serra), Duna Alta (Pôr do sol da rede), Jardim Velho (Pomar, horta e silêncio).\n\nVISUAL: fundo #f1ede6, tinta #201c17, fontes Marcellus e Mulish. Painéis com raio 20px (30px quando aberto) e espaço de até 12px. A galeria ocupa o resto da altura da tela.\n\nCOMO FUNCIONA\n- Cada painel é um botão com aria-expanded. Todos têm flex 1 1 0; o aberto tem flex-grow 7. Transição de .95s com cubic-bezier(.6,.02,.1,1).\n- A foto tem largura fixa (max(100%, 64vw)) e fica centralizada: o painel só revela, nunca estica a imagem. Ela sai de 1.14 para 1 de escala ao abrir.\n- Fechado: nome em pé, com writing-mode vertical. Aberto: nome e frase sobem com atraso de .38s e .46s.\n- Abre ao passar o mouse, focar ou tocar. Sem interação, avança a cada 1,9s.\n\nRESPONSIVO: abaixo de 760px vira uma pilha na vertical, com nomes deitados. Respeite prefers-reduced-motion.",
+  "study": [
+   [
+    "Flex faz a conta",
+    "Basta dizer \"este vale 7\". O navegador divide o espaço e anima os cinco painéis de uma vez."
+   ],
+   [
+    "Foto que não estica",
+    "Se a imagem acompanhasse a largura, ela deformaria no meio do caminho. Com tamanho fixo, o painel funciona como uma cortina."
+   ],
+   [
+    "Texto espera",
+    "A frase entra quando o painel já tem espaço. Sem o atraso, ela quebraria em cinco linhas e se ajeitaria aos pulos."
+   ]
+  ],
+  "try": "Troque os desenhos por fotos reais e leve cada painel para a página do imóvel."
+ },
+ {
+  "id": "carta-colecionador",
+  "title": "Carta de Colecionador",
+  "type": "Cards",
+  "niches": [
+   "Games & eSports",
+   "E-commerce",
+   "Música"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma carta com folha metálica que muda de cor conforme inclina, igual às figurinhas raras.",
+  "tech": [
+   "mix-blend-mode: color-dodge",
+   "mask",
+   "preserve-3d",
+   "variáveis CSS"
+  ]
+ },
+ {
+  "id": "botoes-vontade",
+  "title": "Botões com Vontade Própria",
+  "type": "Botões",
+  "niches": [
+   "Universal",
+   "E-commerce",
+   "SaaS & IA"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Seis botões que dão vontade de apertar: ímã, segurar para apagar, deslizar para comprar, confete, letras em rolo e borda viva.",
+  "tech": [
+   "Pointer Events",
+   "@property",
+   "Web Animations API",
+   "setPointerCapture"
+  ]
+ },
+ {
+  "id": "antes-depois",
+  "title": "Antes e Depois",
+  "type": "Componentes",
+  "niches": [
+   "Arquitetura & Interiores",
+   "Estética & Saúde",
+   "Marcenaria"
+  ],
+  "level": "Iniciante",
+  "free": true,
+  "desc": "Um puxador revela o depois por cima do antes. Funciona com mouse, dedo e teclado.",
+  "tech": [
+   "input range",
+   "clip-path inset",
+   "variáveis CSS",
+   "acessibilidade nativa"
+  ],
+  "prompt": "Crie um comparador de antes e depois para uma empresa de reformas.\n\nCONTEÚDO: \"Mesma sala, outra vida\" e \"Reforma de quinze dias, sem quebrar parede. Arraste para ver o que mudou.\" Fundo #faf7f1, tinta #1d1a15. Fontes Bricolage Grotesque 800 e Inter.\n\nCOMPARADOR\n- Caixa de 62vh com raio 28px. As duas imagens ocupam tudo, com o mesmo ângulo e object-fit cover.\n- A de cima (depois) tem clip-path: inset(0 0 0 V%), em que V é a variável --v.\n- Linha branca de 4px em V%, com um círculo de 64px e duas setas. O círculo encolhe para .86 ao arrastar.\n- Por cima de tudo, um input type=\"range\" de 0 a 100, passo .1, invisível, do tamanho da caixa, com aria-label \"Comparar antes e depois\". Ele cuida de mouse, toque e setas do teclado.\n- O valor é perseguido com 20% de inércia, para o movimento ficar macio.\n- Etiquetas \"Antes\" e \"Depois\" nos cantos; cada uma some quando a imagem dela quase acabou.\n- Até o primeiro toque, a linha passeia sozinha para convidar.\n\nFoco visível em volta da caixa com :has(:focus-visible). touch-action: pan-y para não travar a rolagem no celular. Com prefers-reduced-motion, sem passeio e sem inércia.\nSe for usar em saúde ou estética, confirme antes as regras do conselho da profissão sobre esse tipo de imagem.",
+  "study": [
+   [
+    "O controle já existe",
+    "Um <code>input range</code> transparente entrega arraste, toque, teclado e leitor de tela. Escrever isso à mão daria dezenas de linhas."
+   ],
+   [
+    "Recorte, não largura",
+    "Mudar a largura da foto a deformaria. O <code>clip-path</code> só esconde uma parte e a placa de vídeo faz o trabalho."
+   ],
+   [
+    "Convite",
+    "Muita gente não percebe que pode arrastar. Dois segundos de movimento explicam melhor que uma instrução."
+   ]
+  ],
+  "try": "Troque os desenhos por duas fotos de um cliente, tiradas do mesmo lugar."
+ },
+ {
+  "id": "menu-tela-cheia",
+  "title": "Menu de Tela Cheia",
+  "type": "Componentes",
+  "niches": [
+   "Restaurante",
+   "Arquitetura & Interiores",
+   "Agência"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "O menu nasce do botão como um círculo, os links sobem em cascata e cada um mostra sua foto.",
+  "tech": [
+   "clip-path circle",
+   ":has()",
+   "inert",
+   "transições em cascata"
+  ]
+ },
+ {
+  "id": "form-cartao-vira",
+  "title": "Cartão que Vira no Pagamento",
+  "type": "Formulários",
+  "niches": [
+   "E-commerce",
+   "Fintech & Investimentos",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "O cartão se preenche enquanto a pessoa digita e vira de costas na hora do código de segurança.",
+  "tech": [
+   "rotateY com backface-visibility",
+   "máscara de campos",
+   "gradientes radiais",
+   "eventos de foco"
+  ]
+ },
+ {
+  "id": "agenda-horarios",
+  "title": "Agenda de Horários",
+  "type": "Formulários",
+  "niches": [
+   "Barbearia",
+   "Estética & Saúde",
+   "Odontologia"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Escolher dia, hora e confirmar em três toques, com uma pílula que corre entre os dias e a tela que se enche de cor no fim.",
+  "tech": [
+   "CSS transform",
+   "clip-path circle",
+   "stroke-dashoffset",
+   "inert"
+  ]
+ },
+ {
+  "id": "grafico-corrida",
+  "title": "Corrida de Barras",
+  "type": "Dashboard",
+  "niches": [
+   "E-commerce",
+   "SaaS & IA",
+   "Fintech & Investimentos"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "O gráfico que viraliza: barras crescem, se ultrapassam e trocam de lugar mês a mês.",
+  "tech": [
+   "requestAnimationFrame",
+   "interpolação",
+   "transform: scaleX",
+   "tabular-nums"
+  ]
+ },
+ {
+  "id": "loader-cafe",
+  "title": "Preloader que Enche de Café",
+  "type": "Loaders",
+  "niches": [
+   "Cafeteria",
+   "Bebidas",
+   "Restaurante"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "A marca se enche de café enquanto carrega, transborda, cobre a tela e revela a página.",
+  "tech": [
+   "SVG clipPath com texto",
+   "ondas com seno",
+   "requestAnimationFrame",
+   "role progressbar"
+  ]
+ },
+ {
+  "id": "transicao-cortina",
+  "title": "Transição Cortina Elástica",
+  "type": "Transições",
+  "niches": [
+   "Agência",
+   "Universal",
+   "Fotografia"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Uma cortina curva sobe, mostra o nome da próxima página e vai embora esticando como elástico.",
+  "tech": [
+   "SVG path calculado",
+   "curva quadrática",
+   "Promise com rAF",
+   "fila de cliques"
+  ]
+ },
+ {
+  "id": "rodape-cortina",
+  "title": "Rodapé Atrás da Cortina",
+  "type": "Rodapé",
+  "niches": [
+   "Universal",
+   "Moda",
+   "Restaurante"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "A página sobe como uma cortina e revela o rodapé que já estava lá, com o nome da marca subindo letra por letra.",
+  "tech": [
+   "position: sticky",
+   "variável CSS na rolagem",
+   "clamp()",
+   "inércia com rAF"
+  ]
+ },
+ {
+  "id": "hero-hamburguer",
+  "title": "Hero Hambúrguer Desmontado",
+  "type": "Hero",
+  "niches": [
+   "Hamburgueria",
+   "Restaurante"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "O lanche cai camada por camada, amassa no impacto e se desmonta conforme a página rola, com o nome de cada ingrediente.",
+  "tech": [
+   "position: sticky",
+   "variável CSS ligada à rolagem",
+   "SVG em camadas",
+   "queda com quique",
+   "inércia com rAF"
+  ]
+ },
+ {
+  "id": "hero-cromo-liquido",
+  "title": "Hero Cromo Líquido",
+  "type": "Hero",
+  "niches": [
+   "Agência",
+   "Moda"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Metal líquido prateado que escorre em tempo real e reage ao mouse, com o título invertendo a cor por cima.",
+  "tech": [
+   "WebGL",
+   "fragment shader",
+   "domain warping",
+   "reflexo de ambiente falso",
+   "mix-blend-mode: difference"
+  ]
+ },
+ {
+  "id": "hero-horizonte",
+  "title": "Hero Nascer do Planeta",
+  "type": "Hero",
+  "niches": [
+   "SaaS & IA",
+   "Agência"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Um planeta sobe no escuro com a borda acesa e as estrelas cintilam. A luz acompanha o mouse. O visual das grandes marcas de tecnologia.",
+  "tech": [
+   "box-shadow inset",
+   "mask radial",
+   "canvas de estrelas",
+   "blur + stagger",
+   "paralaxe"
+  ]
+ },
+ {
+  "id": "hero-portal-palavra",
+  "title": "Hero Atravessar a Palavra",
+  "type": "Hero",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Imobiliária"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "O nome do lugar é uma janela para a paisagem. Rolando, a câmera entra por uma letra e você chega na praia.",
+  "tech": [
+   "canvas destination-out",
+   "zoom exponencial",
+   "position: sticky",
+   "paralaxe de profundidade"
+  ]
+ },
+ {
+  "id": "hero-letras-elasticas",
+  "title": "Hero Letras Elásticas",
+  "type": "Hero",
+  "niches": [
+   "Agência",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Letras que ocupam a tela inteira e engordam perto do mouse, como se fossem de borracha.",
+  "tech": [
+   "fonte variável",
+   "font-variation-settings",
+   "measureText",
+   "interpolação por distância"
+  ]
+ },
+ {
+  "id": "hero-galeria-cilindro",
+  "title": "Hero Galeria em Cilindro",
+  "type": "Hero",
+  "niches": [
+   "Fotografia",
+   "Agência"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Suas fotos giram em volta do título, passando por trás e pela frente. Dá para arrastar e soltar com impulso.",
+  "tech": [
+   "transform-style: preserve-3d",
+   "rotateY + translateZ",
+   "arraste com inércia",
+   "perspective"
+  ]
+ },
+ {
+  "id": "hero-perfume-nevoa",
+  "title": "Hero Perfume na Névoa",
+  "type": "Hero",
+  "niches": [
+   "Perfumaria & Cosméticos",
+   "E-commerce"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Frasco de perfume em meio a uma névoa dourada viva. O reflexo corre pelo vidro e o líquido balança com o mouse.",
+  "tech": [
+   "WebGL",
+   "ruído fbm",
+   "SVG com gradientes",
+   "sanduíche de texto",
+   "clipPath"
+  ]
+ },
+ {
+  "id": "hero-janela-chuva",
+  "title": "Hero Chuva na Janela",
+  "type": "Hero",
+  "niches": [
+   "Cafeteria",
+   "Restaurante"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Gotas escorrem em um vidro embaçado, com as luzes da rua desfocadas atrás. O mouse limpa o vidro.",
+  "tech": [
+   "WebGL",
+   "refração",
+   "bokeh",
+   "gotas procedurais",
+   "line mask reveal"
+  ]
+ },
+ {
+  "id": "texto-particulas",
+  "title": "Texto de Partículas",
+  "type": "Texto",
+  "niches": [
+   "SaaS & IA",
+   "Agência"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Milhares de grãos formam a palavra, fogem do mouse e se reorganizam em outra palavra.",
+  "tech": [
+   "canvas 2D",
+   "getImageData",
+   "mola e atrito",
+   "Path2D em lote"
+  ]
+ },
+ {
+  "id": "texto-gota",
+  "title": "Texto que Derrete",
+  "type": "Texto",
+  "niches": [
+   "Universal",
+   "Agência"
+  ],
+  "level": "Intermediário",
+  "free": true,
+  "desc": "Uma palavra derrete e se transforma na próxima, como duas gotas se juntando.",
+  "tech": [
+   "filtro SVG",
+   "feColorMatrix",
+   "blur cruzado",
+   "requestAnimationFrame"
+  ],
+  "prompt": "Crie um título em que a última palavra derrete e vira a seguinte: \"Seu site mais\" + \"bonito\", \"rápido\", \"lembrado\", \"vendedor\".\n\nVISUAL: fundo #f4efe6, tinta #17131f, palavra animada #4b2be0. Fonte Bricolage Grotesque 800, clamp(2.7rem, 10.4vw, 10.4rem), letter-spacing -.05em, centralizado.\n\nCOMO FUNCIONA\n- Dois elementos sobrepostos: um com a palavra atual, outro com a próxima.\n- O contêiner dos dois recebe um filtro SVG com feColorMatrix que multiplica a transparência por 255 e subtrai 140. Isso corta o borrão e junta as formas.\n- Cada troca dura 1100ms, com pausa de 1300ms. Para uma fração f de 0 a 1: blur = min(8/f - 8, 100)px e opacity = f^.4. A palavra atual usa 1 - f e a próxima usa f.\n- No fim, troque os textos e recomece.\n\nColoque aria-label com a frase completa. Com prefers-reduced-motion, troque a palavra a cada 3s, sem efeito.",
+  "study": [
+   [
+    "O truque do limiar",
+    "Borrão tem partes meio transparentes. O filtro decide: passou da metade vira cor cheia, não passou some. Duas manchas próximas se unem."
+   ],
+   [
+    "Filtro no pai",
+    "Se cada palavra tivesse o próprio filtro, elas nunca se tocariam. No contêiner, o navegador soma as duas antes de cortar."
+   ],
+   [
+    "Curva do blur",
+    "<code>8/f - 8</code> começa em um borrão enorme e afina rápido. Um blur linear deixaria a palavra ilegível tempo demais."
+   ]
+  ],
+  "try": "Use o mesmo filtro em botões redondos que se separam ao abrir um menu."
+ },
+ {
+  "id": "scroll-cartas-empilhadas",
+  "title": "Cartas que Empilham",
+  "type": "Scroll",
+  "niches": [
+   "Arquitetura & Interiores",
+   "Universal"
+  ],
+  "level": "Iniciante",
+  "free": true,
+  "desc": "Cada etapa vira uma carta grande que cobre a anterior, enquanto a de baixo encolhe e escurece.",
+  "tech": [
+   "position: sticky",
+   "variável CSS por carta",
+   "paralaxe interno",
+   "leitura em lote"
+  ],
+  "prompt": "Crie uma seção de etapas em cartas que se empilham com a rolagem, para um escritório de arquitetura.\n\nESTRUTURA\n- Abertura: H1 \"Do rascunho até a chave na mão\".\n- 4 cartas de 84vh, metade texto e metade imagem: \"Ouvir\" (Primeiro a rotina da casa: quem acorda cedo, onde a família se junta e o que hoje incomoda.), \"Desenhar\" (Você anda pela casa antes de ela existir e muda a parede enquanto ela ainda é de papel.), \"Construir\" (Cronograma na parede, foto toda sexta e um só telefone para resolver qualquer coisa.), \"Entregar\" (Vistoria juntos, manual da casa e retorno depois de seis meses para ajustar o que assentou.).\n- Fecho: \"Sua casa começa em uma conversa\" e botão \"Marcar visita\".\n\nVISUAL: fundo #eceae4. Cartas: #26332d, #d9622f, #12313f e #f2c230, cantos de 28px. Fontes Gloock e Figtree.\n\nMOVIMENTO\n- Cada carta fica em um invólucro sticky com top de 5vh + 16px por posição, deixando a beirada das anteriores à mostra.\n- Conforme as próximas chegam, a carta encolhe 7% por carta que a cobre e escurece até 34%, a partir do topo.\n- A imagem dentro da carta sobe 16% enquanto ela atravessa a tela.\n- No script, leia todas as posições antes de escrever qualquer estilo, em um único requestAnimationFrame.\n\nRESPONSIVO: abaixo de 760px a imagem vai para cima (42%) e o texto para baixo. Com prefers-reduced-motion, só empilha, sem encolher.",
+  "study": [
+   [
+    "Sticky faz o trabalho",
+    "O navegador prende cada carta sozinho. O script só cuida do encolher e do escurecer; sem ele a seção continua funcionando."
+   ],
+   [
+    "Beirada à mostra",
+    "Somar 16px ao <code>top</code> de cada carta mostra a pilha crescendo. Sem isso, parece que o conteúdo só trocou."
+   ],
+   [
+    "Ler antes, escrever depois",
+    "Misturar leitura de posição com mudança de estilo força o navegador a recalcular várias vezes. Separar evita engasgos."
+   ]
+  ],
+  "try": "Faça a carta coberta girar 2 graus ao encolher, alternando o lado, como papéis largados na mesa."
+ },
+ {
+  "id": "scroll-grade-zoom",
+  "title": "Grade que Mergulha na Foto",
+  "type": "Scroll",
+  "niches": [
+   "Turismo & Hotelaria",
+   "Fotografia"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Uma parede de fotos se fecha, a câmera mergulha na do meio e ela vira a tela inteira.",
+  "tech": [
+   "position: sticky",
+   "escala calculada",
+   "colunas opostas",
+   "texto na chegada"
+  ]
+ },
+ {
+  "id": "cards-leque",
+  "title": "Baralho de Cards",
+  "type": "Cards",
+  "niches": [
+   "Restaurante",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Cards abertos em leque, como cartas na mão. Puxe a da frente e ela vai para o fim do baralho.",
+  "tech": [
+   "transform-origin",
+   "Pointer Events",
+   "Web Animations API",
+   "mola em cubic-bezier"
+  ]
+ },
+ {
+  "id": "cursor-rastro-fotos",
+  "title": "Rastro de Fotos no Cursor",
+  "type": "Cursor",
+  "niches": [
+   "Fotografia",
+   "Moda"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "Fotos brotam por onde o mouse passa, abrem do centro e caem como papel. Um clássico dos sites premiados.",
+  "tech": [
+   "Web Animations API",
+   "clip-path inset",
+   "reuso de elementos",
+   "mix-blend-mode"
+  ]
+ },
+ {
+  "id": "menu-vidro-liquido",
+  "title": "Menu de Vidro Líquido",
+  "type": "Componentes",
+  "niches": [
+   "Universal",
+   "SaaS & IA"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Barra de navegação e lente de vidro que entortam o que está atrás, no estilo dos celulares mais novos.",
+  "tech": [
+   "backdrop-filter",
+   "feDisplacementMap",
+   "mapa gerado em canvas",
+   "mola em cubic-bezier"
+  ]
+ },
+ {
+  "id": "fundo-mar-de-pontos",
+  "title": "Fundo Mar de Pontos",
+  "type": "Backgrounds",
+  "niches": [
+   "SaaS & IA",
+   "Fintech & Investimentos"
+  ],
+  "level": "Intermediário",
+  "free": true,
+  "desc": "Uma malha de pontos ondula em perspectiva até o horizonte e sobe onde o mouse passa.",
+  "tech": [
+   "canvas 2D",
+   "projeção em perspectiva",
+   "ondas de seno",
+   "Path2D em lote"
+  ],
+  "prompt": "Crie um fundo animado em canvas 2D: um mar de pontos em perspectiva para uma página de tecnologia.\n\nESTRUTURA: H1 \"Tudo conectado, nada parado\" e texto \"Um fundo leve para tecnologia, dados e finanças. O mar sobe onde o mouse passa.\", centralizados no alto; o mar ocupa a metade de baixo.\n\nVISUAL: fundo #07090f → #0c1226, pontos baixos #5b7cff, pontos altos #8ff0d2, texto #eef3ff. Fonte Space Grotesk.\n\nCOMO FUNCIONA\n- Malha de 74 x 42 pontos com 46px entre eles.\n- Altura = seno na largura + cosseno na profundidade (34px cada, velocidades 1.3 e 1.1) + um morro de 125px embaixo do mouse.\n- Perspectiva: escala = foco / profundidade. Posição e tamanho do ponto são multiplicados por ela.\n- Desenhe do fundo para a frente; quanto mais longe, mais transparente.\n- Dois lotes por fileira (baixo e alto), com Path2D.\n- O morro persegue o mouse com 6% por quadro; sem mouse por 2,5s, passeia sozinho.\n\nCom prefers-reduced-motion, desenhe um único quadro.",
+  "study": [
+   [
+    "3D com uma divisão",
+    "Dividir pela profundidade é toda a mágica da perspectiva: o dobro da distância, metade do tamanho."
+   ],
+   [
+    "Ondas que se cruzam",
+    "Uma onda só parece tecido listrado. Duas, em direções e velocidades diferentes, nunca se repetem aos olhos."
+   ],
+   [
+    "Névoa barata",
+    "Baixar a opacidade ao longe cria distância e esconde a borda da malha."
+   ]
+  ],
+  "try": "Troque o seno por dados reais, como as vendas do mês, e o mar vira um gráfico."
+ },
+ {
+  "id": "rodape-gravidade",
+  "title": "Rodapé com Gravidade",
+  "type": "Rodapé",
+  "niches": [
+   "Agência",
+   "Universal"
+  ],
+  "level": "Avançado",
+  "free": false,
+  "desc": "Os serviços caem do teto, empilham e podem ser jogados de um lado para o outro. Ninguém resiste a mexer.",
+  "tech": [
+   "física Verlet",
+   "colisão de cápsulas",
+   "Pointer Events",
+   "passo fixo"
+  ]
+ },
+ {
+  "id": "transicao-pixels",
+  "title": "Transição em Pixels",
+  "type": "Transições",
+  "niches": [
+   "Games & eSports",
+   "Universal"
+  ],
+  "level": "Intermediário",
+  "free": false,
+  "desc": "A página se desfaz em quadrados a partir do clique e a próxima se monta por baixo.",
+  "tech": [
+   "Web Animations API",
+   "atraso por distância",
+   "steps()",
+   "CSS grid"
+  ]
+ },
+ {
   "id": "hero-aurora",
   "title": "Hero Aurora IA",
   "type": "Hero",

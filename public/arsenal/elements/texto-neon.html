@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letreiro de Neon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Tilt+Neon&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#ff4fa0;--azul:#46e0ff;--parede:#1b1620;--sans:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--parede);color:#f5eef4;font-family:var(--sans);overflow:hidden}
+.parede{position:relative;height:100vh;height:100svh;min-height:560px;display:grid;place-content:center;justify-items:center;text-align:center;isolation:isolate;padding:20px}
+/* TIJOLOS: um desenho pequeno repetido */
+.parede::before,.parede::after{content:"";position:absolute;inset:0;z-index:-2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%23191320'/%3E%3Cg fill='%23564760'%3E%3Crect x='2' y='2' width='116' height='36' rx='3'/%3E%3Crect x='-58' y='42' width='116' height='36' rx='3' fill='%234e4058'/%3E%3Crect x='62' y='42' width='116' height='36' rx='3' fill='%235c4c67'/%3E%3C/g%3E%3C/svg%3E")}
+/* LUZ na parede: some junto quando o letreiro apaga */
+.parede::after{z-index:-1;background:radial-gradient(max(52vw,300px) 44vh at 50% 40%,rgba(255,79,160,.5),transparent),radial-gradient(max(44vw,280px) 38vh at 50% 60%,rgba(70,224,255,.32),transparent),radial-gradient(circle,transparent 40%,rgba(8,5,12,.85) 86%);mix-blend-mode:screen;opacity:0;transition:opacity .25s}
+.on::after{opacity:1}
+.sombra{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 46%,rgba(8,5,12,.1),rgba(8,5,12,.86) 82%)}
+h1{font-weight:400;line-height:.9}
+h1 span{display:block}
+.a{font:400 clamp(5.4rem,19vw,17rem)/.86 'Yellowtail',cursive;--c:var(--rosa);transform:rotate(-5deg)}
+.b{font:400 clamp(1.9rem,6.4vw,5.8rem)/1.2 'Tilt Neon',sans-serif;--c:var(--azul);letter-spacing:.04em;margin-top:.35em}
+/* TUBO: apagado é vidro cinza; aceso é miolo quase branco com quatro halos da cor */
+h1 i{font-style:normal;display:inline-block;color:#5d5163;text-shadow:0 2px 2px rgba(0,0,0,.6);white-space:pre}
+h1 i.l{color:color-mix(in srgb,var(--c) 14%,#fff);text-shadow:0 0 .03em #fff,0 0 .09em var(--c),0 0 .22em var(--c),0 0 .5em var(--c),0 .02em .9em var(--c)}
+h1 i.ruim.l{animation:falha 5.2s 1.6s infinite}
+@keyframes falha{0%,39%,42%,45%,47%,86%,88%,100%{opacity:1}40.5%,46%,87%{opacity:.25}}
+p{margin-top:28px;font-size:clamp(17px,1.5vw,21px);color:#e9dfe9}
+/* CORDINHA: puxa com mola */
+#corda{position:absolute;right:clamp(28px,12vw,190px);top:0;width:56px;height:min(34vh,270px);background:none;border:0;cursor:pointer;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,2.4,.4,1)}
+#corda::before{content:"";position:absolute;left:27px;top:0;bottom:26px;width:2px;background:#cdbfcd}
+#corda::after{content:"";position:absolute;left:17px;bottom:0;width:22px;height:34px;border-radius:7px 7px 12px 12px;background:#e8b45a}
+#corda.puxa{transform:translateY(30px);transition:transform .12s}
+:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+@media (max-width:640px){#corda{right:14px;height:21vh}}
+@media (prefers-reduced-motion:reduce){h1 i.ruim.l{animation:none}#corda{transition:none}}
+</style>
+</head>
+<body>
+<section class="parede" id="p"><div class="sombra"></div>
+  <h1 id="t" aria-label="Boa noite, bar e cozinha"><span class="a">Boa noite</span><span class="b">bar e cozinha</span></h1><p>Aberto até a última música. Puxe a cordinha.</p>
+  <button id="corda" aria-label="Acender ou apagar o letreiro" aria-pressed="false"></button>
+</section>
+<script>
+const p = document.getElementById('p'), corda = document.getElementById('corda'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let aceso = false, vez = 0;
+document.querySelectorAll('h1 span').forEach(s => { s.setAttribute('aria-hidden', true); s.innerHTML = [...s.textContent].map(l => `<i>${l}</i>`).join(''); });
+const ls = [...document.querySelectorAll('h1 i')]; ls[7].classList.add('ruim'); // um tubo com defeito dá vida ao conjunto
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function ligar(s) {
+  const eu = ++vez; aceso = s; corda.setAttribute('aria-pressed', s);
+  if (!s || calmo) { ls.forEach(l => l.classList.toggle('l', s)); p.classList.toggle('on', s); return; }
+  // PARTIDA: cada letra tenta acender 2 ou 3 vezes, em ordem sorteada
+  p.classList.add('on');
+  await Promise.all(ls.map(async l => { await espera(Math.random() * 620); for (let i = 0; i < 2 + Math.random() * 2; i++) { if (eu !== vez) return; l.classList.add('l'); await espera(30 + Math.random() * 70); if (eu !== vez) return; l.classList.remove('l'); await espera(30 + Math.random() * 90); } if (eu === vez) l.classList.add('l'); }));
+}
+let tocou = false; async function puxar() { corda.classList.add('puxa'); await espera(130); corda.classList.remove('puxa'); ligar(!aceso); }
+corda.addEventListener('click', () => { tocou = true; puxar(); });
+ligar(true); if (!calmo) (async () => { while (true) { await espera(3600); if (tocou) return; puxar(); await espera(900); if (tocou) return; puxar(); } })();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartas que Empilham na Rolagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#eceae4;--tinta:#1b1a17;--serif:'Gloock',serif;--sans:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--sans)}
+header{min-height:62vh;display:flex;align-items:flex-end;padding:0 clamp(20px,5vw,72px) 56px}
+h1{font:400 clamp(2.8rem,8vw,7.4rem)/.98 var(--serif);letter-spacing:-.03em;max-width:11ch}
+.pilha{padding:0 clamp(12px,3vw,40px) 12vh}
+/* STICKY: cada carta gruda um pouco mais abaixo que a anterior, deixando a beirada à mostra */
+.vaga{position:sticky;top:calc(5vh + var(--i) * 16px);height:88vh;height:88svh;padding-bottom:4vh}
+.carta{height:100%;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--c);color:var(--t);transform-origin:50% 0;transform:scale(calc(1 - var(--k,0) * .07));will-change:transform}
+.carta::after{content:"";position:absolute;inset:0 0 4vh;border-radius:28px;background:#0b0a08;opacity:calc(var(--k,0) * .34);pointer-events:none}
+.txt{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,56px)}
+.txt h2{font:400 clamp(2.2rem,5.4vw,5rem)/1 var(--serif);letter-spacing:-.025em}
+.txt p{max-width:38ch;font-size:clamp(16px,1.35vw,20px);line-height:1.55}
+.arte{overflow:hidden}
+.arte svg,.arte img{display:block;width:100%;height:120%;object-fit:cover;transform:translateY(calc(var(--s,0) * -16%))}
+footer{min-height:70vh;display:grid;place-content:center;justify-items:center;gap:26px;text-align:center;padding:24px}
+footer p{font:400 clamp(2rem,5vw,4.4rem)/1.05 var(--serif);max-width:15ch}
+footer a{background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;padding:18px 30px;border-radius:99px}
+@media (max-width:760px){.carta{grid-template-columns:1fr;grid-template-rows:42% 1fr}.arte{order:-1}.txt p{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.carta,.arte svg{transform:none!important}.carta::after{opacity:0}}
+</style>
+</head>
+<body>
+<header><h1>Do rascunho até a chave na mão</h1></header>
+<main class="pilha" id="pilha">
+  <div class="vaga" style="--i:0"><article class="carta" style="--c:#26332d;--t:#f1ead9"><div class="txt"><h2>Ouvir</h2><p>Primeiro a rotina da casa: quem acorda cedo, onde a família se junta e o que hoje incomoda.</p></div><div class="arte" data-cena="2"></div></article></div>
+  <div class="vaga" style="--i:1"><article class="carta" style="--c:#d9622f;--t:#1f0d05"><div class="txt"><h2>Desenhar</h2><p>Você anda pela casa antes de ela existir e muda a parede enquanto ela ainda é de papel.</p></div><div class="arte" data-cena="0"></div></article></div>
+  <div class="vaga" style="--i:2"><article class="carta" style="--c:#12313f;--t:#eaf4f1"><div class="txt"><h2>Construir</h2><p>Cronograma na parede, foto toda sexta e um só telefone para resolver qualquer coisa.</p></div><div class="arte" data-cena="3"></div></article></div>
+  <div class="vaga" style="--i:3"><article class="carta" style="--c:#f2c230;--t:#1d1a10"><div class="txt"><h2>Entregar</h2><p>Vistoria juntos, manual da casa e retorno depois de seis meses para ajustar o que assentou.</p></div><div class="arte" data-cena="6"></div></article></div>
+</main>
+<footer><p>Sua casa começa em uma conversa</p><a href="#">Marcar visita</a></footer>
+<script>
+// "FOTOS" DE EXEMPLO: cenas desenhadas em SVG. Troque cada uma por <img src="sua-foto.jpg" alt="...">.
+const CORES = [['#ff7a59','#ffd29d','#7a1f3d','#2b0f2e'],['#0d1b3e','#4f6bd8','#f4d58d','#070d20'],['#e9dcc3','#c9784a','#4c6b57','#26332d'],['#1c7c7d','#9fe0cf','#f6f1d5','#0b3c49'],['#f7b2bd','#e4572e','#fff1e0','#6b1f3a'],['#17181c','#6f7684','#e7eaf0','#050506'],['#f3c623','#f07b3f','#2d4059','#17202e'],['#c8b6ff','#7b5cd6','#ffe5ec','#2a1b57']];
+function cena(i) {
+  const [a, b, c, d] = CORES[i % CORES.length], id = 'g' + i;
+  const desenho = [
+    `<circle cx="205" cy="150" r="62" fill="${c}"/><path d="M0 270Q90 190 180 250T300 230V400H0Z" fill="${b}"/><path d="M0 320Q110 250 200 310T300 300V400H0Z" fill="${d}"/>`,
+    `<circle cx="150" cy="170" r="92" fill="${c}"/><path d="M0 400L70 210L130 300L190 170L300 400Z" fill="${d}"/><path d="M190 170L160 224L186 214L206 236L222 230Z" fill="${c}"/>`,
+    `<path d="M50 400V190a100 100 0 0 1 200 0V400Z" fill="${b}"/><path d="M90 400V210a60 60 0 0 1 120 0V400Z" fill="${d}"/><circle cx="150" cy="80" r="26" fill="${c}"/>`,
+    `<g fill="none" stroke="${c}" stroke-width="18"><path d="M-20 170q45-46 90 0t90 0 90 0 90 0"/><path d="M-20 230q45-46 90 0t90 0 90 0 90 0" stroke="${b}"/><path d="M-20 290q45-46 90 0t90 0 90 0 90 0"/></g><circle cx="228" cy="84" r="34" fill="${b}"/>`,
+    `<g transform="translate(150 180)" fill="${b}">${[0,60,120,180,240,300].map(g => `<ellipse rx="34" ry="74" cy="-62" transform="rotate(${g})"/>`).join('')}<circle r="34" fill="${c}"/></g><path d="M150 250Q140 330 158 400" stroke="${d}" stroke-width="10" fill="none"/>`,
+    `<circle cx="150" cy="190" r="104" fill="url(#${id}b)"/><ellipse cx="150" cy="190" rx="166" ry="34" fill="none" stroke="${c}" stroke-width="7" transform="rotate(-18 150 190)"/><circle cx="248" cy="70" r="12" fill="${c}"/>`,
+    `<path d="M150 60L260 330H40Z" fill="${c}"/><path d="M150 60L260 330H150Z" fill="${d}"/><circle cx="70" cy="92" r="26" fill="${b}"/>`,
+    `<path d="M0 0H150V400H0Z" fill="${b}"/><circle cx="150" cy="200" r="98" fill="${c}"/><path d="M150 102a98 98 0 0 1 0 196Z" fill="${d}"/>`,
+  ][i % 8];
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}b" x2="1" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><path d="M0 0H300V400H0Z" fill="url(#${id})"/>${desenho}</svg>`;
+}
+document.querySelectorAll('[data-cena]').forEach(el => { el.innerHTML = cena(+el.dataset.cena); });
+const vagas = [...document.querySelectorAll('.vaga')], lim = v => Math.min(Math.max(v, 0), 1);
+let pedido = false;
+function atualizar() {
+  pedido = false;
+  const topos = vagas.map(v => v.getBoundingClientRect()); // lê tudo antes de escrever: evita travadas
+  vagas.forEach((v, i) => {
+    // --k: quantas cartas já cobriram esta (encolhe e escurece). --s: passagem da carta pela tela (paralaxe)
+    let k = 0; for (let j = i + 1; j < vagas.length; j++) k += lim(1 - (topos[j].top - topos[i].top) / topos[i].height);
+    const carta = v.firstElementChild; carta.style.setProperty('--k', k.toFixed(3)); carta.style.setProperty('--s', lim(1 - topos[i].top / innerHeight).toFixed(3));
+  });
+}
+const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
+addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); atualizar();
+</script>
+</body>
+</html>

@@ -196,9 +196,9 @@ body {
 .mn-foto { mask-image: linear-gradient(to right, #000 62%, transparent); }
 @media (min-width: 640px) { .mn-efeitos { mask-image: linear-gradient(to right, transparent, #000 24%); } }
 /* recorta cada efeito da pilha com canto arredondado (telinha 360x225 + 7 de respiro = 232) */
-.mn-pilha { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 232'%3E%3Crect width='360' height='225' rx='12'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y; }
+.mn-pilha { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 232'%3E%3Crect width='360' height='225' rx='12'/%3E%3C/svg%3E") 0 0 / 100% calc(100% / var(--n)) repeat-y; }
 /* fio claro em volta: vários efeitos são escuros e sumiriam uns nos outros */
-.mn-pilha::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 232'%3E%3Crect x='1' y='1' width='358' height='223' rx='11' fill='none' stroke='white' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y; }
+.mn-pilha::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 232'%3E%3Crect x='1' y='1' width='358' height='223' rx='11' fill='none' stroke='white' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 100% calc(100% / var(--n)) repeat-y; }
 .mn-marca {
   font: 800 clamp(27px, 8.6vw, 58px)/1.05 'Syne', var(--font-display);
   letter-spacing: -0.04em;
@@ -209,4 +209,7 @@ body {
   .mn-sobe { animation: mn-rolar 52s linear infinite; }
   .mn-desce { animation: mn-rolar 62s linear infinite reverse; }
 }
+/* pilhas do arsenal são mais compridas: mais tempo para andar na mesma velocidade */
+.mn-efeitos .mn-sobe { animation-duration: 135s; }
+.mn-efeitos .mn-desce { animation-duration: 150s; }
 @keyframes mn-rolar { to { transform: translateY(-50%); } }

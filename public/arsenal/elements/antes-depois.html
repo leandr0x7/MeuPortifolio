@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes e Depois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#faf7f1;--tinta:#1d1a15;--display:'Bricolage Grotesque',sans-serif;--sans:'Inter',system-ui,sans-serif;--v:50}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--sans);min-height:100vh;min-height:100svh;display:grid;align-content:center;gap:clamp(18px,3.4vh,34px);padding:clamp(20px,4vh,40px) clamp(14px,4vw,56px)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1{font:800 clamp(2.3rem,5.4vw,5.2rem)/.95 var(--display);letter-spacing:-.05em;max-width:12ch}
+header p{max-width:34ch;font-size:clamp(16px,1.2vw,18px);line-height:1.55}
+.comp{position:relative;height:min(62vh,640px);border-radius:28px;overflow:hidden;user-select:none;touch-action:pan-y}
+.comp svg,.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* RECORTE: a imagem "depois" fica por cima e é cortada na posição do puxador */
+.depois{position:absolute;inset:0;clip-path:inset(0 0 0 calc(var(--v) * 1%))}
+.fio{position:absolute;inset:0 auto 0 calc(var(--v) * 1%);width:4px;margin-left:-2px;background:#fff;pointer-events:none;box-shadow:0 0 24px rgba(0,0,0,.35)}
+.fio b{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.comp:active .fio b{transform:scale(.86)}
+.fio svg{position:static;width:30px;height:30px;fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rot{position:absolute;bottom:20px;background:rgba(20,16,10,.82);color:#fff;font-weight:600;font-size:15px;padding:10px 16px;border-radius:99px;pointer-events:none;transition:opacity .3s}
+/* CONTROLE de verdade por cima de tudo, invisível: teclado e leitor de tela funcionam de graça */
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comp:has(:focus-visible){outline:4px solid #2f6fe4;outline-offset:4px}
+@media (max-width:640px){.comp{height:54vh}}
+</style>
+</head>
+<body>
+<header><h1>Mesma sala, outra vida</h1><p>Reforma de quinze dias, sem quebrar parede. Arraste para ver o que mudou.</p></header>
+<div class="comp" id="comp"><div id="antes"></div><div class="depois" id="depois"></div><span class="rot" style="left:20px" id="ra">Antes</span><span class="rot" style="right:20px" id="rd">Depois</span>
+  <div class="fio"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></b></div>
+  <input type="range" min="0" max="100" value="50" step=".1" aria-label="Comparar antes e depois" id="r"></div>
+<script>
+// SALA de exemplo desenhada duas vezes. No site real, troque por duas fotos do mesmo ângulo
+const sala = d => { const c = d ? { p: '#1f4d46', p2: '#e9dfcd', ch: '#b98352', ch2: '#a87345', s: '#e07a45', s2: '#c9632f', a: '#f6c560', jan: '#bfe3f2' } : { p: '#b9b3a6', p2: '#a7a194', ch: '#8d8578', ch2: '#827a6d', s: '#8a7f70', s2: '#756b5e', a: '#a59c8c', jan: '#c3c8c8' };
+  return `<svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H1400V500H0Z" fill="${c.p}"/><path d="M0 500H1400V700H0Z" fill="${c.ch}"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 200 - 100} 700L${i * 160 + 140} 500" stroke="${c.ch2}" stroke-width="4"/>`).join('')}<path d="M0 488H1400V504H0Z" fill="${c.p2}"/>
+  <rect x="130" y="70" width="270" height="300" fill="${c.p2}"/><rect x="146" y="86" width="238" height="268" fill="${c.jan}"/><path d="M265 86V354M146 220H384" stroke="${c.p2}" stroke-width="10"/>
+  ${d ? `<path d="M96 50H190V430Q150 420 130 440T96 430Z" fill="#fff6e6"/><path d="M340 50H434V430Q400 440 380 424T340 436Z" fill="#fff6e6"/><path d="M80 46H450" stroke="#c9a15f" stroke-width="9" stroke-linecap="round"/>` : `<path d="M120 60H270V200Q190 210 120 190Z" fill="#8f8778"/>`}
+  ${d ? `<ellipse cx="760" cy="600" rx="420" ry="66" fill="#f3e7d2"/><ellipse cx="760" cy="600" rx="370" ry="54" fill="none" stroke="${c.p}" stroke-width="6"/>` : `<path d="M420 560H1080L1130 640H370Z" fill="#7f7768"/>`}
+  <rect x="520" y="330" width="500" height="150" rx="${d ? 46 : 12}" fill="${c.s}"/><rect x="480" y="400" width="90" height="150" rx="${d ? 40 : 10}" fill="${c.s2}"/><rect x="970" y="400" width="90" height="150" rx="${d ? 40 : 10}" fill="${c.s2}"/><rect x="560" y="440" width="420" height="96" rx="${d ? 26 : 8}" fill="${c.s2}"/><path d="M770 442V534" stroke="${c.s}" stroke-width="6"/><path d="M520 550V580M1020 550V580" stroke="#3b2a1c" stroke-width="14" stroke-linecap="round"/>
+  ${d ? `<rect x="590" y="374" width="96" height="86" rx="20" fill="${c.a}" transform="rotate(-10 638 417)"/><rect x="860" y="376" width="90" height="82" rx="20" fill="#f3e7d2" transform="rotate(12 905 417)"/>` : `<path d="M640 470l60-16 30 40-70 20Z" fill="#6b6256"/>`}
+  ${d ? `<rect x="600" y="96" width="150" height="186" fill="#f3e7d2"/><circle cx="675" cy="180" r="44" fill="${c.s}"/><path d="M612 282V236Q680 200 738 244V282Z" fill="${c.p}"/><rect x="780" y="126" width="110" height="156" fill="${c.a}"/><path d="M800 260Q836 130 872 260Z" fill="#8a2f1c"/>` : `<rect x="640" y="140" width="130" height="96" fill="#cfc8b8" transform="rotate(4 705 188)"/><path d="M930 60l24 50-18 36 26 52" stroke="#8b8477" stroke-width="4" fill="none"/>`}
+  ${d ? `<path d="M1190 560V250" stroke="#2a211a" stroke-width="9"/><path d="M1130 250L1160 160H1220L1250 250Z" fill="${c.a}"/><ellipse cx="1190" cy="330" rx="190" ry="150" fill="#ffd98a" opacity=".22"/><ellipse cx="1190" cy="564" rx="50" ry="10" fill="#2a211a"/>` : `<path d="M1190 0V90" stroke="#5e574b" stroke-width="4"/><circle cx="1190" cy="108" r="20" fill="#d8d2bd"/>`}
+  ${d ? `<g fill="#3f8f5b"><path d="M1330 470Q1250 400 1262 300Q1322 350 1334 460Z"/><path d="M1330 470Q1310 340 1360 250Q1392 360 1340 466Z"/><path d="M1334 470Q1390 390 1400 330V440Z"/></g><path d="M1282 466H1384L1368 566H1298Z" fill="${c.s}"/>` : `<rect x="1270" y="470" width="110" height="90" fill="#93805f"/><path d="M1270 470H1380M1325 470V560" stroke="#7c6b4d" stroke-width="5"/>`}</svg>`; };
+const $ = id => document.getElementById(id); $('antes').innerHTML = sala(false); $('depois').innerHTML = sala(true);
+let alvo = 50, v = 50, tocou = false;
+$('r').addEventListener('input', e => { tocou = true; alvo = +e.target.value; });
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function quadro(ms = 0) {
+  if (!tocou && !calmo) { alvo = 50 + 34 * Math.sin(ms / 1100); $('r').value = alvo; } // convite: passeia sozinho até alguém arrastar
+  v += (alvo - v) * (calmo ? 1 : .2); $('comp').style.setProperty('--v', v.toFixed(2));
+  $('ra').style.opacity = v < 14 ? 0 : 1; $('rd').style.opacity = v > 86 ? 0 : 1; // etiqueta some quando a foto dela some
+  requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>

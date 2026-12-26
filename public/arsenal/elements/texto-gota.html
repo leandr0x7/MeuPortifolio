@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texto que Derrete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#f4efe6;--tinta:#17131f;--destaque:#4b2be0;--fonte:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--fonte);min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+h1{font-weight:800;font-size:clamp(2.7rem,10.4vw,10.4rem);line-height:.98;letter-spacing:-.05em;text-align:center;padding:0 4vw}
+h1>span{display:block}
+/* O filtro só funciona no PAI: ele junta os dois textos borrados em uma forma só */
+.gota{position:relative;height:1.12em;color:var(--destaque);filter:url(#junta)}
+.gota b{position:absolute;inset:0;font-weight:800;white-space:nowrap}
+</style>
+</head>
+<body>
+<!-- LIMIAR: multiplica a transparência por 255 e corta. Borrão fraco some, borrão forte vira cor cheia -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="junta"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></svg>
+<h1 aria-label="Seu site mais bonito, rápido, lembrado e vendedor"><span aria-hidden="true">Seu site mais</span><span class="gota" aria-hidden="true"><b id="a"></b><b id="b"></b></span></h1>
+<script>
+const PALAVRAS = ['bonito', 'rápido', 'lembrado', 'vendedor'], TROCA = 1100, PAUSA = 1300; // ms
+const a = document.getElementById('a'), b = document.getElementById('b');
+let i = 0, t0 = performance.now();
+const estilo = (el, f) => { // f: 0 = invisível, 1 = nítido
+  el.style.filter = `blur(${Math.min(8 / Math.max(f, .001) - 8, 100)}px)`;
+  el.style.opacity = Math.pow(f, .4);
+};
+function textos() { a.textContent = PALAVRAS[i % PALAVRAS.length]; b.textContent = PALAVRAS[(i + 1) % PALAVRAS.length]; }
+textos(); estilo(a, 1); estilo(b, 0);
+function quadro(ms) {
+  const f = Math.min(Math.max((ms - t0 - PAUSA) / TROCA, 0), 1);
+  estilo(a, 1 - f); estilo(b, f); // uma borra enquanto a outra foca; o limiar faz as duas se fundirem
+  if (f === 1) { i++; t0 = ms; textos(); estilo(a, 1); estilo(b, 0); }
+  requestAnimationFrame(quadro);
+}
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { i++; textos(); }, 3000);
+else requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

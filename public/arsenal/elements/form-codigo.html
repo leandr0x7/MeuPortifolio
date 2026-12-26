@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código de Verificação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#ff6a2b;--tinta:#2b0f04;--papel:#fff;--certo:#0d6b43;--f:'Red Hat Display',system-ui,sans-serif;--mola:cubic-bezier(.3,1.7,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;background:var(--fundo);color:var(--tinta);font-family:var(--f);font-weight:500;display:grid;place-items:center;padding:20px;transition:background .7s;overflow:hidden}body.ok{background:#4fd694}
+form{text-align:center;width:min(100%,620px)}h1{font-weight:800;font-size:clamp(2.1rem,6vw,4rem);line-height:1;letter-spacing:-.05em;text-wrap:balance}p{font-size:19px;margin:16px 0 34px;min-height:1.5em}
+.caixas{display:flex;justify-content:center;gap:clamp(6px,1.6vw,14px);position:relative}
+.caixas input{width:clamp(44px,13.4vw,82px);aspect-ratio:.8;border:0;border-radius:clamp(12px,3vw,20px);background:var(--papel);color:var(--tinta);font:800 clamp(1.7rem,6vw,3rem) var(--f);text-align:center;caret-color:var(--fundo);transition:transform .35s var(--mola),box-shadow .25s,border-radius .5s,opacity .4s;box-shadow:0 7px 0 rgba(90,25,0,.3)}
+.caixas input:focus{outline:0;transform:translateY(-8px);box-shadow:0 0 0 4px var(--tinta),0 15px 0 rgba(90,25,0,.25)}.caixas input.cheia{animation:bate .4s var(--mola)}@keyframes bate{0%{transform:scale(.8)}60%{transform:scale(1.1)}}
+.erro .caixas{animation:nao .5s}@keyframes nao{20%,60%{transform:translateX(-14px) rotate(-1deg)}40%,80%{transform:translateX(14px) rotate(1deg)}}
+/* CERTO: as seis caixas viram uma só, com o visto */
+.ok .caixas input{transform:translateX(calc((2.5 - var(--i))*(100% + clamp(6px,1.6vw,14px)))) rotate(calc((var(--i) - 2.5)*50deg));border-radius:50%;opacity:0;box-shadow:none;color:transparent}
+.visto{position:absolute;left:50%;top:50%;width:118px;height:118px;margin:-59px;border-radius:50%;background:var(--certo);scale:0;transition:scale .6s var(--mola) .25s;pointer-events:none}.visto path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .5s .6s}.ok .visto{scale:1}.ok .visto path{stroke-dashoffset:0}
+button{font:800 17px var(--f);color:inherit;background:none;border:0;border-bottom:3px solid;padding:4px 2px;margin-top:38px;cursor:pointer}button:focus-visible{outline:3px solid;outline-offset:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<form id="f"><h1 id="t">Que número chegou aí?</h1><p id="m" role="status">Mandamos 6 números por mensagem.</p><div class="caixas" id="cx"></div><button type="button" id="re">Mandar de novo</button></form>
+<script>
+const $ = id => document.getElementById(id), CERTO = '274913'; // só para a demonstração: em um site real, quem confere o código é o servidor
+$('cx').innerHTML = Array.from({ length: 6 }, (_, i) => `<input inputmode="numeric" maxlength="1" style="--i:${i}" aria-label="Número ${i + 1} de 6" ${i ? '' : 'autocomplete="one-time-code"'}>`).join('') + '<svg class="visto" viewBox="0 0 118 118" aria-hidden="true"><path pathLength="100" d="M36 61L53 78L84 42"/></svg>';
+const C = [...document.querySelectorAll('#cx input')]; let tocou = false;
+const poe = (i, v) => { C[i].value = v; C[i].classList.remove('cheia'); if (v) { void C[i].offsetWidth; C[i].classList.add('cheia'); } };
+function confere(foco = true) { const v = C.map(c => c.value).join(''); if (v.length < 6) return; if (v === CERTO) { document.body.classList.add('ok'); $('t').textContent = 'Deu certo'; $('m').textContent = 'Entrando na sua conta.'; document.activeElement?.blur(); } else { document.body.classList.remove('erro'); void $('f').offsetWidth; document.body.classList.add('erro'); $('m').textContent = 'Esse número não bate. Tente outra vez.'; setTimeout(() => { C.forEach((_, i) => poe(i, '')); if (foco) C[0].focus(); }, 650); } }
+const limpa = () => { document.body.classList.remove('ok', 'erro'); C.forEach((_, i) => poe(i, '')); $('t').textContent = 'Que número chegou aí?'; $('m').textContent = 'Mandamos 6 números por mensagem.'; };
+C.forEach((c, i) => {
+  c.addEventListener('focus', () => { if (!tocou) { tocou = true; limpa(); } c.select(); });
+  c.addEventListener('input', () => { const n = c.value.replace(/\D/g, ''); poe(i, n.slice(-1)); if (n) C[i + 1]?.focus(); confere(); });
+  c.addEventListener('keydown', e => { if (e.key === 'Backspace' && !c.value && i) { poe(i - 1, ''); C[i - 1].focus(); e.preventDefault(); } if (e.key === 'ArrowLeft') C[i - 1]?.focus(); if (e.key === 'ArrowRight') C[i + 1]?.focus(); });
+  c.addEventListener('paste', e => { e.preventDefault(); const n = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); [...n].forEach((d, k) => poe(k, d)); C[Math.min(5, n.length)].focus(); confere(); }); // colar os 6 de uma vez funciona
+});
+$('f').onsubmit = e => e.preventDefault(); $('re').onclick = () => { tocou = true; limpa(); $('m').textContent = `Enviado de novo. Para testar, use ${CERTO}.`; C[0].focus(); };
+// DEMONSTRAÇÃO: erra uma vez, acerta na segunda, recomeça
+const espera = ms => new Promise(r => setTimeout(r, ms));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) (async () => { await espera(500); while (!tocou) for (const cod of ['274918', CERTO]) { for (let i = 0; i < 6; i++) { if (tocou) return; poe(i, cod[i]); await espera(190); } if (tocou) return; confere(false); await espera(cod === CERTO ? 2600 : 1300); if (!tocou && cod === CERTO) { limpa(); await espera(600); } } })();
+</script></body></html>

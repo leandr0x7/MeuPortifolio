@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texto Cortado na Navalha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rethink+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#c4e4ff;--tinta:#0b1c66;--corte:#e6123a;--t:'Bowlby One',Impact,sans-serif;--c:'Rethink Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{overflow:clip}
+body{height:100vh;height:100svh;background:var(--fundo);color:var(--tinta);font-family:var(--c);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);text-align:center;padding:20px}
+/* A MESMA PALAVRA empilhada várias vezes; cada cópia mostra só a sua tira (clip-path) */
+h1{position:relative;font:400 clamp(4.6rem,23.5vw,24rem)/.92 var(--t);letter-spacing:-.05em;cursor:default;white-space:nowrap}
+h1 span{display:block;clip-path:inset(var(--a) -100vw var(--b) -100vw);transform:translateX(var(--x,0px));will-change:transform}h1 span+span{position:absolute;inset:0}
+/* a sombra vermelha só aparece quando a tira sai do lugar */
+h1 span::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--corte);transform:translateX(var(--s,0px))}
+p{font-size:clamp(18px,1.7vw,23px);line-height:1.4;max-width:32ch;font-weight:500}a{font-weight:700;color:#fff;background:var(--corte);text-decoration:none;padding:16px 28px;border-radius:6px;font-size:18px;transition:background .25s}a:hover{background:var(--tinta)}a:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+</style></head><body><h1 id="t" aria-label="Régua">Régua</h1><p>Corte, barba e toalha quente. Sem fila, com hora marcada.</p><a href="#h">Marcar horário</a>
+<script>
+const h = document.getElementById('t'), N = 7, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, txt = h.textContent;
+// CORTES em alturas diferentes parecem feitos à mão; troque os números para cortar em outro lugar
+const C = [0, 19, 33, 45, 58, 70, 82, 100]; h.innerHTML = Array.from({ length: N }, (_, i) => `<span aria-hidden="true" data-t="${txt}" style="--a:${C[i] - (i ? .2 : 40)}%;--b:${100 - C[i + 1] - (i < N - 1 ? .2 : 40)}%">${txt}</span>`).join('');
+const T = [...h.children].map(e => ({ e, x: 0, v: 0, y: 0 })); let ult = 0, vx = 0;
+function navalha(y, forca) { const r = h.getBoundingClientRect(), k = (y - r.top) / r.height * 100; T.forEach((t, i) => { const m = (C[i] + C[i + 1]) / 2, d = Math.max(0, 1 - Math.abs(m - k) / 34); t.v += (i % 2 ? -1 : 1) * d * forca; }); }
+h.addEventListener('pointermove', e => { ult = performance.now(); navalha(e.clientY, Math.max(-22, Math.min(22, e.movementX * .75))); });
+h.addEventListener('pointerdown', () => { ult = performance.now(); T.forEach((t, i) => t.v += (i % 2 ? -1 : 1) * innerWidth * .035); });
+if (!calmo) setInterval(() => { if (performance.now() - ult > 2500) T.forEach((t, i) => setTimeout(() => t.v += (i % 2 ? -1 : 1) * innerWidth * (.006 + Math.random() * .012), i * 45)); }, 2100);
+(function laco() { for (const t of T) { t.v += -t.x * .07; t.v *= .84; t.x += t.v; t.e.style.setProperty('--x', t.x.toFixed(2) + 'px'); t.e.style.setProperty('--s', (-t.x * .32).toFixed(2) + 'px'); } if (!calmo) requestAnimationFrame(laco); })();
+</script></body></html>

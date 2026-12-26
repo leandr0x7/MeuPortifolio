@@ -79,9 +79,9 @@ const telaAssinar = email => `
   <h2>Assine o Arsenal 2x7</h2>
   <p class="preco"><b>${PRECO}</b> por mês</p>
   <ul class="vantagens">
-    <li>Todos os ${CATALOG.length} elementos liberados</li>
+    <li>Todos os ${CATALOG.length} efeitos liberados</li>
     <li>Código pronto, prompt fiel e estudo de cada animação</li>
-    <li>Novos elementos incluídos enquanto a assinatura estiver ativa</li>
+    <li>Novos efeitos incluídos enquanto a assinatura estiver ativa</li>
     <li>Cancele aqui mesmo, quando quiser</li>
   </ul>
   <form id="f-assinar">
@@ -99,7 +99,7 @@ const telaAtiva = a => `
 
 const telaAdmin = () => `
   <h2>Administrador</h2>
-  <p class="muted">Você tem acesso a tudo. Depois de criar ou editar elementos, envie o arquivo <code>arsenal-pago/conteudo.json</code>.</p>
+  <p class="muted">Você tem acesso a tudo. Depois de criar ou editar efeitos, envie o arquivo <code>arsenal-pago/conteudo.json</code>.</p>
   <label class="btn primary arquivo">Enviar conteúdo<input id="envio" type="file" accept=".json"></label>
   <p class="erro" role="alert"></p>`;
 
@@ -167,7 +167,7 @@ corpo.addEventListener('change', async ev => {
     const linhas = JSON.parse(await ev.target.files[0].text()).map(l => ({ ...l, atualizado_em: new Date().toISOString() }));
     const { error } = await banco.from('arsenal_conteudo').upsert(linhas);
     if (error) throw error;
-    aviso(`${linhas.length} elementos enviados.`);
+    aviso(`${linhas.length} efeitos enviados.`);
   } catch (e) { aviso(`Não enviou: ${e.message}`); }
 });
 
