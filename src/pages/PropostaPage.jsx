@@ -3,6 +3,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import { BASES, CONFIG, extrasPara, pacotesDe } from '../data/servicos'
 import { computeProposta, decodeProposta, opcoesDe } from '../data/proposta'
 import Parcelas from '../components/folio/Parcelas'
+import Contraproposta from '../components/folio/Contraproposta'
 
 const brl = (n) => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const UNIDADE = { pág: ' por página', h: ' por hora', '100 produtos': ' a cada 100 produtos' }
@@ -317,6 +318,7 @@ export default function PropostaPage() {
       <Noindex />
       {data === null && <p className="type-h5 text-ink">Este link de proposta não é válido. Peça um novo ao Leandro.</p>}
       {data && <PropostaView data={data} />}
+      {data && <Contraproposta data={data} />}
     </main>
   )
 }

@@ -89,9 +89,29 @@ const telaComprar = () => `
     <button class="btn primary">Ir para o pagamento</button>
   </form>`;
 
-const telaPago = c => `
-  <h2>Acesso vitalício liberado</h2>
-  <p>Pago em <b>${dataBR(c.pago_em)}</b>. Todos os efeitos estão abertos para você, inclusive os novos.</p>`;
+const COROA = `
+  <svg class="coroa" viewBox="0 0 96 66" aria-hidden="true">
+    <defs>
+      <linearGradient id="prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="#c3c5ca"/><stop offset=".6" stop-color="#83868d"/><stop offset="1" stop-color="#eceef1"/></linearGradient>
+      <clipPath id="coroa-forma"><path d="M13 48 6 19l20 13L48 8l22 24 20-13-7 29zM13 52h70v9H13z"/></clipPath>
+    </defs>
+    <g fill="url(#prata)" stroke="url(#prata)" stroke-width="3" stroke-linejoin="round">
+      <path d="M13 48 6 19l20 13L48 8l22 24 20-13-7 29z"/><path d="M13 53h70v8H13z"/>
+    </g>
+    <path d="M48 8v40h35l7-29-20 13z" fill="#000" opacity=".16"/>
+    <g fill="#f4f5f7"><circle cx="6" cy="17" r="4.5"/><circle cx="48" cy="6" r="5.5"/><circle cx="90" cy="17" r="4.5"/></g>
+    <g fill="#d4ff3d"><path d="m48 26 6 8-6 8-6-8z"/><circle cx="27" cy="57" r="2.4"/><circle cx="48" cy="57" r="2.4"/><circle cx="69" cy="57" r="2.4"/></g>
+    <g clip-path="url(#coroa-forma)"><path class="coroa-brilho" d="M-30 70-8-4H6l-22 74z" fill="#fff" opacity=".85"/></g>
+  </svg>`;
+
+const telaPago = (c, email) => `
+  <div class="membro">
+    ${COROA}
+    <h2>${esc(email.split('@')[0])}</h2>
+    <p>Acesso vitalício</p>
+    <dl><div><dt>Desde</dt><dd>${dataBR(c.pago_em)}</dd></div><div><dt>Liberados</dt><dd>${CATALOG.length} efeitos</dd></div></dl>
+  </div>
+  <p class="muted membro-nota">Está tudo aberto para você, inclusive os efeitos que ainda vão chegar.</p>`;
 
 const telaAdmin = () => `
   <h2>Administrador</h2>
@@ -110,7 +130,7 @@ async function abrirConta() {
     const { data: admin } = await banco.rpc('is_admin');
     let m = admin ? null : await minhaCompra(s.user.id);
     if (m) m = await chamar('conferir').catch(() => m); // pagou agora há pouco, ou foi estornado
-    corpo.innerHTML = (admin ? telaAdmin() : m?.pago_em ? telaPago(m) : telaComprar())
+    corpo.innerHTML = (admin ? telaAdmin() : m?.pago_em ? telaPago(m, s.user.email) : telaComprar())
       + `<p class="muted rodape-conta">${esc(s.user.email)} · <button class="elo" data-sair>Sair</button></p>`;
   } catch {
     corpo.innerHTML = '<h2>Sem conexão</h2><p class="muted">Não consegui carregar sua conta. Feche e tente de novo.</p>';

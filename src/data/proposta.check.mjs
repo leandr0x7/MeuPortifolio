@@ -43,3 +43,7 @@ const c2 = await encodeProposta({ cliente: 'Espaço Fashion', opcoes: ops })
 assert.ok(c2.length < 200, 'duas opções do catálogo: ' + c2.length)
 assert.deepEqual((await decodeProposta(c2)).opcoes, ops)
 console.log('link mais curto ok')
+
+const { emReais } = await import('./proposta.js')
+for (const [a, b] of [['1500', '1.500'], ['1.5000', '15.000'], ['1500,50', '1.500'], ['R$ 900', '900'], ['0', ''], ['abc', ''], ['', '']]) assert.equal(emReais(a), b)
+console.log('contraproposta ok')

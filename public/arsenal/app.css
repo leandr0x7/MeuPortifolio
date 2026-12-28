@@ -170,6 +170,21 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
 .erro:empty{display:none}
 .elo{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
 .rodape-conta{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;overflow-wrap:anywhere}
+/* cartão de quem comprou: metal escovado, com a coroa pousando em cima do nome */
+.membro{position:relative;margin-top:34px;padding:30px 20px 18px;text-align:center;border-radius:18px;border:1px solid rgba(255,255,255,.2);
+  background:radial-gradient(120% 80% at 50% 0,rgba(255,255,255,.17),transparent 65%),linear-gradient(135deg,#2b2c30,#17181a 48%,#26272b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 50px -24px #000}
+.coroa{display:block;width:104px;margin:0 auto 14px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));animation:coroa-pousa .9s var(--ease) both}
+.coroa-brilho{animation:coroa-brilho 4.5s .9s ease-in-out infinite}
+@keyframes coroa-pousa{from{transform:translateY(-34px) rotate(-14deg);opacity:0}}
+@keyframes coroa-brilho{0%{transform:none}30%,to{transform:translateX(150px)}}
+#conta .membro h2{margin:0;font-size:clamp(24px,7vw,32px);overflow-wrap:anywhere}
+.membro>p{margin-top:6px;color:var(--acc);font-weight:600}
+.membro dl{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.membro dl div+div{border-left:1px solid rgba(255,255,255,.14)}
+.membro dt{font-size:13px;color:#a9a8a4}
+.membro dd{font-weight:600}
+.membro-nota{margin-top:18px;text-align:center;text-wrap:balance}
 .arquivo{display:block;text-align:center;margin-top:18px;cursor:pointer}
 .arquivo input{position:absolute;opacity:0;width:1px;height:1px}
 .arquivo:focus-within{outline:2px solid var(--acc);outline-offset:2px}

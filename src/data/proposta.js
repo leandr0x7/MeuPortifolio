@@ -102,3 +102,9 @@ export function computeProposta({ itens = [], descontos = [] }) {
   const desconto = abatimentos.reduce((s, d) => s + d.total, 0)
   return { linhas, subtotal, abatimentos, desconto, total: Math.max(subtotal - desconto, 0) }
 }
+
+/* Valor digitado na contraproposta, em reais inteiros: "1500,50" → "1.500"; vazio ou zero → "" */
+export const emReais = (texto) => {
+  const n = Number(texto.split(',')[0].replace(/\D/g, '').slice(0, 7))
+  return n ? n.toLocaleString('pt-BR') : ''
+}
